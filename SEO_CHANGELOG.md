@@ -5,3 +5,5 @@
 - index.html: loading="lazy" on 9 below-fold images.
 ## 2026-12-03 breadcrumbs
 - Visible breadcrumb trail on hub, 6 town, 6 service pages, membership and gift cards; styled in styles.css (.crumbs).
+## 2026-12-03 immersive redesign
+- 13 town/service/hub pages: homepage-style hero collage, holographic title, starry stage, glass cards, Our Work photo grid (6) + collage (4) from real VVM photos, scattered per page. Alt text names the vehicle, never a town.

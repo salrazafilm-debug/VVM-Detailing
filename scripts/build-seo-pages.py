@@ -140,7 +140,7 @@ def head(title, desc, slug, jsonld):
 {ld}<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body class="legal-page seo-page">
+<body class="seo-page seo-x">
 '''
 
 
@@ -167,9 +167,63 @@ def foot():
   </div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+<script>(function(){{var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){{els.forEach(function(e){{e.classList.add('in')}});return}}var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -8% 0px'}});els.forEach(function(e){{io.observe(e)}})}})()</script>
 </body>
 </html>
 '''
+
+
+# Real VVM work photos (homepage Our Work). Alt text describes the vehicle only, never a town or a customer.
+CLD = 'https://res.cloudinary.com/kwsr06pq/image/upload/f_auto,q_auto,w_700/vvm/'
+CLD_HERO = 'https://res.cloudinary.com/kwsr06pq/image/upload/f_auto,q_auto:eco,w_900/vvm/'
+PHOTOS = {
+    'black-ford-f250-front': 'Lifted Ford F-250, freshly washed', 'black-ford-f250-side': 'Lifted Ford F-250 side profile, freshly washed',
+    'black-lexus-is-front': 'Black Lexus IS front end after a detail', 'black-lexus-is-on-grass': 'Black Lexus IS with a deep gloss finish',
+    'black-mini-cooper-front': 'Mini Cooper S after a full detail', 'boat-cruiser-at-dock': 'Cabin cruiser at the dock after detailing',
+    'boat-interior-console': 'Boat helm and console, clean and detailed', 'engine-bay-detail': 'Clean, dressed engine bay',
+    'mercedes-c-class-interior': 'Mercedes interior, cleaned and conditioned', 'red-audi-tt-side': 'Red Audi TT with a deep gloss finish',
+    'red-audi-tt-sunset-side': 'Red Audi TT at sunset after a detail', 'red-audi-tt-wheel': 'Red Audi TT wheel and tail light, detailed',
+    'red-black-mercedes-amg-interior': 'Mercedes AMG red and black leather interior, detailed', 'red-interior-seats': 'Red leather seats, cleaned and conditioned',
+    'red-toyota-camry-interior': 'Red leather Camry interior after a deep clean', 'red-toyota-engine-bay': 'Toyota Tundra engine bay after detailing',
+    'sea-hunt-boat-at-dock': 'Center console boat on a lift, detailed', 'uploads/headlight-after': 'Clear headlight after restoration',
+    'wheel-washing-action': 'Hand washing a wheel', 'white-leather-seats': 'White leather seats, cleaned and conditioned',
+    'white-lexus-is-front': 'White Lexus IS front, freshly detailed', 'white-lexus-is-side': 'White Lexus IS side profile after a detail',
+    'white-mercedes-c-class-front': 'White Mercedes C-Class front after a detail', 'white-toyota-camry-front': 'White Toyota Camry, freshly detailed',
+}
+PHOTO_KEYS = list(PHOTOS)
+
+
+def pick(i, n=10):
+    # A different run of photos for each page (wraps around the library). First 4 = hero collage, rest = gallery.
+    k = len(PHOTO_KEYS)
+    return [PHOTO_KEYS[(i * 7 + j * 5) % k] for j in range(n)]
+
+
+# Photos that match a service go first on that service page.
+SERVICE_PHOTOS = {
+    'boat-detailing-calvert-county-md': ['sea-hunt-boat-at-dock', 'boat-cruiser-at-dock', 'boat-interior-console', 'white-lexus-is-front'],
+    'interior-car-detailing-calvert-county-md': ['red-black-mercedes-amg-interior', 'white-leather-seats', 'mercedes-c-class-interior', 'red-toyota-camry-interior'],
+    'headlight-restoration-calvert-county-md': ['uploads/headlight-after', 'white-lexus-is-front', 'black-lexus-is-front', 'white-toyota-camry-front'],
+    'ceramic-coating-calvert-county-md': ['black-lexus-is-on-grass', 'red-audi-tt-sunset-side', 'white-lexus-is-side', 'black-mini-cooper-front'],
+    'mobile-car-wash-calvert-county-md': ['wheel-washing-action', 'black-ford-f250-side', 'white-mercedes-c-class-front', 'red-audi-tt-side'],
+    'full-factory-reset-calvert-county-md': ['white-mercedes-c-class-front', 'red-interior-seats', 'black-lexus-is-front', 'white-leather-seats'],
+}
+
+
+def photos_for(slug, i):
+    first = SERVICE_PHOTOS.get(slug, [])
+    rest = [p for p in pick(i, 24) if p not in first]
+    return (first + rest)[:10]
+
+
+def collage(photos):
+    tiles = ''.join(f'<div class="tile t{j + 1}" style="--img:url({CLD_HERO}{p})"></div>' for j, p in enumerate(photos[:4]))
+    return f'<div class="collage" aria-hidden="true">{tiles}</div>'
+
+
+def work_strip(photos):
+    figs = ''.join(f'<figure class="seo-shot reveal" style="--d:{j * 70}ms"><img src="{CLD}{p}" alt="{esc(PHOTOS[p])}" width="700" height="875" loading="lazy" decoding="async"></figure>' for j, p in enumerate(photos[4:10]))
+    return f'<section class="seo-work"><p class="seo-kicker">Real VVM work</p><h2 class="seo-holo">Fresh off the detail</h2><div class="seo-shots">{figs}</div><a class="seo-more" href="/#work">See more of our work &rarr;</a></section>\n'
 
 
 def trail(items):
@@ -179,16 +233,23 @@ def trail(items):
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{li}</ol></nav>'
 
 
-def hero(eyebrow, h1, lede, crumb_items=()):
-    return f'''<main class="legal-wrap seo-main">
-  {trail(crumb_items) if crumb_items else ''}
-  <header class="legal-head">
-    <p class="eyebrow">{esc(eyebrow)}</p>
-    <h1 class="legal-title">{esc(h1)}</h1>
-    <p class="legal-lede">{esc(lede)}</p>
-    <div class="seo-ctas"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt">Text {PHONE_DISPLAY}</a></div>
-  </header>
-  <ul class="seo-badges"><li><b>FREE</b>travel up to 30 min</li><li><b>$25 OFF</b>in our family area</li><li><b>WE COME</b>to you</li></ul>
+def hero(eyebrow, h1, lede, crumb_items=(), photos=()):
+    # Homepage look: tilted photo collage with slow zoom, dark glow, holographic title, then a starry stage.
+    return f'''<main class="seo-main">
+  <section class="hero seo-hero">
+    {collage(photos) if photos else ''}
+    <div class="hero-inner">
+      {trail(crumb_items).replace('class="crumbs"', 'class="crumbs crumbs-dark reveal"') if crumb_items else ''}
+      <p class="eyebrow reveal">{esc(eyebrow)}</p>
+      <h1 class="seo-title reveal">{esc(h1)}</h1>
+      <p class="seo-lede reveal">{esc(lede)}</p>
+      <div class="hero-btns seo-ctas reveal"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt">Text {PHONE_DISPLAY}</a></div>
+    </div>
+  </section>
+  <div class="seo-stage">
+  <div class="mem-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+  <ul class="seo-badges reveal"><li><b>FREE</b>travel up to 30 min</li><li><b>$25 OFF</b>in our family area</li><li><b>WE COME</b>to you</li></ul>
+  {work_strip(photos) if len(photos) >= 10 else ''}
   <div class="legal-card">
 '''
 
@@ -230,6 +291,7 @@ def cta_block(text):
     return f'''  </div>
   <section class="seo-cta"><h2>{esc(text)}</h2><div class="seo-ctas"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt">Text {PHONE_DISPLAY}</a></div>
   <p class="muted">No deposit. We take payment only after we complete your service.</p></section>
+  </div>
 </main>
 '''
 
@@ -265,7 +327,7 @@ hub_faq = [
 ] + COMMON_FAQ
 body = hero('Local to Calvert County', 'Mobile Car Detailing in Calvert County, MD',
             'VVM Mobile Detailing is based in Chesapeake Beach and comes to you across Calvert County. Car wash, interior and exterior detailing, ceramic coating and more, at your door.',
-            [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug']))])
+            [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug']))], photos_for(HUB['slug'], 0))
 body += section('We come to you', '<p>Mobile detailing means you do not drive anywhere or wait around. We bring everything to your driveway, workplace, dock or marina anywhere in Calvert County. Customers in our Calvert County family area get <b>FREE travel plus $25 off</b>, applied automatically when you enter your ZIP code.</p>')
 body += section('Towns we serve', '<p>Tap your town to see how we work there:</p><nav class="seo-links" aria-label="Towns">' + TOWN_LINKS + '</nav><p>Do not see your town? We serve all of Calvert County and the DC, MD and VA area. Enter your ZIP code on the booking page to see your travel fee.</p>')
 body += section('Our services in Calvert County', service_list())
@@ -287,7 +349,7 @@ for t in TOWNS:
     ] + COMMON_FAQ
     body = hero(f'{t["name"]}, Calvert County', f'Mobile Car Detailing in {t["name"]}, MD',
                 f'VVM Mobile Detailing comes to you in {t["name"]}: car wash, interior and exterior detailing, ceramic coating and more. FREE travel plus $25 off.',
-                [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (t['name'], tag(t['slug']))])
+                [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (t['name'], tag(t['slug']))], photos_for(t['slug'], 1 + TOWNS.index(t)))
     body += section(f'Detailing that comes to you in {t["name"]}', f'<p>{esc(t["about"])}</p><p>{esc(t["near"])} Enter ZIP <b>{t["zip"]}</b> when you book and you get <b>FREE travel + $25 off</b> your total price.</p>')
     body += section(t['angle'][0], f'<p>{esc(t["angle"][1])}</p>')
     if t.get('quote'):
@@ -306,7 +368,7 @@ for t in TOWNS:
 # ---------- services ----------
 for s in SERVICES:
     faq = s['faq'] + [COMMON_FAQ[0], ('Where do you work?', 'We come to you anywhere in Calvert County, including Chesapeake Beach, North Beach, Prince Frederick, Huntingtown, Dunkirk and Owings, and we also travel around the DC, MD and VA area.')]
-    body = hero('Calvert County, MD', s['h1'], s['lede'], [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (s['short'], tag(s['slug']))])
+    body = hero('Calvert County, MD', s['h1'], s['lede'], [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (s['short'], tag(s['slug']))], photos_for(s['slug'], 8 + SERVICES.index(s)))
     body += section("What's included", '<ul>' + ''.join(f'<li>{i}</li>' for i in s['includes']) + '</ul>')
     body += section('Who it is for', f'<p>{esc(s["who"])}</p>')
     body += section('Prices and booking', '<p>Prices depend on your vehicle size and are shown live on the booking page before you pick a day. There is no deposit, and we take payment only after we complete your service.</p>' if s['slug'] != 'boat-detailing-calvert-county-md' else f'<p>Every boat is different, so every boat is quoted. Text us at <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
@@ -345,7 +407,7 @@ mem = f"""<main class="mem">
 """
 page = head('Maintenance Membership | VVM Details',
             'Get a Full Factory Reset and your next one is $100+ off. Starts by itself in your Garage. Use it within 2 months.',
-            'membership', [crumbs([('Home', BASE + '/'), ('Maintenance Membership', tag('membership'))])]).replace('<body class="legal-page seo-page">', '<body class="mem-page">') + top() + mem + foot()
+            'membership', [crumbs([('Home', BASE + '/'), ('Maintenance Membership', tag('membership'))])]).replace('<body class="seo-page seo-x">', '<body class="mem-page">') + top() + mem + foot()
 write('membership', page, '0.7')
 
 # ---------- gift cards ----------
@@ -414,7 +476,7 @@ gift = r"""<main class="mem gift">
 """
 page = head('Gift Cards | VVM Details',
             'Give the shine. VVM Details gift cards for any amount or a Full Factory Reset, paid securely by card and sent by email. Good on any mobile detail in Calvert County and the DMV.',
-            'gift-cards', [crumbs([('Home', BASE + '/'), ('Gift Cards', tag('gift-cards'))])]).replace('<body class="legal-page seo-page">', '<body class="mem-page">') + top() + gift + foot()
+            'gift-cards', [crumbs([('Home', BASE + '/'), ('Gift Cards', tag('gift-cards'))])]).replace('<body class="seo-page seo-x">', '<body class="mem-page">') + top() + gift + foot()
 write('gift-cards', page, '0.6')
 
 # ---------- sitemap and slugs ----------
