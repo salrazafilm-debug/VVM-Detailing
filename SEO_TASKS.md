@@ -26,3 +26,5 @@
 | P3-03 | High | 3 | Real project photos on town and service pages | Requires owner action (which photos fit which town, permission) | |
 | P3-04 | High | 3 | Service pages: price factors, duration, preparation, exclusions from confirmed catalog | Not started | |
 | P3-05 | Med | 3 | Service-area hub and internal links | Not started | |
+| P3-06 | Med | 3 | Real customer quote on Prince Frederick page | Implemented (live check pending deploy) | scripts/build-seo-pages.py, styles.css |
+| P3-07 | Med | 3 | Chesapeake Beach: real review/photo | Requires owner action (ask customer for Google review) | |

@@ -56,3 +56,5 @@ Pages: 1 hub, 6 town, 6 service (+ membership, gift cards). Word counts 353-532 
 - Homepage: H1 "Mobile car detailing in Calvert County, Maryland, serving DC, MD, VA" OK; no aggregateRating markup (good, avoids self-serving review stars); title has no brand name (low priority).
 - Home address (3412 Hillside Pl) is in server/travel.js only; never published. Keep it that way.
 Plan: (1) owner supplies real local details + photos, (2) rewrite each town page with its own sections, (3) add a real photo strip per page, (4) service pages: add price factors, duration, preparation, inclusions/exclusions from confirmed catalog, (5) service-area hub improvements.
+
+- 2026-12-03: Prince Frederick page now shows a short quote from a real public Google review (Trent C., verbatim visible text only, no review markup). Chesapeake Beach text message NOT used (private SMS, no permission); owner to ask that customer for a Google review instead.

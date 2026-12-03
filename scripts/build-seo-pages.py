@@ -30,6 +30,7 @@ TOWNS = [
     dict(slug='mobile-detailing-prince-frederick-md', name='Prince Frederick', zip='20678',
          near='Prince Frederick is inside our Calvert County family area, so travel is free.',
          about='Prince Frederick is the county seat of Calvert County. We bring a full mobile detailing service to homes and workplaces in Prince Frederick, so you do not have to give up your day to get your vehicle looking new.',
+         quote=('Couldn\u2019t be happier with the results! Brought my Ram 2500 in for a 2-step paint correction and rock chip repair on the front bumper, and the difference is night and day.', 'Trent C.'),
          angle=('Daily drivers', 'Vehicles that work hard collect road film and interior mess fast. The Full Factory Reset cleans the whole vehicle in one visit, and the free 3-month ceramic sealant helps it stay cleaner longer.')),
     dict(slug='mobile-detailing-huntingtown-md', name='Huntingtown', zip='20639',
          near='Huntingtown is inside our Calvert County family area, so travel is free.',
@@ -288,6 +289,8 @@ for t in TOWNS:
                 [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (t['name'], tag(t['slug']))])
     body += section(f'Detailing that comes to you in {t["name"]}', f'<p>{esc(t["about"])}</p><p>{esc(t["near"])} Enter ZIP <b>{t["zip"]}</b> when you book and you get <b>FREE travel + $25 off</b> your total price.</p>')
     body += section(t['angle'][0], f'<p>{esc(t["angle"][1])}</p>')
+    if t.get('quote'):
+        body += section(f'What a customer in {t["name"]} said', f'<figure class="seo-quote"><blockquote><p>\u201c{esc(t["quote"][0])}\u201d</p></blockquote><figcaption>\u2605\u2605\u2605\u2605\u2605 {esc(t["quote"][1])}, Google review</figcaption></figure>')
     body += section(f'What we do in {t["name"]}', service_list())
     body += section('How it works', STEPS)
     body += section('Also serving nearby', f'<nav class="seo-links" aria-label="Nearby towns">{others}<a href="/{HUB["slug"]}">All of Calvert County</a></nav>')
