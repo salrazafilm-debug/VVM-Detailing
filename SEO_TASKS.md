@@ -14,3 +14,4 @@
 | P2-07 | Med | 2 | Real Core Web Vitals (PageSpeed field data) | Not started | needs owner to run pagespeed.web.dev on home and one town page |
 | P3-P8 | | 3-8 | Not started | Not started | |
 | P2-08 | High | 2 | Preload first hero photo (LCP 7.7 s on mobile) | Implemented (re-test after deploy) | public/index.html preload link |
+| P2-09 | High | 2 | Smaller hero photos (q_auto:eco, w_900) - LCP 5.4 s after preload | Implemented (owner to eyeball hero; re-test) | public/index.html |

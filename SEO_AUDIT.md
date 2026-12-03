@@ -37,3 +37,5 @@ Tested URL not stated in the screenshots - owner to confirm.
 - Lazy-loaded images are all below the first screen, so they are not the LCP cause.
 - Improve image delivery: 833 KiB savings; largest local files 330-410 KB (P2-05).
 - Render-blocking requests: 450 ms (Google Fonts CSS). Not changed yet.
+
+Live PageSpeed after preload deploy (2026-12-03 4:38 PM): LCP 5.4 s (was 7.7), FCP 1.6 s, TBT 0 ms, CLS 0, Speed Index 4.2 s. Hero 4 photos total ~930 KB; now served at w_900 eco (~half). A width cap alone did not help (sources already ~1000 px) - tested and reverted.
