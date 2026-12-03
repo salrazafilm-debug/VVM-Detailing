@@ -30,5 +30,5 @@
 | P3-07 | Med | 3 | Chesapeake Beach: real review/photo | Requires owner action (ask customer for Google review) | |
 | P3-08 | High | 3 | Town/service pages restyled to homepage look (photo collage hero with slow zoom, holographic titles, starry stage, glass cards, 3D photo tiles) + 10 real work photos per page, varied per page | Implemented (screenshots checked phone+desktop; live check pending deploy) | scripts/build-seo-pages.py, public/styles.css |
 | P3-04a | High | 3 | Service pages: How Long It Takes from booking system times + dirty/bigger vehicles note (owner approved) | Implemented (tests and build pass; live check pending deploy) | scripts/build-seo-pages.py |
-| P3-04b | High | 3 | Service pages: not-included lines and customer prep list | Proposed, owner to approve | |
-| P3-04c | Med | 3 | Boat and car wash: no booking times, text for quote | Owner decision pending | |
+| P3-04b | High | 3 | Service pages: not-included lines and customer prep list | Implemented (owner approved; live check pending deploy) | scripts/build-seo-pages.py |
+| P3-04c | Med | 3 | Boat and car wash: text for quote, no booking times | Implemented (owner approved) | scripts/build-seo-pages.py |

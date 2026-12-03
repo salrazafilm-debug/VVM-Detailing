@@ -282,6 +282,17 @@ def times_html(slug):
     li = ''.join(f'<li><b>{esc(k)}:</b> about {hm(v)}</li>' for k, v in rows)
     return f'<p>Typical time for each vehicle size:</p><ul>{li}</ul><p>Dirty or bigger vehicles take longer. We confirm the time when you book.</p>'
 
+# Owner-approved (2026-12-03). Not-included lines use only the add-on list; prep is the same for every service.
+NOT_INCLUDED = {
+    'full-factory-reset-calvert-county-md': ['Stain shampoo, water-stain removal, pet hair and odor removal are add-ons.', 'Headlight Restoration and leather or fabric seat coatings are add-ons.'],
+    'interior-car-detailing-calvert-county-md': ['Stain shampoo, pet hair removal, odor removal and deep leather clean are add-ons.', 'Exterior washing and paint work are not part of an Interior Reset.'],
+    'mobile-car-wash-calvert-county-md': ['The interior is not included. Add an Interior Reset if you want it.', 'Water-stain removal and paint enhancement are add-ons.'],
+    'ceramic-coating-calvert-county-md': ['The interior is not included.', 'Leather or fabric seat coatings are add-ons.'],
+    'headlight-restoration-calvert-county-md': ['Only the headlights are included. Washing and interior work are separate.'],
+}
+PREP = ['Remove personal belongings before we arrive. We are not responsible for items left in the vehicle.', 'Leave the keys or tell us how we can get in.', 'Park where we can reach the car, with room to work.', 'Tell us about pet hair, stains or odor when you book so we bring the right add-on.']
+PREP_HTML = '<ul>' + ''.join(f'<li>{i}</li>' for i in PREP) + '</ul>'
+
 def hero(eyebrow, h1, lede, crumb_items=(), photos=()):
     # Homepage look: tilted photo collage with slow zoom, dark glow, holographic title, then a starry stage.
     return f'''<main class="seo-main">
@@ -420,9 +431,12 @@ for s in SERVICES:
     body = hero('Calvert County, MD', s['h1'], s['lede'], [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (s['short'], tag(s['slug']))], photos_for(s['slug'], 8 + SERVICES.index(s)))
     body += section("What's included", '<ul>' + ''.join(f'<li>{i}</li>' for i in s['includes']) + '</ul>')
     body += section('Who it is for', f'<p>{esc(s["who"])}</p>')
+    if NOT_INCLUDED.get(s['slug']):
+        body += section('What is not included', '<ul>' + ''.join(f'<li>{i}</li>' for i in NOT_INCLUDED[s['slug']]) + '</ul>')
+    body += section('Before we arrive', PREP_HTML)
     if TIMES.get(s['slug']):
         body += section('How Long It Takes', times_html(s['slug']))
-    body += section('Prices and booking', '<p>Prices depend on your vehicle size and are shown live on the booking page before you pick a day. There is no deposit, and we take payment only after we complete your service.</p>' if s['slug'] != 'boat-detailing-calvert-county-md' else f'<p>Every boat is different, so every boat is quoted. Text us at <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
+    body += section('Prices and booking', ('<p>Paint Enhancement + 5 Year Ceramic Coating starts at <b>$775</b> for a coupe. The final price depends on your vehicle size and condition, and we confirm it before we start.</p>' if s['slug'] == 'ceramic-coating-calvert-county-md' else '<p>Prices depend on your vehicle size and are shown live on the booking page before you pick a day. There is no deposit, and we take payment only after we complete your service.</p>') if s['slug'] != 'boat-detailing-calvert-county-md' else f'<p>Every boat is different, so every boat is quoted. Text us at <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
     body += section('How it works', STEPS)
     body += section('Serving these towns', f'<nav class="seo-links" aria-label="Towns">{TOWN_LINKS}<a href="/{HUB["slug"]}">All of Calvert County</a></nav>')
     body += section('More services', service_list())
