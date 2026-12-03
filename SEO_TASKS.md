@@ -16,3 +16,6 @@
 | P2-08 | High | 2 | Preload first hero photo (LCP 7.7 s on mobile) | Implemented (re-test after deploy) | public/index.html preload link |
 | P2-09 | High | 2 | Smaller hero photos (q_auto:eco, w_900) - LCP 5.4 s after preload | Implemented (owner to eyeball hero; re-test) | public/index.html |
 | P2-10 | High | 2 | Serve 26 card/gallery photos at w_700 (PageSpeed: shown 310 px, sent 975 px; ~740 KiB savings) | Implemented (owner to eyeball; re-test) | public/index.html |
+| P2-11 | High | 2 | Full image review: only 16 local images are referenced (rest of public/assets/*.jpg are unused). 4 before/after jpgs (1010 KB) converted to 560px WebP (291 KB) | Implemented (owner to eyeball) | public/index.html, public/assets/ba-*.webp |
+| P2-12 | Low | 2 | Garage login images (login-desktop 400 KB, login-mobile 292 KB, splash 236 KB) and og-image 241 KB: noindex or share-only pages, not changed | Not started | |
+| P2-13 | Low | 2 | ~30 unused large jpgs in public/assets (repo clutter, no speed effect) | Owner decision | |

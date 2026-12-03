@@ -41,3 +41,6 @@ Tested URL not stated in the screenshots - owner to confirm.
 Live PageSpeed after preload deploy (2026-12-03 4:38 PM): LCP 5.4 s (was 7.7), FCP 1.6 s, TBT 0 ms, CLS 0, Speed Index 4.2 s. Hero 4 photos total ~930 KB; now served at w_900 eco (~half). A width cap alone did not help (sources already ~1000 px) - tested and reverted.
 
 PageSpeed desktop image delivery: photos 975-1050 px sent, shown 310-651 px; est. savings 740 of 1024 KiB. Sample check: f250 239 KB -> 128 KB, boat 186 KB -> 104 KB at w_700. Collage (shown 651 px) and local before/after jpgs not changed.
+
+## Image review (2026-12-03)
+Referenced local images: 16. Cloudinary (36 on home) now: hero 4 at eco w_900, 26 cards/gallery at w_700, collage and others unchanged. Before/after jpgs -> 560x700 WebP: 1010 KB -> 291 KB. Not changed: collage (shown 651 px), local banner/map (lazy), garage login images, og-image.
