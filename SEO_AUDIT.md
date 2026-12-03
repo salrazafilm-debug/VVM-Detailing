@@ -21,3 +21,11 @@ Fix: all canonicals, og:url, JSON-LD, sitemap, robots now use https://www.vvmdet
 - Discovered, not indexed (4): /gift-cards, /membership, /privacy.html, /terms.html. Google has never crawled them (last crawled 1969). Sitemap now lists www versions; resubmit sitemap.
 - noindex (1): https://www.vvmdetails.com/cart, last crawled 2026-05-07 (old URL, see checks below).
 - Blocked by robots.txt (1): https://r.mail.vvmdetails.com/ - email-tracking subdomain, not the website. Leave as is.
+
+## Phase 2 audit (2026-12-03)
+- Titles: unique on all 21 public pages. Descriptions: present on all. Index title lacks brand ("Mobile Detailing Chesapeake Beach & Calvert County, MD") - left as is (owner decision, Phase 3).
+- JSON-LD: all blocks parse. Service/FAQPage/BreadcrumbList on 15 SEO pages, AutoWash on home.
+- BreadcrumbList JSON-LD exists on SEO pages but the pages show no visible breadcrumbs. Google expects visible matching breadcrumbs, so this is a design decision for the owner (not changed).
+- Privacy/terms lacked canonical and OG tags - fixed.
+- 9 homepage images below the fold lacked loading="lazy" - fixed (logo kept eager).
+- Largest images 330-410 KB (jpg/webp in public/assets). Not changed: needs visual check before re-encoding. Candidate for P2-05.

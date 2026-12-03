@@ -1,8 +1,15 @@
 | ID | Pri | Phase | Task | Status | Evidence |
 |---|---|---|---|---|---|
 | P1-01 | Crit | 1 | URL inventory | Implemented | SEO_URL_INVENTORY.csv |
-| P1-02 | Crit | 1 | Canonical/sitemap host mismatch | Implemented (verify after deploy) | SEO_AUDIT.md D1; npm test/build pass |
-| P1-03 | Crit | 1 | Get Search Console URL lists per category | Requires owner action | SEO_MANUAL_ACTIONS.md |
-| P1-04 | High | 1 | Resubmit sitemap, inspect priority URLs | Requires owner action | |
-| P1-05 | Med | 1 | Apex redirect 307->308 | Requires owner action | |
-| P2-P8 | | 2-8 | Not started | Not started | |
+| P1-02 | Crit | 1 | Canonical/sitemap host mismatch | Implemented (verify live after deploy) | SEO_AUDIT.md D1; npm test and build pass |
+| P1-03 | Crit | 1 | Search Console per-URL lists | Complete | 5 drilldown exports analysed, SEO_AUDIT.md |
+| P1-04 | High | 1 | Resubmit sitemap, request indexing | Requires owner action | SEO_MANUAL_ACTIONS.md |
+| P1-05 | Med | 1 | Apex redirect 307 to 308 | Requires owner action (optional) | |
+| P2-01 | High | 2 | Metadata audit, all public pages | Complete | SEO_AUDIT.md Phase 2 section |
+| P2-02 | High | 2 | Canonical and OG on privacy and terms | Implemented (build passes; live check pending deploy) | public/privacy.html, terms.html |
+| P2-03 | Med | 2 | Lazy-load below-fold homepage images | Implemented (build passes; browser check pending) | public/index.html (9 imgs) |
+| P2-04 | Med | 2 | Browser smoke test of changed pages | Not run (command denied) | |
+| P2-05 | Med | 2 | Shrink 330-410 KB images | Not started | needs visual check |
+| P2-06 | Owner | 2 | Breadcrumbs: visible or remove JSON-LD | Requires owner decision | |
+| P2-07 | Med | 2 | Real Core Web Vitals (PageSpeed field data) | Not started | needs owner to run pagespeed.web.dev on home and one town page |
+| P3-P8 | | 3-8 | Not started | Not started | |
