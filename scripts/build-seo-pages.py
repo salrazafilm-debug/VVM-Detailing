@@ -26,6 +26,7 @@ TOWNS = [
     dict(slug='mobile-detailing-north-beach-md', name='North Beach', zip='20714',
          near='North Beach is inside our Calvert County family area, so travel is free.',
          about='North Beach is a small bayfront town in Calvert County, just up the road from our home base in Chesapeake Beach. If you live in or around North Beach, we come straight to your driveway.',
+         quote=('Bruce with VVM Details did an AMAZING job detailing my Equinox. He was thorough, took his time and didn\u2019t miss a spot. Such a nice guy. I highly recommend VVM Details and will definitely use him again.', 'Kim S.'),
          angle=('Beach days, clean car', 'Sand and dirt find their way into carpets and seats. The Interior Reset is a deep clean of the dash, seats, carpets, vents, door jambs and pedals, finished with a fresh scent.')),
     dict(slug='mobile-detailing-prince-frederick-md', name='Prince Frederick', zip='20678',
          near='Prince Frederick is inside our Calvert County family area, so travel is free.',
