@@ -7,3 +7,5 @@
 - Visible breadcrumb trail on hub, 6 town, 6 service pages, membership and gift cards; styled in styles.css (.crumbs).
 ## 2026-12-03 immersive redesign
 - 13 town/service/hub pages: homepage-style hero collage, holographic title, starry stage, glass cards, Our Work photo grid (6) + collage (4) from real VVM photos, scattered per page. Alt text names the vehicle, never a town.
+## 2026-12-03 legibility
+- Town/service pages: darker hero overlay, dark shadows behind title/lede/body text, Title Case headings and service names, FREE / $25 OFF / WE COME badges stacked in one column.

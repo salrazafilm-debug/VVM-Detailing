@@ -2000,3 +2000,18 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 @media(prefers-reduced-motion:reduce){.seo-title,.seo-holo,.seo-x .legal-sec h2{animation:none}.seo-x .tile{animation:none}}
 .seo-x .seo-main{max-width:none}
 .seo-x .legal-top{padding:18px clamp(16px,4vw,40px)}
+
+/* ===== legibility + clean stacked badges on town/service pages ===== */
+.seo-hero::after{background:radial-gradient(ellipse at center,rgba(10,6,16,.62),rgba(10,6,16,.86))}
+.seo-title{filter:drop-shadow(0 2px 1px rgba(0,0,0,.95)) drop-shadow(0 4px 14px rgba(0,0,0,.85)) drop-shadow(0 0 30px rgba(0,0,0,.6))}
+.seo-hero .eyebrow,.seo-hero .seo-lede,.seo-hero .crumbs,.seo-hero .crumbs a{text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 14px rgba(0,0,0,.85),0 0 28px rgba(0,0,0,.6)}
+.seo-hero .eyebrow{font-weight:800;color:#fff}
+.seo-hero .seo-lede{color:#fff;font-weight:700}
+.seo-hero .crumbs-dark li{color:#fff}
+.seo-x .legal-card{background:rgba(10,8,20,.62);border-color:rgba(255,255,255,.16)}
+.seo-x .legal-sec h2{filter:drop-shadow(0 1px 6px rgba(0,0,0,.7));text-transform:none}
+.seo-x .legal-sec p,.seo-x .legal-sec li{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.seo-x .faq summary{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.seo-badges{grid-template-columns:1fr;max-width:420px;margin:0 auto 30px;gap:10px}
+.seo-x .seo-badges li{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 20px;font:700 1rem/1.25 var(--body);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.seo-x .seo-badges li b{display:block;margin:0;min-width:9.4ch;font:900 1.3rem/1 var(--display);letter-spacing:.02em;color:#ffe27a;text-shadow:0 0 18px rgba(247,200,60,.4),0 1px 3px rgba(0,0,0,.7)}

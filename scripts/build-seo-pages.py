@@ -223,7 +223,24 @@ def collage(photos):
 
 def work_strip(photos):
     figs = ''.join(f'<figure class="seo-shot reveal" style="--d:{j * 70}ms"><img src="{CLD}{p}" alt="{esc(PHOTOS[p])}" width="700" height="875" loading="lazy" decoding="async"></figure>' for j, p in enumerate(photos[4:10]))
-    return f'<section class="seo-work"><p class="seo-kicker">Real VVM work</p><h2 class="seo-holo">Fresh off the detail</h2><div class="seo-shots">{figs}</div><a class="seo-more" href="/#work">See more of our work &rarr;</a></section>\n'
+    return f'<section class="seo-work"><p class="seo-kicker">Real VVM Work</p><h2 class="seo-holo">Fresh Off the Detail</h2><div class="seo-shots">{figs}</div><a class="seo-more" href="/#work">See more of our work &rarr;</a></section>\n'
+
+
+SMALL = {'a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'vs', 'is', 'with'}
+
+
+def tc(text):
+    # Title Case for headings: capitalise every word except small joining words (first and last always capitalised).
+    words = text.split(' ')
+    out = []
+    for i, w in enumerate(words):
+        core = w.strip('.,:;!?')
+        if not core or any(c.isdigit() for c in core) or any(c.isupper() for c in core[1:]):
+            out.append(w); continue
+        if core.lower() in SMALL and 0 < i < len(words) - 1:
+            out.append(w.lower()); continue
+        out.append(w[:1].upper() + w[1:])
+    return ' '.join(out)
 
 
 def trail(items):
@@ -240,7 +257,7 @@ def hero(eyebrow, h1, lede, crumb_items=(), photos=()):
     {collage(photos) if photos else ''}
     <div class="hero-inner">
       {trail(crumb_items).replace('class="crumbs"', 'class="crumbs crumbs-dark reveal"') if crumb_items else ''}
-      <p class="eyebrow reveal">{esc(eyebrow)}</p>
+      <p class="eyebrow reveal">{esc(tc(eyebrow))}</p>
       <h1 class="seo-title reveal">{esc(h1)}</h1>
       <p class="seo-lede reveal">{esc(lede)}</p>
       <div class="hero-btns seo-ctas reveal"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt">Text {PHONE_DISPLAY}</a></div>
@@ -255,7 +272,7 @@ def hero(eyebrow, h1, lede, crumb_items=(), photos=()):
 
 
 def section(title, body):
-    return f'<section class="legal-sec"><h2>{esc(title)}</h2>{body}</section>\n'
+    return f'<section class="legal-sec"><h2>{esc(tc(title))}</h2>{body}</section>\n'
 
 
 def faq_html(items):
@@ -289,7 +306,7 @@ def service_list():
 
 def cta_block(text):
     return f'''  </div>
-  <section class="seo-cta"><h2>{esc(text)}</h2><div class="seo-ctas"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt">Text {PHONE_DISPLAY}</a></div>
+  <section class="seo-cta"><h2>{esc(tc(text))}</h2><div class="seo-ctas"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt">Text {PHONE_DISPLAY}</a></div>
   <p class="muted">No deposit. We take payment only after we complete your service.</p></section>
   </div>
 </main>
@@ -326,7 +343,7 @@ hub_faq = [
     ('Do you also serve DC, Maryland and Virginia?', 'Yes. Calvert County is our home, and we also travel to the DC, MD and VA area. A travel fee applies for longer trips, and you see it before you book.'),
 ] + COMMON_FAQ
 body = hero('Local to Calvert County', 'Mobile Car Detailing in Calvert County, MD',
-            'VVM Mobile Detailing is based in Chesapeake Beach and comes to you across Calvert County. Car wash, interior and exterior detailing, ceramic coating and more, at your door.',
+            'VVM Mobile Detailing is based in Chesapeake Beach and comes to you across Calvert County. Car Wash, Interior and Exterior Detailing, Ceramic Coating and more, at your door.',
             [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug']))], photos_for(HUB['slug'], 0))
 body += section('We come to you', '<p>Mobile detailing means you do not drive anywhere or wait around. We bring everything to your driveway, workplace, dock or marina anywhere in Calvert County. Customers in our Calvert County family area get <b>FREE travel plus $25 off</b>, applied automatically when you enter your ZIP code.</p>')
 body += section('Towns we serve', '<p>Tap your town to see how we work there:</p><nav class="seo-links" aria-label="Towns">' + TOWN_LINKS + '</nav><p>Do not see your town? We serve all of Calvert County and the DC, MD and VA area. Enter your ZIP code on the booking page to see your travel fee.</p>')
@@ -348,7 +365,7 @@ for t in TOWNS:
         (f'How much is travel to {t["name"]}?', f'{t["near"]} Enter ZIP {t["zip"]} while booking and your FREE travel and $25 family area discount apply automatically.'),
     ] + COMMON_FAQ
     body = hero(f'{t["name"]}, Calvert County', f'Mobile Car Detailing in {t["name"]}, MD',
-                f'VVM Mobile Detailing comes to you in {t["name"]}: car wash, interior and exterior detailing, ceramic coating and more. FREE travel plus $25 off.',
+                f'VVM Mobile Detailing comes to you in {t["name"]}: Car Wash, Interior and Exterior Detailing, Ceramic Coating and more. FREE travel plus $25 off.',
                 [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (t['name'], tag(t['slug']))], photos_for(t['slug'], 1 + TOWNS.index(t)))
     body += section(f'Detailing that comes to you in {t["name"]}', f'<p>{esc(t["about"])}</p><p>{esc(t["near"])} Enter ZIP <b>{t["zip"]}</b> when you book and you get <b>FREE travel + $25 off</b> your total price.</p>')
     body += section(t['angle'][0], f'<p>{esc(t["angle"][1])}</p>')
