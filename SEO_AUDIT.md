@@ -46,3 +46,13 @@ PageSpeed desktop image delivery: photos 975-1050 px sent, shown 310-651 px; est
 Referenced local images: 16. Cloudinary (36 on home) now: hero 4 at eco w_900, 26 cards/gallery at w_700, collage and others unchanged. Before/after jpgs -> 560x700 WebP: 1010 KB -> 291 KB. Not changed: collage (shown 651 px), local banner/map (lazy), garage login images, og-image.
 
 PageSpeed mobile after image work (2026-12-03, owner-reported): FCP 1.7 s, LCP 4.5 s (was 7.7 -> 5.4 -> 4.5). Owner accepts for now; target 2.5 s not yet met. Remaining levers: font loading (390 ms render-blocking), 4 hero photos loading at once.
+
+## Phase 3 audit (2026-12-03): service and location pages
+Pages: 1 hub, 6 town, 6 service (+ membership, gift cards). Word counts 353-532 each (main text only).
+- D2 (confirmed): the 6 town pages are 77-86% identical word for word (avg 0.83). Unique parts are only 3 short paragraphs (about, near, angle). Service list, How it works, FAQ and CTA are shared. Matches the brief's warning: do not make city pages by changing the town name.
+- D3 (confirmed): none of the 15 pages shows a project photo (only the logo).
+- Verified town data available in the system: ZIP, free-travel family area (20732, 20714, 20639, 20736, 20754, 20678), $25 off. Drive times in travel-zips.json are estimates, not published.
+- Not verified, not to be invented: neighborhoods, landmarks, typical vehicles per town, real local jobs/photos. Need owner input (SEO_MANUAL_ACTIONS.md, item Q).
+- Homepage: H1 "Mobile car detailing in Calvert County, Maryland, serving DC, MD, VA" OK; no aggregateRating markup (good, avoids self-serving review stars); title has no brand name (low priority).
+- Home address (3412 Hillside Pl) is in server/travel.js only; never published. Keep it that way.
+Plan: (1) owner supplies real local details + photos, (2) rewrite each town page with its own sections, (3) add a real photo strip per page, (4) service pages: add price factors, duration, preparation, inclusions/exclusions from confirmed catalog, (5) service-area hub improvements.

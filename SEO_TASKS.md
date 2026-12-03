@@ -21,3 +21,8 @@
 | P2-13 | Low | 2 | ~30 unused large jpgs in public/assets (repo clutter, no speed effect) | Owner decision | |
 | P2-14 | Med | 2 | Reach LCP 2.5 s (now 4.5 s): fonts and hero photo loading | Not started (owner satisfied for now) | |
 | P2-06 | Owner | 2 | Breadcrumbs: visible trail added on all 15 SEO pages (matches BreadcrumbList data) | Implemented (screenshots checked at 390px; live check pending deploy) | scripts/build-seo-pages.py, public/styles.css |
+| P3-01 | Crit | 3 | Audit service and location pages | Complete | SEO_AUDIT.md Phase 3 |
+| P3-02 | High | 3 | Town pages 77-86% duplicate: rewrite each with real local content | Requires owner action (needs local details) | |
+| P3-03 | High | 3 | Real project photos on town and service pages | Requires owner action (which photos fit which town, permission) | |
+| P3-04 | High | 3 | Service pages: price factors, duration, preparation, exclusions from confirmed catalog | Not started | |
+| P3-05 | Med | 3 | Service-area hub and internal links | Not started | |
