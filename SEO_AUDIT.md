@@ -14,3 +14,10 @@ Fix: all canonicals, og:url, JSON-LD, sitemap, robots now use https://www.vvmdet
 - Apex->www is 307 (temporary); owner can make it 308 in Vercel Domains.
 - 13 "alternate canonical" URLs unidentified (probably apex/.html variants); need the list.
 - Brief says vvmdetails.com; live primary is www. Confirm Search Console property type (Domain vs URL-prefix).
+
+## Drilldown exports (2026-12-03) - confirmed per URL
+- Alternate canonical (13): all www URLs whose canonical pointed at the apex (the D1 defect). Fixed in code; expect them to clear after recrawl.
+- Redirect (3): http://vvmdetails.com/, http://www.vvmdetails.com/ (http->https, intended), and /services-store/p/exterior-reset (old Squarespace path, intended redirect).
+- Discovered, not indexed (4): /gift-cards, /membership, /privacy.html, /terms.html. Google has never crawled them (last crawled 1969). Sitemap now lists www versions; resubmit sitemap.
+- noindex (1): https://www.vvmdetails.com/cart, last crawled 2026-05-07 (old URL, see checks below).
+- Blocked by robots.txt (1): https://r.mail.vvmdetails.com/ - email-tracking subdomain, not the website. Leave as is.
