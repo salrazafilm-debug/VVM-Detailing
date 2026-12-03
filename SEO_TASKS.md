@@ -15,3 +15,4 @@
 | P3-P8 | | 3-8 | Not started | Not started | |
 | P2-08 | High | 2 | Preload first hero photo (LCP 7.7 s on mobile) | Implemented (re-test after deploy) | public/index.html preload link |
 | P2-09 | High | 2 | Smaller hero photos (q_auto:eco, w_900) - LCP 5.4 s after preload | Implemented (owner to eyeball hero; re-test) | public/index.html |
+| P2-10 | High | 2 | Serve 26 card/gallery photos at w_700 (PageSpeed: shown 310 px, sent 975 px; ~740 KiB savings) | Implemented (owner to eyeball; re-test) | public/index.html |
