@@ -29,3 +29,11 @@ Fix: all canonicals, og:url, JSON-LD, sitemap, robots now use https://www.vvmdet
 - Privacy/terms lacked canonical and OG tags - fixed.
 - 9 homepage images below the fold lacked loading="lazy" - fixed (logo kept eager).
 - Largest images 330-410 KB (jpg/webp in public/assets). Not changed: needs visual check before re-encoding. Candidate for P2-05.
+
+## PageSpeed mobile (2026-12-03, Moto G Power, slow 4G)
+Score 96. FCP 1.7 s (good). LCP 7.7 s (poor, target 2.5). TBT 160 ms. CLS 0. Speed Index 4.2 s.
+Tested URL not stated in the screenshots - owner to confirm.
+- LCP: homepage hero uses four CSS background photos above the fold, found late by the browser. Fix started: preload the first hero photo (P2-08). Re-test after deploy.
+- Lazy-loaded images are all below the first screen, so they are not the LCP cause.
+- Improve image delivery: 833 KiB savings; largest local files 330-410 KB (P2-05).
+- Render-blocking requests: 450 ms (Google Fonts CSS). Not changed yet.

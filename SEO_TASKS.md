@@ -13,3 +13,4 @@
 | P2-06 | Owner | 2 | Breadcrumbs: visible or remove JSON-LD | Requires owner decision | |
 | P2-07 | Med | 2 | Real Core Web Vitals (PageSpeed field data) | Not started | needs owner to run pagespeed.web.dev on home and one town page |
 | P3-P8 | | 3-8 | Not started | Not started | |
+| P2-08 | High | 2 | Preload first hero photo (LCP 7.7 s on mobile) | Implemented (re-test after deploy) | public/index.html preload link |
