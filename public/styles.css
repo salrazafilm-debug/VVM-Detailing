@@ -2015,3 +2015,12 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .seo-badges{grid-template-columns:1fr;max-width:420px;margin:0 auto 30px;gap:10px}
 .seo-x .seo-badges li{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 20px;font:700 1rem/1.25 var(--body);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .seo-x .seo-badges li b{display:block;margin:0;min-width:9.4ch;font:900 1.3rem/1 var(--display);letter-spacing:.02em;color:#ffe27a;text-shadow:0 0 18px rgba(247,200,60,.4),0 1px 3px rgba(0,0,0,.7)}
+
+/* ===== two-line title: service on line 1 (gold foil), place on line 2 (electric blue) ===== */
+.seo-title{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;animation:none;max-width:none;font-size:clamp(1.6rem,7vw,4.6rem);line-height:1.05;filter:drop-shadow(0 2px 1px rgba(0,0,0,.95)) drop-shadow(0 4px 14px rgba(0,0,0,.85))}
+.seo-title span{display:block}
+.st-a{background-image:linear-gradient(90deg,#ffffff 0%,#fff3b8 12%,#f7c948 25%,#ffb27a 37%,#ffffff 50%,#fff3b8 62%,#f7c948 75%,#ffb27a 87%,#ffffff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holoFlow 8s linear infinite;filter:drop-shadow(0 0 22px rgba(247,200,60,.35))}
+.st-one{white-space:nowrap}
+.st-b{margin-top:.12em;font-size:.95em;background-image:linear-gradient(90deg,#1550b8 0%,#2d86f0 14%,#29b6f6 28%,#8fd0ff 40%,#2d86f0 55%,#1550b8 68%,#29b6f6 82%,#8fd0ff 92%,#1550b8 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holoFlow 7s linear infinite;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 16px rgba(80,170,255,.85)) drop-shadow(0 0 34px rgba(60,130,255,.55))}
+@media(prefers-reduced-motion:reduce){.st-a,.st-b{animation:none}}

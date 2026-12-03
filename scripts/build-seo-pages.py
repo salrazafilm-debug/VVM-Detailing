@@ -250,6 +250,16 @@ def trail(items):
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{li}</ol></nav>'
 
 
+def title_lines(h1):
+    # Line 1 = the service (one line when short), line 2 = "in <place>" in its own colour.
+    if ' in ' in h1:
+        a, b = h1.rsplit(' in ', 1); b = 'in ' + b
+    else:
+        a, b = h1, ''
+    one = ' st-one' if len(a) <= 24 else ''
+    return f'<span class="st-a{one}">{esc(a)}</span>' + (f' <span class="st-b">{esc(b)}</span>' if b else '')
+
+
 def hero(eyebrow, h1, lede, crumb_items=(), photos=()):
     # Homepage look: tilted photo collage with slow zoom, dark glow, holographic title, then a starry stage.
     return f'''<main class="seo-main">
@@ -258,7 +268,7 @@ def hero(eyebrow, h1, lede, crumb_items=(), photos=()):
     <div class="hero-inner">
       {trail(crumb_items).replace('class="crumbs"', 'class="crumbs crumbs-dark reveal"') if crumb_items else ''}
       <p class="eyebrow reveal">{esc(tc(eyebrow))}</p>
-      <h1 class="seo-title reveal">{esc(h1)}</h1>
+      <h1 class="seo-title reveal">{title_lines(h1)}</h1>
       <p class="seo-lede reveal">{esc(lede)}</p>
       <div class="hero-btns seo-ctas reveal"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt">Text {PHONE_DISPLAY}</a></div>
     </div>
