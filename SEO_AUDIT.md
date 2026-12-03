@@ -44,3 +44,5 @@ PageSpeed desktop image delivery: photos 975-1050 px sent, shown 310-651 px; est
 
 ## Image review (2026-12-03)
 Referenced local images: 16. Cloudinary (36 on home) now: hero 4 at eco w_900, 26 cards/gallery at w_700, collage and others unchanged. Before/after jpgs -> 560x700 WebP: 1010 KB -> 291 KB. Not changed: collage (shown 651 px), local banner/map (lazy), garage login images, og-image.
+
+PageSpeed mobile after image work (2026-12-03, owner-reported): FCP 1.7 s, LCP 4.5 s (was 7.7 -> 5.4 -> 4.5). Owner accepts for now; target 2.5 s not yet met. Remaining levers: font loading (390 ms render-blocking), 4 hero photos loading at once.

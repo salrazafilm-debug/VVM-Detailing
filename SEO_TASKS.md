@@ -19,3 +19,4 @@
 | P2-11 | High | 2 | Full image review: only 16 local images are referenced (rest of public/assets/*.jpg are unused). 4 before/after jpgs (1010 KB) converted to 560px WebP (291 KB) | Implemented (owner to eyeball) | public/index.html, public/assets/ba-*.webp |
 | P2-12 | Low | 2 | Garage login images (login-desktop 400 KB, login-mobile 292 KB, splash 236 KB) and og-image 241 KB: noindex or share-only pages, not changed | Not started | |
 | P2-13 | Low | 2 | ~30 unused large jpgs in public/assets (repo clutter, no speed effect) | Owner decision | |
+| P2-14 | Med | 2 | Reach LCP 2.5 s (now 4.5 s): fonts and hero photo loading | Not started (owner satisfied for now) | |
