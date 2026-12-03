@@ -2024,3 +2024,9 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .st-b{margin-top:.12em;font-size:.95em;background-image:linear-gradient(90deg,#1550b8 0%,#2d86f0 14%,#29b6f6 28%,#8fd0ff 40%,#2d86f0 55%,#1550b8 68%,#29b6f6 82%,#8fd0ff 92%,#1550b8 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holoFlow 7s linear infinite;
   filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 16px rgba(80,170,255,.85)) drop-shadow(0 0 34px rgba(60,130,255,.55))}
 @media(prefers-reduced-motion:reduce){.st-a,.st-b{animation:none}}
+
+/* place line: solid black letters, bright blue glow and thin light edge (readable on the dark photos) */
+.st-b{background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none;color:#05080f;font-weight:900;
+  -webkit-text-stroke:1.5px #bfe6ff;paint-order:stroke fill;
+  text-shadow:0 0 6px rgba(45,134,240,.95),0 0 18px rgba(45,134,240,.85),0 0 34px rgba(45,134,240,.6);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.9))}
