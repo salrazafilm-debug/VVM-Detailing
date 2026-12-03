@@ -260,6 +260,28 @@ def title_lines(h1):
     return f'<span class="st-a{one}">{esc(a)}</span>' + (f' <span class="st-b">{esc(b)}</span>' if b else '')
 
 
+# Typical times from the booking system (server/catalog-static.js), in minutes. Only services bookable online.
+TIMES = {
+    'full-factory-reset-calvert-county-md': [('Coupe', 300), ('Sedan', 330), ('SUV', 360), ('Truck', 360), ('Mini-Van', 390)],
+    'interior-car-detailing-calvert-county-md': [('Sedan', 215), ('SUV or Truck', 240)],
+    'ceramic-coating-calvert-county-md': [('Coupe', 300), ('Sedan', 450), ('SUV', 390), ('Truck', 540)],
+    'headlight-restoration-calvert-county-md': [('All vehicles', 45)],
+    'mobile-car-wash-calvert-county-md': [('Coupe', 75), ('Sedan', 90), ('Truck', 120)],
+}
+
+
+def hm(m):
+    h, r = divmod(m, 60)
+    return (f'{h} hr' if h else '') + (f' {r} min' if r else '')
+
+
+def times_html(slug):
+    rows = TIMES.get(slug)
+    if not rows:
+        return ''
+    li = ''.join(f'<li><b>{esc(k)}:</b> about {hm(v)}</li>' for k, v in rows)
+    return f'<p>Typical time for each vehicle size:</p><ul>{li}</ul><p>Dirty or bigger vehicles take longer. We confirm the time when you book.</p>'
+
 def hero(eyebrow, h1, lede, crumb_items=(), photos=()):
     # Homepage look: tilted photo collage with slow zoom, dark glow, holographic title, then a starry stage.
     return f'''<main class="seo-main">
@@ -398,6 +420,8 @@ for s in SERVICES:
     body = hero('Calvert County, MD', s['h1'], s['lede'], [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (s['short'], tag(s['slug']))], photos_for(s['slug'], 8 + SERVICES.index(s)))
     body += section("What's included", '<ul>' + ''.join(f'<li>{i}</li>' for i in s['includes']) + '</ul>')
     body += section('Who it is for', f'<p>{esc(s["who"])}</p>')
+    if TIMES.get(s['slug']):
+        body += section('How Long It Takes', times_html(s['slug']))
     body += section('Prices and booking', '<p>Prices depend on your vehicle size and are shown live on the booking page before you pick a day. There is no deposit, and we take payment only after we complete your service.</p>' if s['slug'] != 'boat-detailing-calvert-county-md' else f'<p>Every boat is different, so every boat is quoted. Text us at <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
     body += section('How it works', STEPS)
     body += section('Serving these towns', f'<nav class="seo-links" aria-label="Towns">{TOWN_LINKS}<a href="/{HUB["slug"]}">All of Calvert County</a></nav>')

@@ -10,3 +10,4 @@
 ## 2026-12-03 legibility
 - Town/service pages: darker hero overlay, dark shadows behind title/lede/body text, Title Case headings and service names, FREE / $25 OFF / WE COME badges stacked in one column.
 - Town/service titles: service on line 1 (gold foil, one line), place on line 2 (electric-blue glow).
+- Service pages: How Long It Takes section (times from server/catalog-static.js; boat and car wash have none, so none shown). Dirty/bigger vehicles note added.
