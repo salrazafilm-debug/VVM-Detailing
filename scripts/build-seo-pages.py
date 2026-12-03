@@ -170,8 +170,16 @@ def foot():
 '''
 
 
-def hero(eyebrow, h1, lede):
+def trail(items):
+    # Visible breadcrumb trail that matches the BreadcrumbList data. Last item is the current page (not a link).
+    li = ''.join(f'<li><a href="{esc(u.replace(BASE, "") or "/")}">{esc(n)}</a></li>' for n, u in items[:-1])
+    li += f'<li aria-current="page">{esc(items[-1][0])}</li>'
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{li}</ol></nav>'
+
+
+def hero(eyebrow, h1, lede, crumb_items=()):
     return f'''<main class="legal-wrap seo-main">
+  {trail(crumb_items) if crumb_items else ''}
   <header class="legal-head">
     <p class="eyebrow">{esc(eyebrow)}</p>
     <h1 class="legal-title">{esc(h1)}</h1>
@@ -254,7 +262,8 @@ hub_faq = [
     ('Do you also serve DC, Maryland and Virginia?', 'Yes. Calvert County is our home, and we also travel to the DC, MD and VA area. A travel fee applies for longer trips, and you see it before you book.'),
 ] + COMMON_FAQ
 body = hero('Local to Calvert County', 'Mobile Car Detailing in Calvert County, MD',
-            'VVM Mobile Detailing is based in Chesapeake Beach and comes to you across Calvert County. Car wash, interior and exterior detailing, ceramic coating and more, at your door.')
+            'VVM Mobile Detailing is based in Chesapeake Beach and comes to you across Calvert County. Car wash, interior and exterior detailing, ceramic coating and more, at your door.',
+            [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug']))])
 body += section('We come to you', '<p>Mobile detailing means you do not drive anywhere or wait around. We bring everything to your driveway, workplace, dock or marina anywhere in Calvert County. Customers in our Calvert County family area get <b>FREE travel plus $25 off</b>, applied automatically when you enter your ZIP code.</p>')
 body += section('Towns we serve', '<p>Tap your town to see how we work there:</p><nav class="seo-links" aria-label="Towns">' + TOWN_LINKS + '</nav><p>Do not see your town? We serve all of Calvert County and the DC, MD and VA area. Enter your ZIP code on the booking page to see your travel fee.</p>')
 body += section('Our services in Calvert County', service_list())
@@ -275,7 +284,8 @@ for t in TOWNS:
         (f'How much is travel to {t["name"]}?', f'{t["near"]} Enter ZIP {t["zip"]} while booking and your FREE travel and $25 family area discount apply automatically.'),
     ] + COMMON_FAQ
     body = hero(f'{t["name"]}, Calvert County', f'Mobile Car Detailing in {t["name"]}, MD',
-                f'VVM Mobile Detailing comes to you in {t["name"]}: car wash, interior and exterior detailing, ceramic coating and more. FREE travel plus $25 off.')
+                f'VVM Mobile Detailing comes to you in {t["name"]}: car wash, interior and exterior detailing, ceramic coating and more. FREE travel plus $25 off.',
+                [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (t['name'], tag(t['slug']))])
     body += section(f'Detailing that comes to you in {t["name"]}', f'<p>{esc(t["about"])}</p><p>{esc(t["near"])} Enter ZIP <b>{t["zip"]}</b> when you book and you get <b>FREE travel + $25 off</b> your total price.</p>')
     body += section(t['angle'][0], f'<p>{esc(t["angle"][1])}</p>')
     body += section(f'What we do in {t["name"]}', service_list())
@@ -292,7 +302,7 @@ for t in TOWNS:
 # ---------- services ----------
 for s in SERVICES:
     faq = s['faq'] + [COMMON_FAQ[0], ('Where do you work?', 'We come to you anywhere in Calvert County, including Chesapeake Beach, North Beach, Prince Frederick, Huntingtown, Dunkirk and Owings, and we also travel around the DC, MD and VA area.')]
-    body = hero('Calvert County, MD', s['h1'], s['lede'])
+    body = hero('Calvert County, MD', s['h1'], s['lede'], [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (s['short'], tag(s['slug']))])
     body += section("What's included", '<ul>' + ''.join(f'<li>{i}</li>' for i in s['includes']) + '</ul>')
     body += section('Who it is for', f'<p>{esc(s["who"])}</p>')
     body += section('Prices and booking', '<p>Prices depend on your vehicle size and are shown live on the booking page before you pick a day. There is no deposit, and we take payment only after we complete your service.</p>' if s['slug'] != 'boat-detailing-calvert-county-md' else f'<p>Every boat is different, so every boat is quoted. Text us at <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
@@ -311,6 +321,7 @@ for s in SERVICES:
 mem = f"""<main class="mem">
   <div class="mem-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
   <section class="mem-hero">
+    <nav class="crumbs crumbs-dark" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Maintenance Membership</li></ol></nav>
     <p class="mem-eyebrow">Clients only</p>
     <h1 class="mem-title">Membership</h1>
   </section>
@@ -338,6 +349,7 @@ write('membership', page, '0.7')
 gift = r"""<main class="mem gift">
   <div class="mem-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
   <section class="mem-hero">
+    <nav class="crumbs crumbs-dark" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Gift Cards</li></ol></nav>
     <p class="mem-eyebrow">Give the shine</p>
     <h1 class="mem-title">Gift Cards</h1>
   </section>
