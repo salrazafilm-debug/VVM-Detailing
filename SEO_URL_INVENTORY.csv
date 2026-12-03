@@ -1,0 +1,24 @@
+url,purpose,public,intended_index,in_sitemap,canonical,meta_robots,live_status_www,notes
+/boat-detailing-calvert-county-md,page,yes,yes,yes,https://www.vvmdetails.com/boat-detailing-calvert-county-md,none,200,canonical now www (fixed 2026-12-03)
+/ceramic-coating-calvert-county-md,page,yes,yes,yes,https://www.vvmdetails.com/ceramic-coating-calvert-county-md,none,200,canonical now www (fixed 2026-12-03)
+/full-factory-reset-calvert-county-md,page,yes,yes,yes,https://www.vvmdetails.com/full-factory-reset-calvert-county-md,none,200,canonical now www (fixed 2026-12-03)
+/gift-cards,page,yes,yes,yes,https://www.vvmdetails.com/gift-cards,none,200,canonical now www (fixed 2026-12-03)
+/headlight-restoration-calvert-county-md,page,yes,yes,yes,https://www.vvmdetails.com/headlight-restoration-calvert-county-md,none,200,canonical now www (fixed 2026-12-03)
+/,page,yes,yes,yes,https://www.vvmdetails.com/,none,200,canonical now www (fixed 2026-12-03)
+/interior-car-detailing-calvert-county-md,page,yes,yes,yes,https://www.vvmdetails.com/interior-car-detailing-calvert-county-md,none,200,canonical now www (fixed 2026-12-03)
+/membership,page,yes,yes,yes,https://www.vvmdetails.com/membership,none,200,canonical now www (fixed 2026-12-03)
+/mobile-car-wash-calvert-county-md,page,yes,yes,yes,https://www.vvmdetails.com/mobile-car-wash-calvert-county-md,none,200,canonical now www (fixed 2026-12-03)
+/mobile-detailing-calvert-county-md,page,yes,yes,yes,https://www.vvmdetails.com/mobile-detailing-calvert-county-md,none,200,canonical now www (fixed 2026-12-03)
+/mobile-detailing-chesapeake-beach-md,page,yes,yes,yes,https://www.vvmdetails.com/mobile-detailing-chesapeake-beach-md,none,200,canonical now www (fixed 2026-12-03)
+/mobile-detailing-dunkirk-md,page,yes,yes,yes,https://www.vvmdetails.com/mobile-detailing-dunkirk-md,none,200,canonical now www (fixed 2026-12-03)
+/mobile-detailing-huntingtown-md,page,yes,yes,yes,https://www.vvmdetails.com/mobile-detailing-huntingtown-md,none,200,canonical now www (fixed 2026-12-03)
+/mobile-detailing-north-beach-md,page,yes,yes,yes,https://www.vvmdetails.com/mobile-detailing-north-beach-md,none,200,canonical now www (fixed 2026-12-03)
+/mobile-detailing-owings-md,page,yes,yes,yes,https://www.vvmdetails.com/mobile-detailing-owings-md,none,200,canonical now www (fixed 2026-12-03)
+/mobile-detailing-prince-frederick-md,page,yes,yes,yes,https://www.vvmdetails.com/mobile-detailing-prince-frederick-md,none,200,canonical now www (fixed 2026-12-03)
+/privacy.html,page,yes,yes,yes,,none,200,canonical now www (fixed 2026-12-03)
+/terms.html,page,yes,yes,yes,,none,200,canonical now www (fixed 2026-12-03)
+/garage-admin,private/app,no,no,no,,,200,check noindex
+/client-login,private/app,no,no,no,,,200,check noindex
+/garage,private/app,no,no,no,,,200,check noindex
+/reset-password,private/app,no,no,no,,,200,check noindex
+/api/book,private/app,no,no,no,,,405,check noindex

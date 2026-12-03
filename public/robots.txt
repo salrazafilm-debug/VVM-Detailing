@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://vvmdetails.com/sitemap.xml
+Sitemap: https://www.vvmdetails.com/sitemap.xml
