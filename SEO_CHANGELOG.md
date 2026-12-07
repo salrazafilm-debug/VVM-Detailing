@@ -30,3 +30,4 @@
 - Gift card and membership coupon rebuilt in HTML/CSS from the owner's designs (black gift card with yellow/blue bands + fox logo; yellow coupon with $100+ OFF, See Details / Activate). Used on homepage, /membership and /gift-cards (gift page card shows the chosen amount). Logo: public/assets/vvm-fox.webp (from garage/vvm-logo-splash.png).
 - Activate button opens a pop-up: book the Full Factory Reset and the membership activates automatically once complete.
 - Removed the map poster + "Check my ZIP & book" section; Reviews moved above the Garage section; top-bar garage icon now scrolls to the Garage section (#garage) instead of the login page.
+- 2026-12-07: homepage gift section = gift card image + GIFT NOW button that drops down the gift window; 5-Year Ceramic Coating seal on the coating card; Instagram poster in marketing/ (1080x1350, source HTML kept).

@@ -2233,3 +2233,25 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .vc{padding:4.5% 6% 4.5%}
 .vgc p.vgc-kick{left:5%;top:22%;font-size:2.15cqw;letter-spacing:.12em}
 .vgc-brand{width:28%}
+
+/* ===== Gift section: card image + GIFT NOW button that drops the gift window down ===== */
+.gh-wrap{max-width:520px;margin:0 auto;text-align:center}
+.gh-wrap .vgc{margin-bottom:24px}
+.gh-open span{display:inline-block;margin-left:.35em;transition:transform .3s}
+.gh-open[aria-expanded=true] span{transform:rotate(180deg)}
+.gh-panel{margin-top:26px}
+.gh-panel:not([hidden]){animation:ghDrop .45s cubic-bezier(.22,1,.36,1)}
+@keyframes ghDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.gh-panel:not([hidden]){animation:none}}
+
+/* ===== Ceramic coating seal on the Paint Enhancement + Ceramic Coating card ===== */
+.cc-photo{position:relative}
+.cc-badge{position:absolute;z-index:3;top:14px;right:14px;width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#0b2a4a;
+  background:radial-gradient(circle at 35% 28%,#ffffff 0%,#e4f5ff 32%,#8fd0ff 72%,#4f8ff0 100%);border:3px solid #fff;
+  box-shadow:0 0 0 3px #2d78c4,0 12px 24px rgba(11,42,74,.45),0 0 30px rgba(143,208,255,.75);transform:rotate(-10deg);animation:ccFloat 4s ease-in-out infinite}
+.cc-badge b{font:italic 900 1.1rem/1 var(--display);letter-spacing:-.01em}
+.cc-badge span{font:900 .62rem/1.15 var(--body);letter-spacing:.14em;text-transform:uppercase}
+@keyframes ccFloat{50%{transform:rotate(-10deg) translateY(-5px)}}
+@media(max-width:600px){.cc-badge{width:82px;height:82px;top:10px;right:10px}.cc-badge b{font-size:.95rem}.cc-badge span{font-size:.56rem}}
+@media(prefers-reduced-motion:reduce){.cc-badge{animation:none}}
+@media(max-width:900px){.cc-badge{top:auto;bottom:12px;right:12px}}

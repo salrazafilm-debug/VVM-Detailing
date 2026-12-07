@@ -78,3 +78,15 @@
     sheet().showModal();
   });
 })();
+
+// Drop-down buttons ([data-drop="id"]): show or hide the panel with that id (used by the homepage GIFT NOW button).
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-drop]');
+  if (!b) return;
+  var el = document.getElementById(b.getAttribute('data-drop'));
+  if (!el) return;
+  var open = el.hidden;
+  el.hidden = !open;
+  b.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function () { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 60);
+});
