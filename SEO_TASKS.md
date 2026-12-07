@@ -35,3 +35,6 @@
 | P4-01 | High | 4 | Stable business @id + WebSite entity in JSON-LD | Implemented (tests/build pass; validate in Rich Results Test after deploy) | public/index.html, scripts/build-seo-pages.py |
 | P4-02 | High | 4 | Confirm exact Google Business Profile name, then match site schema | Requires owner action | |
 | P4-03 | Med | 4 | AI training crawler preference (GPTBot, Google-Extended) | Requires owner decision | |
+| P3-09 | High | 3 | Lusby town page (free travel, no $25 family discount) | Implemented (screenshots phone+desktop) | scripts/build-seo-pages.py |
+| P3-10 | High | 3 | Conversion: Text/Call sheet, 3D benefit cards, garage icon, Based-in line, Auto Detailing titles/descriptions | Implemented (screenshots phone+desktop, no console errors) | public/index.html, public/contact-sheet.js, public/styles.css, scripts/build-seo-pages.py |
+| P3-11 | Low | 3 | "5.0 on Google" perk card is hard-coded: update if the Google rating changes | Remaining concern | scripts/build-seo-pages.py, public/index.html |

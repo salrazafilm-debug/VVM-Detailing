@@ -1,0 +1,33 @@
+// "Text Us" buttons ([data-contact]) open a small sheet to Text or Call VVM.
+// Without <dialog> support (or without JavaScript) the button keeps working as a plain sms: link.
+(function () {
+  if (typeof HTMLDialogElement !== 'function') return;
+  var TEL = '+12406019451';
+  var d;
+  function sheet() {
+    if (d) return d;
+    d = document.createElement('dialog');
+    d.className = 'csheet';
+    d.setAttribute('aria-labelledby', 'csheet-t');
+    d.innerHTML =
+      '<form method="dialog"><button class="csheet-x" aria-label="Close">×</button></form>' +
+      '<p class="csheet-k">VVM Mobile Detailing</p>' +
+      '<h2 id="csheet-t" class="csheet-t">Text or Call Us</h2>' +
+      '<p class="csheet-n">(240) 601-9451</p>' +
+      '<div class="csheet-btns">' +
+      '<a class="csheet-b csheet-sms" href="sms:' + TEL + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Text Us</a>' +
+      '<a class="csheet-b csheet-tel" href="tel:' + TEL + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l3 3-1.9 2.4a12 12 0 0 0 5.4 5.4l2.4-1.9 3 3-2 2.6C11.7 18.3 5.7 12.3 4 7.5z"/></svg>Call Us</a>' +
+      '</div>' +
+      '<p class="csheet-s">No deposit · Pay when we finish</p>';
+    // tap outside the card closes it
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    document.body.appendChild(d);
+    return d;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-contact]');
+    if (!a) return;
+    e.preventDefault();
+    sheet().showModal();
+  });
+})();

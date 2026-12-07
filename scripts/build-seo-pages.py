@@ -41,6 +41,10 @@ TOWNS = [
          near='Dunkirk is inside our Calvert County family area, so travel is free.',
          about='Dunkirk is a community in northern Calvert County. VVM Mobile Detailing comes to Dunkirk for full details, exterior washes, interior cleans, ceramic coating and more.',
          angle=('Trucks and commuters', 'The Exterior Reset is a hand wash with iron and clay decontamination, finished with a free ceramic sealant and tire shine. For lasting protection, ask about our 5 year ceramic coating.')),
+    dict(slug='mobile-detailing-lusby-md', name='Lusby', zip='20657', family=False,
+         near='Lusby is within our free travel range (up to 30 minutes from our home base), so travel is free.',
+         about='Lusby is in southern Calvert County, home to Cove Point and close to Solomons. We come to your driveway or workplace in Lusby, so you can keep your day.',
+         angle=('Near the bay', 'Road film and bay air dull paint over time. The Exterior Reset is a hand wash with iron and clay decontamination, finished with a free ceramic sealant that helps the paint stay cleaner longer.')),
     dict(slug='mobile-detailing-owings-md', name='Owings', zip='20736',
          near='Owings is inside our Calvert County family area, so travel is free.',
          about='Owings is a community in northern Calvert County. We offer mobile detailing in Owings, from a fresh interior clean to a full-day paint enhancement and ceramic coating.',
@@ -51,7 +55,7 @@ TOWNS = [
 SERVICES = [
     dict(slug='full-factory-reset-calvert-county-md', short='The Full Factory Reset', title='Full Car Detail in Calvert County, MD',
          h1='The Full Factory Reset: Full Car Detail in Calvert County',
-         desc='Interior and exterior detail with a FREE 3-month ceramic sealant, at your door in Calvert County, MD. FREE travel up to 30 min. Book online.',
+         desc='Full Auto Detailing, Inside and Out, with a FREE 3-Month Ceramic Sealant. We Come to You in Calvert County, MD. FREE Travel + $25 OFF Locally.',
          lede='Our most popular service: the interior and the exterior together, plus a free ceramic sealant, all done at your home or work in Calvert County.',
          includes=['<b>Interior and exterior</b> detailed in one visit', '<b>PH-balanced handwash</b> and full decontamination', '<b>FREE 3-month ceramic sealant</b>, which beats wax', '<b>Tire shine</b> and see-through glass', 'Save versus booking the interior and the exterior separately'],
          who='Everyone who wants the whole vehicle done at once. It is the best value of our services, and a good way to reset a vehicle that has not been detailed in a while.',
@@ -60,7 +64,7 @@ SERVICES = [
               ('How long does it take?', 'It depends on the size and condition of the vehicle. The booking page shows the estimated time for your size before you pick a day.')]),
     dict(slug='interior-car-detailing-calvert-county-md', short='Interior Reset', title='Interior Car Detailing in Calvert County, MD',
          h1='Interior Car Detailing in Calvert County, MD',
-         desc='A deep interior clean at your door in Calvert County, MD: dash, seats, carpets, vents and more. FREE travel up to 30 min. Book online.',
+         desc='Interior Auto Detailing at Your Door in Calvert County, MD: Seats, Carpets, Dash and Vents. FREE Travel + $25 OFF Locally. Book Online.',
          lede='A deep clean on every surface inside your vehicle, done where you park it in Calvert County.',
          includes=['A deep clean on <b>every surface</b>', '<b>Nano ceramic</b> on interior plastics', 'Dash, seats, carpets, vents, door jambs and pedals', 'Finished with a <b>fresh scent</b>', 'Add-ons: pet hair removal, seat shampoo, stain removal, odor removal'],
          who='Pet owners, parents, anyone who eats in the car, and anyone who is tired of looking at the mess. We will tell you the price before we start any add-on.',
@@ -69,7 +73,7 @@ SERVICES = [
               ('Do you do the outside too?', 'Yes. Book the Exterior Reset as well, or choose the Full Factory Reset to get both for less.')]),
     dict(slug='mobile-car-wash-calvert-county-md', short='Exterior Reset', title='Mobile Car Wash in Calvert County, MD',
          h1='Mobile Car Wash and Exterior Detail in Calvert County',
-         desc='A hand wash with iron and clay decontamination at your door in Calvert County, MD, with a free ceramic sealant. FREE travel up to 30 min.',
+         desc='Mobile Car Wash at Your Door in Calvert County, MD: Hand Wash, Clay Decon and a FREE Ceramic Sealant. FREE Travel + $25 OFF Locally.',
          lede='A careful hand wash and decontamination for the outside of your vehicle, at your door in Calvert County.',
          includes=['<b>Pre-wash</b>, PH-balanced foam and hand wash', 'Full <b>iron and clay</b> decontamination', 'Emblems, windows and tires cleaned', 'Finished with a <b>free ceramic sealant</b> and tire shine'],
          who='Anyone who wants a deeper clean than a drive-through wash, and a paint surface that is protected and easier to keep clean.',
@@ -78,7 +82,7 @@ SERVICES = [
               ('Can I get the inside done too?', 'Yes. The Full Factory Reset does the interior and the exterior together.')]),
     dict(slug='ceramic-coating-calvert-county-md', short='Paint Enhancement + Ceramic Coating', title='Ceramic Coating in Calvert County, MD',
          h1='Ceramic Coating and Paint Correction in Calvert County, MD',
-         desc='5 year ceramic coating with paint correction, applied at your door in Calvert County, MD. FREE travel up to 30 min. Full-day service.',
+         desc='Paint Enhancement + 5-Year Ceramic Coating at Your Door in Calvert County, MD. From $775. FREE Travel + $25 OFF Locally.',
          lede='Paint enhancement and a 5 year ceramic coating, applied by hand in Calvert County. It is a full-day, exterior-only service.',
          includes=['Full <b>wash and decontamination</b>', '<b>One-step paint correction</b> to remove most swirls and defects (two-step available for older vehicles or more severe condition)', 'Panel prep so the coating bonds directly to the paint', '<b>5 year ceramic coating</b>, applied by hand, panel by panel', 'A final walkthrough where we review every step with you'],
          who='Anyone who wants lasting protection and a deep, mirror-like gloss. Because the coating locks in whatever is under it, we always correct the paint first.',
@@ -87,7 +91,7 @@ SERVICES = [
               ('Is a ceramic coating scratch-proof?', 'No. It makes your vehicle easier to keep clean and helps protect the paint, but it is not scratch-proof and still needs regular washing. A scratch that goes through the clear coat cannot be polished out, and we will tell you what is realistic for your paint.')]),
     dict(slug='headlight-restoration-calvert-county-md', short='Headlight Restoration', title='Headlight Restoration in Calvert County, MD',
          h1='Headlight Restoration in Calvert County, MD',
-         desc='Foggy or yellow headlights restored at your door in Calvert County, MD: sanded, polished and sealed. FREE travel up to 30 min.',
+         desc='Headlight Restoration at Your Door in Calvert County, MD: Foggy, Yellow Lights Sanded, Polished and Sealed. FREE Travel + $25 OFF Locally.',
          lede='Foggy, yellow headlights restored to a clear, new look, done at your home or work in Calvert County.',
          includes=['We <b>sand, polish and seal</b> the headlights', 'Restores the new look and the <b>clarity at night</b>', 'Finished with a fresh layer of <b>2K clear coat</b> and <b>ceramic protection</b>', 'Easy to add to any detail'],
          who='Vehicles that are about 5 to 10+ years old, where the headlight lenses have turned cloudy or yellow.',
@@ -95,7 +99,7 @@ SERVICES = [
               ('How do I see the price?', 'The booking page shows the current price for Headlight Restoration before you pick a day.')]),
     dict(slug='boat-detailing-calvert-county-md', short='Boat Detailing', title='Boat Detailing in Calvert County, MD',
          h1='Boat Detailing in Calvert County, MD',
-         desc='Mobile boat detailing at your dock, marina or driveway in Calvert County, MD. Text or email VVM for a quote.',
+         desc='Mobile Boat Detailing at Your Dock, Marina or Driveway in Calvert County, MD. Every Boat Is Quoted. Text (240) 601-9451 for a FREE Quote.',
          lede='Your boat gets the VVM treatment too. We come to your dock, marina or driveway in Calvert County and bring the shine back.',
          includes=['We come to your <b>dock, marina or driveway</b>', 'Every boat is different, so every job is <b>quoted</b>', 'Text or email us a few details and photos to get started'],
          who='Boat owners around Calvert County who would rather spend the day on the water than scrubbing the deck.',
@@ -167,6 +171,7 @@ def foot():
   </div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+<script src="/contact-sheet.js" defer></script>
 <script>(function(){{var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){{els.forEach(function(e){{e.classList.add('in')}});return}}var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}})}},{{rootMargin:'0px 0px -8% 0px'}});els.forEach(function(e){{io.observe(e)}})}})()</script>
 </body>
 </html>
@@ -243,6 +248,25 @@ def tc(text):
     return ' '.join(out)
 
 
+# ---------- perks: the 3D benefit cards (same markup on the homepage) ----------
+ICON = {
+    'car': '<path d="M5 15l1.6-4.6A2 2 0 0 1 8.5 9h7a2 2 0 0 1 1.9 1.4L19 15"/><rect x="3" y="14.5" width="18" height="4.5" rx="1.6"/><circle cx="7.2" cy="19.2" r="1.4"/><circle cx="16.8" cy="19.2" r="1.4"/>',
+    'tag': '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.6"/>',
+    'pin': '<path d="M12 21.5s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.6"/>',
+    'star': '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>',
+}
+
+
+def perks_html(family=True):
+    items = [('car', 'FREE', 'Travel', 'Up to 30 min'),
+             ('tag', '$25 OFF', 'Family Area', 'Calvert County locals') if family else ('tag', '$0', 'Deposit', 'Pay when we finish'),
+             ('pin', 'WE COME', 'To You', 'Home, work or dock'),
+             ('star', '5.0\u2605', 'Quality &amp; Service', 'Rated on Google')]
+    li = ''.join(f'<li class="perk" style="--i:{n}"><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{ICON[ic]}</svg></span><b>{big}</b><span class="perk-t">{t}</span><small>{sub}</small></li>'
+                 for n, (ic, big, t, sub) in enumerate(items))
+    return f'<ul class="perks reveal" aria-label="Why book VVM">{li}</ul>'
+
+
 def trail(items):
     # Visible breadcrumb trail that matches the BreadcrumbList data. Last item is the current page (not a link).
     li = ''.join(f'<li><a href="{esc(u.replace(BASE, "") or "/")}">{esc(n)}</a></li>' for n, u in items[:-1])
@@ -251,13 +275,14 @@ def trail(items):
 
 
 def title_lines(h1):
-    # Line 1 = the service (one line when short), line 2 = "in <place>" in its own colour.
-    if ' in ' in h1:
-        a, b = h1.rsplit(' in ', 1); b = 'in ' + b
-    else:
-        a, b = h1, ''
+    # Line 1 = the service (gold foil). Line 2 = the place, coloured and bobbing like DC / MD / VA on the homepage.
+    if ' in ' not in h1:
+        return f'<span class="st-a">{esc(h1)}</span>'
+    a, b = h1.rsplit(' in ', 1)
     one = ' st-one' if len(a) <= 24 else ''
-    return f'<span class="st-a{one}">{esc(a)}</span>' + (f' <span class="st-b">{esc(b)}</span>' if b else '')
+    place, st = (b[:-4], 'MD') if b.endswith(', MD') else (b, '')
+    line2 = f'<span class="pl-in">in</span> <span class="pl pl-town">{esc(place)}{"," if st else ""}</span>' + (f' <span class="pl pl-st">{st}</span>' if st else '')
+    return f'<span class="st-a{one}">{esc(a)}</span> <span class="st-b">{line2}</span>'
 
 
 # Typical times from the booking system (server/catalog-static.js), in minutes. Only services bookable online.
@@ -293,7 +318,7 @@ NOT_INCLUDED = {
 PREP = ['Remove personal belongings before we arrive. We are not responsible for items left in the vehicle.', 'Leave the keys or tell us how we can get in.', 'Park where we can reach the car, with room to work.', 'Tell us about pet hair, stains or odor when you book so we bring the right add-on.']
 PREP_HTML = '<ul>' + ''.join(f'<li>{i}</li>' for i in PREP) + '</ul>'
 
-def hero(eyebrow, h1, lede, crumb_items=(), photos=()):
+def hero(eyebrow, h1, lede, crumb_items=(), photos=(), family=True):
     # Homepage look: tilted photo collage with slow zoom, dark glow, holographic title, then a starry stage.
     return f'''<main class="seo-main">
   <section class="hero seo-hero">
@@ -303,12 +328,12 @@ def hero(eyebrow, h1, lede, crumb_items=(), photos=()):
       <p class="eyebrow reveal">{esc(tc(eyebrow))}</p>
       <h1 class="seo-title reveal">{title_lines(h1)}</h1>
       <p class="seo-lede reveal">{esc(lede)}</p>
-      <div class="hero-btns seo-ctas reveal"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt">Text {PHONE_DISPLAY}</a></div>
+      <div class="hero-btns seo-ctas reveal"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt" data-contact>Text Us \u00b7 240-601-9451</a></div>
     </div>
   </section>
   <div class="seo-stage">
   <div class="mem-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
-  <ul class="seo-badges reveal"><li><b>FREE</b>travel up to 30 min</li><li><b>$25 OFF</b>in our family area</li><li><b>WE COME</b>to you</li></ul>
+  {perks_html(family)}
   {work_strip(photos) if len(photos) >= 10 else ''}
   <div class="legal-card">
 '''
@@ -349,7 +374,7 @@ def service_list():
 
 def cta_block(text):
     return f'''  </div>
-  <section class="seo-cta"><h2>{esc(tc(text))}</h2><div class="seo-ctas"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt">Text {PHONE_DISPLAY}</a></div>
+  <section class="seo-cta"><h2>{esc(tc(text))}</h2><div class="seo-ctas"><a href="/#book" class="hero-book">Book my day</a><a href="sms:{PHONE_TEL}" class="seo-alt" data-contact>Text Us \u00b7 240-601-9451</a></div>
   <p class="muted">No deposit. We take payment only after we complete your service.</p></section>
   </div>
 </main>
@@ -386,7 +411,7 @@ hub_faq = [
     ('Do you also serve DC, Maryland and Virginia?', 'Yes. Calvert County is our home, and we also travel to the DC, MD and VA area. A travel fee applies for longer trips, and you see it before you book.'),
 ] + COMMON_FAQ
 body = hero('Local to Calvert County', 'Mobile Car Detailing in Calvert County, MD',
-            'VVM Mobile Detailing is based in Chesapeake Beach and comes to you across Calvert County. Car Wash, Interior and Exterior Detailing, Ceramic Coating and more, at your door.',
+            'VVM Mobile Detailing is based in Chesapeake Beach and comes to you across Calvert County: Mobile Auto Detailing, Car Wash, Ceramic Coating and more.',
             [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug']))], photos_for(HUB['slug'], 0))
 body += section('We come to you', '<p>Mobile detailing means you do not drive anywhere or wait around. We bring everything to your driveway, workplace, dock or marina anywhere in Calvert County. Customers in our Calvert County family area get <b>FREE travel plus $25 off</b>, applied automatically when you enter your ZIP code.</p>')
 body += section('Towns we serve', '<p>Tap your town to see how we work there:</p><nav class="seo-links" aria-label="Towns">' + TOWN_LINKS + '</nav><p>Do not see your town? We serve all of Calvert County and the DC, MD and VA area. Enter your ZIP code on the booking page to see your travel fee.</p>')
@@ -394,23 +419,24 @@ body += section('Our services in Calvert County', service_list())
 body += section('How it works', STEPS)
 body += faq_html(hub_faq)
 body += cta_block('Ready to book in Calvert County?')
-page = head('Mobile Car Detailing in Calvert County, MD | VVM Details',
-            'Mobile car detailing in Calvert County, MD. Based in Chesapeake Beach. FREE travel up to 30 min plus $25 off in our family area. Also serving DC, MD and VA.',
+page = head('Calvert County Service Areas | Mobile Auto Detailing | VVM',
+            'Mobile Auto Detailing Across Calvert County, MD. Based in Chesapeake Beach. FREE Travel + $25 OFF in Our Family Area. Tap Your Town to Book.',
             HUB['slug'], [service_ld('Mobile car detailing', 'Mobile car wash and detailing in Calvert County, MD.', ['Calvert County, MD'] + [t['name'] + ', MD' for t in TOWNS]),
                           faq_ld(hub_faq), crumbs([('Home', BASE + '/'), ('Calvert County', tag(HUB['slug']))])]) + top() + body + foot()
 write(HUB['slug'], page, '0.9')
 
 # ---------- towns ----------
 for t in TOWNS:
+    fam = t.get('family', True)
     others = ''.join(f'<a href="/{o["slug"]}">{o["name"]}</a>' for o in TOWNS if o['slug'] != t['slug'])
     faq = [
         (f'Do you come to {t["name"]}?', f'Yes. We are a mobile service, so we come to your home or workplace in {t["name"]} (ZIP {t["zip"]}).'),
-        (f'How much is travel to {t["name"]}?', f'{t["near"]} Enter ZIP {t["zip"]} while booking and your FREE travel and $25 family area discount apply automatically.'),
+        (f'How much is travel to {t["name"]}?', f'{t["near"]} Enter ZIP {t["zip"]} while booking and ' + ('your FREE travel and $25 family area discount apply automatically.' if fam else 'your FREE travel applies automatically.')),
     ] + COMMON_FAQ
     body = hero(f'{t["name"]}, Calvert County', f'Mobile Car Detailing in {t["name"]}, MD',
-                f'VVM Mobile Detailing comes to you in {t["name"]}: Car Wash, Interior and Exterior Detailing, Ceramic Coating and more. FREE travel plus $25 off.',
-                [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (t['name'], tag(t['slug']))], photos_for(t['slug'], 1 + TOWNS.index(t)))
-    body += section(f'Detailing that comes to you in {t["name"]}', f'<p>{esc(t["about"])}</p><p>{esc(t["near"])} Enter ZIP <b>{t["zip"]}</b> when you book and you get <b>FREE travel + $25 off</b> your total price.</p>')
+                f'VVM Mobile Detailing comes to you in {t["name"]}: Mobile Auto Detailing, Car Wash, Ceramic Coating and more. ' + ('FREE Travel + $25 OFF.' if fam else 'FREE Travel (up to 30 min).'),
+                [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (t['name'], tag(t['slug']))], photos_for(t['slug'], 1 + TOWNS.index(t)), fam)
+    body += section(f'Detailing that comes to you in {t["name"]}', f'<p>{esc(t["about"])}</p><p>{esc(t["near"])} Enter ZIP <b>{t["zip"]}</b> when you book and you get ' + ('<b>FREE Travel + $25 OFF</b> your total price.</p>' if fam else '<b>FREE Travel</b> applied automatically.</p>'))
     body += section(t['angle'][0], f'<p>{esc(t["angle"][1])}</p>')
     if t.get('quote'):
         body += section(f'What a customer in {t["name"]} said', f'<figure class="seo-quote"><blockquote><p>\u201c{esc(t["quote"][0])}\u201d</p></blockquote><figcaption>\u2605\u2605\u2605\u2605\u2605 {esc(t["quote"][1])}, Google review</figcaption></figure>')
@@ -419,8 +445,8 @@ for t in TOWNS:
     body += section('Also serving nearby', f'<nav class="seo-links" aria-label="Nearby towns">{others}<a href="/{HUB["slug"]}">All of Calvert County</a></nav>')
     body += faq_html(faq)
     body += cta_block(f'Book mobile detailing in {t["name"]}')
-    page = head(f'Mobile Car Detailing in {t["name"]}, MD | VVM Details',
-                f'Mobile car detailing in {t["name"]}, MD (ZIP {t["zip"]}). We come to you. FREE travel plus $25 off in our Calvert County family area. Book online.',
+    page = head(f'Mobile Auto Detailing in {t["name"]}, MD | VVM Details',
+                f'Mobile Auto Detailing in {t["name"]}, MD. We Come to You! ' + ('FREE Travel + $25 OFF in Calvert County.' if fam else 'FREE Travel up to 30 Min.') + ' 5.0\u2605 on Google. Book Online or Text (240) 601-9451.',
                 t['slug'], [service_ld(f'Mobile car detailing in {t["name"]}, MD', f'Mobile car wash and detailing in {t["name"]}, Calvert County, MD.', [f'{t["name"]}, MD', 'Calvert County, MD']),
                             faq_ld(faq), crumbs([('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (t['name'], tag(t['slug']))])]) + top() + body + foot()
     write(t['slug'], page)
@@ -540,7 +566,7 @@ gift = r"""<main class="mem gift">
 </script>
 """
 page = head('Gift Cards | VVM Details',
-            'Give the shine. VVM Details gift cards for any amount or a Full Factory Reset, paid securely by card and sent by email. Good on any mobile detail in Calvert County and the DMV.',
+            'Gift a Mobile Auto Detail! VVM Gift Cards for Any Amount or a Full Factory Reset, Paid Securely and Sent by Email. Good Across Calvert County.',
             'gift-cards', [crumbs([('Home', BASE + '/'), ('Gift Cards', tag('gift-cards'))])]).replace('<body class="seo-page seo-x">', '<body class="mem-page">') + top() + gift + foot()
 write('gift-cards', page, '0.6')
 

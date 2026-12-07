@@ -12,3 +12,8 @@
 - Town/service titles: service on line 1 (gold foil, one line), place on line 2 (electric-blue glow).
 - Service pages: How Long It Takes section (times from server/catalog-static.js; boat and car wash have none, so none shown). Dirty/bigger vehicles note added.
 - Service pages: What is Not Included (from add-on list), Before We Arrive (prep), Paint Enhancement starting at $775 coupe with final price confirmed on arrival.
+## 2026-12-07 conversion + local update
+- Homepage: title "Mobile Auto Detailing in Calvert County, MD | VVM Details"; new description (155 chars); "Based in CALVERT COUNTY (Located in Chesapeake Beach)" line; hero "Enter your Garage" -> "Text Us · 240-601-9451" opening a Text/Call sheet (public/contact-sheet.js, falls back to sms:); My Garage moved to a garage icon in the top bar; 3D benefit cards (FREE Travel, $25 OFF, WE COME, 5.0★) before Services.
+- Town/service pages: same 3D benefit cards; place line styled like homepage DC/MD/VA; Text Us sheet; shorter Title Case descriptions with "Auto Detailing" and FREE Travel + $25 OFF; town titles "Mobile Auto Detailing in <Town>, MD | VVM Details"; hub title changed to avoid duplicating the homepage.
+- New Lusby page (ZIP 20657): FREE travel (booking system estimate 28 min) but NOT in the $25 family area, so it shows $0 Deposit instead of $25 OFF.
+- All titles <= 60 chars, descriptions <= 160.
