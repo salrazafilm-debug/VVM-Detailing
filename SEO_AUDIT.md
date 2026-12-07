@@ -60,3 +60,10 @@ Plan: (1) owner supplies real local details + photos, (2) rewrite each town page
 - 2026-12-03: Prince Frederick page now shows a short quote from a real public Google review (Trent C., verbatim visible text only, no review markup). Chesapeake Beach text message NOT used (private SMS, no permission); owner to ask that customer for a Google review instead.
 
 - 2026-12-03: North Beach page now shows a quote from a real public Google review (Kim S., full text as shown on Google).
+
+## Phase 4 start + visibility reality check (2026-12-07)
+- Owner pasted an AI assessment saying site: returned nothing. Not reliable: Search Console export showed 16 pages indexed (2026-11-29). Our search tool cannot run Google site: queries, so it proves nothing either way.
+- Web search for "mobile car detailing Calvert County MD" surfaces competitors: Calvert Mobile Detailing (Owings, claims 200+ reviews, own multi-page site), Butler Auto Detailing (Calvert Chamber member), Sterling Automotive Detailing. VVM did not appear in that search tool (not Google).
+- Implemented: stable business @id (https://www.vvmdetails.com/#business) on home JSON-LD; WebSite entity; service/town pages' provider uses the same @id.
+- OPEN: schema name is "VVM Mobile Detailing - Calvert County" (alt "VVM Details"). Must match the Google Business Profile name exactly. Owner to confirm exact GBP name before changing.
+- OPEN: owner preference on AI training crawlers (GPTBot, Google-Extended) not yet given. robots.txt currently allows everything.

@@ -32,3 +32,6 @@
 | P3-04a | High | 3 | Service pages: How Long It Takes from booking system times + dirty/bigger vehicles note (owner approved) | Implemented (tests and build pass; live check pending deploy) | scripts/build-seo-pages.py |
 | P3-04b | High | 3 | Service pages: not-included lines and customer prep list | Implemented (owner approved; live check pending deploy) | scripts/build-seo-pages.py |
 | P3-04c | Med | 3 | Boat and car wash: text for quote, no booking times | Implemented (owner approved) | scripts/build-seo-pages.py |
+| P4-01 | High | 4 | Stable business @id + WebSite entity in JSON-LD | Implemented (tests/build pass; validate in Rich Results Test after deploy) | public/index.html, scripts/build-seo-pages.py |
+| P4-02 | High | 4 | Confirm exact Google Business Profile name, then match site schema | Requires owner action | |
+| P4-03 | Med | 4 | AI training crawler preference (GPTBot, Google-Extended) | Requires owner decision | |

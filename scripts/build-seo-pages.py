@@ -334,7 +334,7 @@ def crumbs(items):
 
 
 def business():
-    return {'@type': 'AutoWash', 'name': 'VVM Mobile Detailing - Calvert County', 'alternateName': 'VVM Details', 'url': BASE + '/',
+    return {'@type': 'AutoWash', '@id': BASE + '/#business', 'name': 'VVM Mobile Detailing - Calvert County', 'alternateName': 'VVM Details', 'url': BASE + '/',
             'telephone': '+1-240-601-9451', 'image': BASE + '/assets/og-image.png'}
 
 
