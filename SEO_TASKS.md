@@ -39,7 +39,7 @@
 | P3-10 | High | 3 | Conversion: Text/Call sheet, 3D benefit cards, garage icon, Based-in line, Auto Detailing titles/descriptions | Implemented (screenshots phone+desktop, no console errors) | public/index.html, public/contact-sheet.js, public/styles.css, scripts/build-seo-pages.py |
 | P3-11 | Low | 3 | "5.0 on Google" perk card is hard-coded: update if the Google rating changes | Remaining concern | scripts/build-seo-pages.py, public/index.html |
 | P3-12 | High | 3 | Sunderland (20689) and Friendship (20758, Anne Arundel County) pages: free travel, no $25 family discount | Implemented | scripts/build-seo-pages.py |
-| P4-03 | Med | 4 | AI training crawlers blocked (GPTBot, Google-Extended); search/answer crawlers allowed | Implemented (owner approved 2026-12-07) | public/robots.txt |
+| P4-03 | Med | 4 | All crawlers open, incl. AI training (owner decision 2026-12-07, replaces earlier block) | Implemented | public/robots.txt |
 | P4-04 | Med | 4 | Rating card: live Google rating via /api/reviews when GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID are set in Vercel; never shows the count; links to Google reviews | Implemented; live data Requires owner action (Vercel env vars) | public/contact-sheet.js, scripts/build-seo-pages.py |
 | P4-02 | High | 4 | GBP name confirmed by owner as real name ("VVM Mobile Detailing - Calvert County"); site schema already matches | Complete | |
 | P5-01 | High | 5 | Recent Jobs publishing workflow (owner-approved, privacy gate) + public pages + jobs sitemap | Implemented (tests, build, local server: /jobs 200, unknown job 404, sitemap valid, no console errors). Needs owner: run RUN-THIS-update-2026-12-07.sql | server/job-posts.js, app/jobs/*, app/api/jobs/admin, app/jobs-sitemap.xml, app/garage-admin.js |

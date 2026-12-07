@@ -1,14 +1,7 @@
-# Search engines and AI search/answer crawlers (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Applebot...) are allowed.
+# Open to all crawlers, including search engines, AI search/answer crawlers and AI training crawlers (owner's choice, 2026-12-07).
 User-agent: *
 Allow: /
 Disallow: /api/
-
-# AI model TRAINING only (owner's choice, 2026-12-07): not allowed. This does not affect Google Search, Maps or AI search answers.
-User-agent: GPTBot
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
 
 Sitemap: https://www.vvmdetails.com/sitemap.xml
 Sitemap: https://www.vvmdetails.com/jobs-sitemap.xml

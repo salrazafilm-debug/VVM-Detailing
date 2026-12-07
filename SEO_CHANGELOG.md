@@ -21,3 +21,4 @@
 - New: admin > Recent Jobs tab (service, town, vehicle, date, description, up to 8 own photos, privacy check required to publish; edits to live jobs re-check it). Public pages /jobs and /jobs/<slug> in the town-page style, Article + BreadcrumbList JSON-LD with the business @id, links to the town and service pages, 404 for unknown jobs. /jobs is noindex until the first job is published. New sitemap /jobs-sitemap.xml (in robots.txt).
 - Database: supabase/RUN-THIS-update-2026-12-07.sql (table job_posts, RLS on, server-only access).
 - Sunderland and Friendship (Anne Arundel County) town pages; robots.txt blocks GPTBot and Google-Extended only; rating card reads Google live via /api/reviews when connected, never shows the count, links to the Google reviews.
+- 2026-12-07: robots.txt fully open to all crawlers (owner decision); /api/ still blocked; both sitemaps listed.
