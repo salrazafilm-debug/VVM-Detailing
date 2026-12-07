@@ -2159,3 +2159,7 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .lede.local b.county span.trio{background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none;color:#fff;letter-spacing:.14em}
 .trio i{font-style:normal;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.5)}
 .trio .t-dc{color:#6fb7ff}.trio .t-md{color:#ffe14d}.trio .t-va{color:#ff7a54}
+
+/* hero v5: the "Best Mobile Detailing" line sits on top and is bigger (CALVERT COUNTY stays the biggest) */
+.hero-best{margin:0 auto 12px;max-width:17em;font:900 clamp(1.25rem,5vw,2.5rem)/1.15 var(--display);letter-spacing:.07em;text-transform:uppercase;text-wrap:balance;white-space:normal;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.75)}
+@media(max-width:600px){.hero-best{font-size:clamp(1.05rem,5.4vw,1.5rem);letter-spacing:.05em;white-space:normal;max-width:15em}}
