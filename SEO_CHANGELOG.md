@@ -22,3 +22,4 @@
 - Database: supabase/RUN-THIS-update-2026-12-07.sql (table job_posts, RLS on, server-only access).
 - Sunderland and Friendship (Anne Arundel County) town pages; robots.txt blocks GPTBot and Google-Extended only; rating card reads Google live via /api/reviews when connected, never shows the count, links to the Google reviews.
 - 2026-12-07: robots.txt fully open to all crawlers (owner decision); /api/ still blocked; both sitemaps listed.
+- 2026-12-07: homepage hero order: "Best Mobile Detailing & Ceramic Coating" (small), CALVERT COUNTY (biggest), DC, MD, VA; Text Us / or Call Us two-line button; removed the duplicate "LOCAL TO Calvert County" pill.

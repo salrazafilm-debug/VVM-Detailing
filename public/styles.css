@@ -2120,3 +2120,20 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .job-card-m{padding:0 16px 16px;font:600 .9rem/1.3 var(--body);color:#ffe27a}
 @media(hover:hover){.job-card:hover{transform:translateY(-6px);box-shadow:0 0 0 2px #f7c948,0 24px 50px rgba(0,0,0,.5)}}
 .seo-x .seo-stage .job-list{max-width:1100px}
+
+/* ===== homepage hero (owner, 2026-12-07): Best title -> CALVERT COUNTY (biggest) -> DC, MD, VA ===== */
+.hero-best{font:800 clamp(.95rem,2.6vw,1.45rem)/1.25 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:8px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.hero-county{font:italic 900 clamp(2.5rem,11.5vw,8.6rem)/.92 var(--display);letter-spacing:-.045em;text-transform:uppercase;margin-bottom:6px}
+.hero-county .cty{display:inline-block;background-image:linear-gradient(90deg,#4f8ff0 0%,#8fd0ff 14%,#f0d63c 30%,#f7c948 42%,#e4572e 58%,#ff9d3d 68%,#4f8ff0 84%,#8fd0ff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holoFlow 8s linear infinite;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(247,200,60,.3))}
+.hero-travel{font:italic 900 clamp(1.5rem,5vw,3rem)/1 var(--display);letter-spacing:-.02em;margin-bottom:18px;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hero-travel span{display:inline-block;animation:bob 4s ease-in-out infinite}
+.hero-travel .md{animation-delay:.3s}.hero-travel .va{animation-delay:.6s}
+/* two-line Text Us / or Call Us button: no cut-off number, no awkward wrap */
+.hero-text{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:230px;padding:17px 34px;border-radius:999px;background:#1a1214;color:#fff;border:2px solid #1a1214;box-shadow:0 10px 30px rgba(26,18,20,.35);font:900 1rem/1.1 var(--display);letter-spacing:.14em;text-transform:uppercase;text-align:center;transition:transform .25s var(--ease)}
+.hero-text span{display:block}
+.hero-text span+span{font-size:.78em;color:#ffe27a;letter-spacing:.12em}
+.hero-text:hover{transform:translateY(-2px)}
+.hero-btns{align-items:center}
+.based{font:600 clamp(.85rem,1.8vw,1rem)/1.4 var(--body);letter-spacing:.06em}
+@media(max-width:600px){.hero-text{min-width:200px;padding:15px 26px}.hero-county{font-size:clamp(2.2rem,12vw,3.4rem)}}
+@media(max-width:600px){.hero-best{font-size:.74rem;letter-spacing:.06em;white-space:nowrap}}
