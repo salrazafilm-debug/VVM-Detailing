@@ -99,3 +99,10 @@ Never put tokens or secrets in the repo or in chat. Never write to the owner's S
 - **Gift cards** (`/gift-cards`, `server/gift-cards.js`, `/api/gift-card`): $50/$100/$150/$200, paid by card on a Square payment link (needs `SQUARE_ACCESS_TOKEN` with payments + orders access). The buyer returns to `/gift-cards?gift=<id>.<token>`, the Square order is checked, and a one-time discount code `GIFTxxxxxx` worth the card is made and emailed (Brevo), plus an email to the owner. The daily cron also checks unpaid cards from the last 3 days. Gift codes use the normal code box (one discount per booking).
 - **Membership**: `/membership` and the homepage gold ticket (`.mem-ticket`). Wording is short on purpose. The ticket says $100+ OFF the next Full Factory Reset, valid 2 months.
 - One copy-paste SQL file for everything new: `supabase/RUN-THIS-update-2026-11-07.sql`.
+
+## Price change 2026-12-07 (owner): every service price +$40
+- Source of truth is still server/catalog-static.js (ROWS), copied by hand to the homepage cards (aria-label + back face of each size button), the Engine Bay card ($135 alone / $105 with a Full Factory Reset), and scripts/build-seo-pages.py ("starts at / From $815"). Gift card Full Factory Reset sizes follow the catalog automatically.
+- New prices: Exterior Coupe $150 / Sedan $160 / Truck $175; Interior Sedan $275 / SUV-Truck $295; Full Factory Reset Coupe $305 / Sedan $335 / SUV $360 / Truck $385 / Mini-Van $450; Headlight $175; Paint Enhancement + 5yr Ceramic Coupe $815 / Sedan $890 / SUV $990 / Truck $1,240.
+- NOT changed: add-ons ($30-$80, paint add-on $250/$275), travel fees, the $25 family discount, the $100+ membership coupon, gift card custom amounts.
+- Square catalog is NOT read for prices. If Square is used for invoices or payments, update the same prices there too.
+- Code NEXTDOOR ($50 off, 30 uses): supabase/RUN-THIS-nextdoor-code.sql, or admin > Rewards > create code.

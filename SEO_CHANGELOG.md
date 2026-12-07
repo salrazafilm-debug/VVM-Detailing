@@ -32,3 +32,6 @@
 - Removed the map poster + "Check my ZIP & book" section; Reviews moved above the Garage section; top-bar garage icon now scrolls to the Garage section (#garage) instead of the login page.
 - 2026-12-07: homepage gift section = gift card image + GIFT NOW button that drops down the gift window; 5-Year Ceramic Coating seal on the coating card; Instagram poster in marketing/ (1080x1350, source HTML kept).
 - 2026-12-07: fixed: homepage gift window (pricing, amounts, form) now stays hidden until GIFT NOW is tapped (CSS display rule was overriding the hidden attribute).
+## 2026-12-07 prices
+- All service prices +$40 (catalog, homepage cards, Engine Bay, SEO pages, tests). Homepage vs catalog checked: 15/15 match. Add-ons unchanged.
+- NEXTDOOR code SQL added (supabase/RUN-THIS-nextdoor-code.sql).

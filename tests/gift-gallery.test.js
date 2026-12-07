@@ -56,12 +56,12 @@ function fakeDb(T) {
   assert.equal((await gifts.checkPending(db, sq)).checked, 0, 'paid cards are not checked again');
   // custom amounts round to whole dollars; Full Factory Reset gifts are priced by size from the website price list
   const opts = gifts.options(); assert.deepEqual(opts.reset.map(o => o.size), ['coupe', 'sedan', 'suv', 'truck', 'minivan']);
-  assert.deepEqual(opts.reset.map(o => o.cents), [26500, 29500, 32000, 34500, 41000]);
+  assert.deepEqual(opts.reset.map(o => o.cents), [30500, 33500, 36000, 38500, 45000]);
   await assert.rejects(() => gifts.create({ amount: 200000, buyerName: 'Ann', buyerEmail: 'a@x.com' }, { db, sq, location: async () => 'L1' }), /\$1,000/);
   await gifts.create({ amount: 7549, buyerName: 'Ann', buyerEmail: 'a@x.com' }, { db, sq, location: async () => 'L1' });
   assert.equal(T.gift_cards.at(-1).amount_cents, 7500);
   await gifts.create({ reset: 'suv', amount: 1, buyerName: 'Ann', buyerEmail: 'a@x.com' }, { db, sq, location: async () => 'L1' });
-  assert.deepEqual([T.gift_cards.at(-1).amount_cents, T.gift_cards.at(-1).label], [32000, 'Full Factory Reset (SUV)']);
+  assert.deepEqual([T.gift_cards.at(-1).amount_cents, T.gift_cards.at(-1).label], [36000, 'Full Factory Reset (SUV)']);
   assert.match(calls.at(-1)[1].quick_pay.name, /Full Factory Reset \(SUV\)/);
   await assert.rejects(() => gifts.create({ reset: 'boat', buyerName: 'Ann', buyerEmail: 'a@x.com' }, { db, sq, location: async () => 'L1' }), /size/);
   console.log('gift card and homepage photo tests passed');
