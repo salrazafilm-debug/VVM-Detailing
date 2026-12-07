@@ -2109,3 +2109,5 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 /* homepage hero: keep "Text Us · number" on one line on phones */
 .hero-btns [data-contact]{white-space:nowrap}
 @media(max-width:600px){.hero-btns [data-contact]{font-size:.9rem;letter-spacing:.06em;padding-left:20px;padding-right:20px}}
+.perk small a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.perk small a:hover{color:#ffe27a;text-decoration-color:#ffe27a}

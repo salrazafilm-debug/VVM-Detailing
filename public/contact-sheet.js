@@ -31,3 +31,16 @@
     sheet().showModal();
   });
 })();
+
+// Rating cards ([data-live-rating]): show Google's live star rating once Google reviews are connected
+// (/api/reviews, cached 6 h on the server). The review count is never shown. Until then the saved 5.0 stays.
+(function () {
+  var els = document.querySelectorAll('[data-live-rating]');
+  if (!els.length || !window.fetch) return;
+  fetch('/api/reviews').then(function (r) { return r.json(); }).then(function (d) {
+    var g = d && d.google;
+    if (!g || typeof g.rating !== 'number') return;
+    var txt = g.rating.toFixed(1) + '\u2605';
+    els.forEach(function (el) { el.textContent = txt; });
+  }).catch(function () {});
+})();

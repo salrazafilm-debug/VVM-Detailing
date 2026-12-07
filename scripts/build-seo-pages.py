@@ -45,6 +45,14 @@ TOWNS = [
          near='Lusby is within our free travel range (up to 30 minutes from our home base), so travel is free.',
          about='Lusby is in southern Calvert County, home to Cove Point and close to Solomons. We come to your driveway or workplace in Lusby, so you can keep your day.',
          angle=('Near the bay', 'Road film and bay air dull paint over time. The Exterior Reset is a hand wash with iron and clay decontamination, finished with a free ceramic sealant that helps the paint stay cleaner longer.')),
+    dict(slug='mobile-detailing-sunderland-md', name='Sunderland', zip='20689', family=False,
+         near='Sunderland is within our free travel range (up to 30 minutes from our home base), so travel is free.',
+         about='Sunderland is a community in northern Calvert County, close to Huntingtown and Owings. We come to your driveway or workplace in Sunderland, so you can keep your day.',
+         angle=('Long-lasting protection', 'Our Paint Enhancement + 5 Year Ceramic Coating brings back the gloss and protects the paint for years. It is a full-day, exterior-only service done at your home.')),
+    dict(slug='mobile-detailing-friendship-md', name='Friendship', zip='20758', family=False, county='Anne Arundel County',
+         near='Friendship is within our free travel range (up to 30 minutes from our home base), so travel is free.',
+         about='Friendship is a community in southern Anne Arundel County, just north of the Calvert County line and a short drive from our home base in Chesapeake Beach.',
+         angle=('Pets and kids', 'Pet hair removal, stain shampoo and odor removal can be added to an Interior Reset or a Full Factory Reset, so the inside feels new again.')),
     dict(slug='mobile-detailing-owings-md', name='Owings', zip='20736',
          near='Owings is inside our Calvert County family area, so travel is free.',
          about='Owings is a community in northern Calvert County. We offer mobile detailing in Owings, from a fresh interior clean to a full-day paint enhancement and ceramic coating.',
@@ -249,6 +257,7 @@ def tc(text):
 
 
 # ---------- perks: the 3D benefit cards (same markup on the homepage) ----------
+GOOGLE_REVIEWS = 'https://maps.google.com/?cid=16030460175094998343'
 ICON = {
     'car': '<path d="M5 15l1.6-4.6A2 2 0 0 1 8.5 9h7a2 2 0 0 1 1.9 1.4L19 15"/><rect x="3" y="14.5" width="18" height="4.5" rx="1.6"/><circle cx="7.2" cy="19.2" r="1.4"/><circle cx="16.8" cy="19.2" r="1.4"/>',
     'tag': '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.6"/>',
@@ -262,7 +271,8 @@ def perks_html(family=True):
              ('tag', '$25 OFF', 'Family Area', 'Calvert County locals') if family else ('tag', '$0', 'Deposit', 'Pay when we finish'),
              ('pin', 'WE COME', 'To You', 'Home, work or dock'),
              ('star', '5.0\u2605', 'Quality &amp; Service', 'Rated on Google')]
-    li = ''.join(f'<li class="perk" style="--i:{n}"><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{ICON[ic]}</svg></span><b>{big}</b><span class="perk-t">{t}</span><small>{sub}</small></li>'
+    li = ''.join(f'<li class="perk" style="--i:{n}"><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24">{ICON[ic]}</svg></span>'
+                 + (f'<b data-live-rating>{big}</b><span class="perk-t">{t}</span><small><a href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener">{sub} \u2197</a></small></li>' if ic == 'star' else f'<b>{big}</b><span class="perk-t">{t}</span><small>{sub}</small></li>')
                  for n, (ic, big, t, sub) in enumerate(items))
     return f'<ul class="perks reveal" aria-label="Why book VVM">{li}</ul>'
 
@@ -433,7 +443,8 @@ for t in TOWNS:
         (f'Do you come to {t["name"]}?', f'Yes. We are a mobile service, so we come to your home or workplace in {t["name"]} (ZIP {t["zip"]}).'),
         (f'How much is travel to {t["name"]}?', f'{t["near"]} Enter ZIP {t["zip"]} while booking and ' + ('your FREE travel and $25 family area discount apply automatically.' if fam else 'your FREE travel applies automatically.')),
     ] + COMMON_FAQ
-    body = hero(f'{t["name"]}, Calvert County', f'Mobile Car Detailing in {t["name"]}, MD',
+    county = t.get('county', 'Calvert County')
+    body = hero(f'{t["name"]}, {county}', f'Mobile Car Detailing in {t["name"]}, MD',
                 f'VVM Mobile Detailing comes to you in {t["name"]}: Mobile Auto Detailing, Car Wash, Ceramic Coating and more. ' + ('FREE Travel + $25 OFF.' if fam else 'FREE Travel (up to 30 min).'),
                 [('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (t['name'], tag(t['slug']))], photos_for(t['slug'], 1 + TOWNS.index(t)), fam)
     body += section(f'Detailing that comes to you in {t["name"]}', f'<p>{esc(t["about"])}</p><p>{esc(t["near"])} Enter ZIP <b>{t["zip"]}</b> when you book and you get ' + ('<b>FREE Travel + $25 OFF</b> your total price.</p>' if fam else '<b>FREE Travel</b> applied automatically.</p>'))
@@ -447,7 +458,7 @@ for t in TOWNS:
     body += cta_block(f'Book mobile detailing in {t["name"]}')
     page = head(f'Mobile Auto Detailing in {t["name"]}, MD | VVM Details',
                 f'Mobile Auto Detailing in {t["name"]}, MD. We Come to You! ' + ('FREE Travel + $25 OFF in Calvert County.' if fam else 'FREE Travel up to 30 Min.') + ' 5.0\u2605 on Google. Book Online or Text (240) 601-9451.',
-                t['slug'], [service_ld(f'Mobile car detailing in {t["name"]}, MD', f'Mobile car wash and detailing in {t["name"]}, Calvert County, MD.', [f'{t["name"]}, MD', 'Calvert County, MD']),
+                t['slug'], [service_ld(f'Mobile car detailing in {t["name"]}, MD', f'Mobile car wash and detailing in {t["name"]}, {county}, MD.', [f'{t["name"]}, MD', f'{county}, MD']),
                             faq_ld(faq), crumbs([('Home', BASE + '/'), ('Calvert County', tag(HUB['slug'])), (t['name'], tag(t['slug']))])]) + top() + body + foot()
     write(t['slug'], page)
 
