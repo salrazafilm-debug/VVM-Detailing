@@ -17,3 +17,7 @@
 - Town/service pages: same 3D benefit cards; place line styled like homepage DC/MD/VA; Text Us sheet; shorter Title Case descriptions with "Auto Detailing" and FREE Travel + $25 OFF; town titles "Mobile Auto Detailing in <Town>, MD | VVM Details"; hub title changed to avoid duplicating the homepage.
 - New Lusby page (ZIP 20657): FREE travel (booking system estimate 28 min) but NOT in the $25 family area, so it shows $0 Deposit instead of $25 OFF.
 - All titles <= 60 chars, descriptions <= 160.
+## 2026-12-07 Recent Jobs
+- New: admin > Recent Jobs tab (service, town, vehicle, date, description, up to 8 own photos, privacy check required to publish; edits to live jobs re-check it). Public pages /jobs and /jobs/<slug> in the town-page style, Article + BreadcrumbList JSON-LD with the business @id, links to the town and service pages, 404 for unknown jobs. /jobs is noindex until the first job is published. New sitemap /jobs-sitemap.xml (in robots.txt).
+- Database: supabase/RUN-THIS-update-2026-12-07.sql (table job_posts, RLS on, server-only access).
+- Sunderland and Friendship (Anne Arundel County) town pages; robots.txt blocks GPTBot and Google-Extended only; rating card reads Google live via /api/reviews when connected, never shows the count, links to the Google reviews.

@@ -169,6 +169,70 @@ function AdminHomepage({ active }) {
   </div>;
 }
 
+// ---- Recent Jobs tab: a short public page per real job (service, town, vehicle, your photos). Draft until PUBLISH. ----
+const JOB_EMPTY={service:'',town:'',vehicle:'',job_date:'',summary:'',photos:[],privacy_ok:false};
+function AdminJobs({ active }) {
+  const [posts,setPosts]=useState(null),[lists,setLists]=useState({services:[],towns:[]}),[form,setForm]=useState(JOB_EMPTY),[busy,setBusy]=useState(false),[msg,setMsg]=useState(''),[err,setErr]=useState(''),[setup,setSetup]=useState(false);
+  const fileRef=useRef(null);
+  async function load(){setErr('');try{const d=await garageRequest('/api/jobs/admin',{cache:'no-store'});setPosts(d.posts);setLists({services:d.services,towns:d.towns});setSetup(!!d.setup_needed)}catch(e){setErr(e.message)}}
+  useEffect(()=>{if(active&&!posts)load()},[active]);
+  const set=(k,v)=>setForm(f=>({...f,[k]:v}));
+  async function addPhotos(files){
+    setErr('');setMsg('');setBusy(true);let n=0;
+    try{for(const f of [...files]){if(form.photos.length+n>=8){setErr('8 photos is the most for one job.');break}setMsg(`Shrinking and uploading ${n+1} of ${files.length}…`);const blob=await prepareGaragePhoto(f),fd=new FormData();fd.append('file',blob,'photo.webp');const r=await garageRequest('/api/site/gallery/upload',{method:'POST',body:fd});setForm(x=>({...x,photos:[...x.photos,{...r.photo,alt:''}]}));n++}
+      if(n)setMsg(`${n} photo${n===1?'':'s'} added. Nothing is public until you tap PUBLISH.`)}
+    catch(e){setErr(e.message)}finally{setBusy(false);if(fileRef.current)fileRef.current.value=''}
+  }
+  const movePhoto=(i,d)=>setForm(f=>{const j=i+d;if(j<0||j>=f.photos.length)return f;const ph=[...f.photos];[ph[i],ph[j]]=[ph[j],ph[i]];return{...f,photos:ph}});
+  async function send(action){
+    setErr('');setMsg('');setBusy(true);
+    try{const d=await garageRequest('/api/jobs/admin',{method:'POST',body:JSON.stringify({action,post:form})});setForm({...JOB_EMPTY,...d.post,job_date:d.post.job_date||''});setMsg(d.message);await load()}
+    catch(e){setErr(e.message)}finally{setBusy(false)}
+  }
+  async function act(action,id,confirmText){
+    if(confirmText&&!window.confirm(confirmText))return;
+    setErr('');setMsg('');setBusy(true);
+    try{const d=await garageRequest('/api/jobs/admin',{method:'POST',body:JSON.stringify({action,id})});setMsg(d.message);if(form.id===id)setForm(JOB_EMPTY);await load()}
+    catch(e){setErr(e.message)}finally{setBusy(false)}
+  }
+  const edit=p=>{setForm({...JOB_EMPTY,...p,job_date:p.job_date||'',vehicle:p.vehicle||''});setMsg(`Editing "${p.title}".`);window.scrollTo({top:0,behavior:'smooth'})};
+  const preview=`${form.service||'Service'}${form.vehicle?` on a ${form.vehicle}`:''} in ${form.town||'Town'}, MD`;
+  return <div className="admin-homepage admin-jobs">
+    <div className="admin-section-head"><div><p className="g-eyebrow">YOUR WEBSITE</p><h2>Recent jobs.</h2></div>{form.id&&<button type="button" className="abk-ghost" disabled={busy} onClick={()=>{setForm(JOB_EMPTY);setMsg('')}}>+ NEW JOB</button>}</div>
+    <p className="g-inline-help">One short page per real job: it shows Google and AI search real work in real towns. Use only <b>your own photos</b>. <b>Nothing is public until you tap PUBLISH.</b></p>
+    {setup&&<p className="g-alert">Run the Recent Jobs update in Supabase first (supabase/RUN-THIS-update-2026-12-07.sql), then refresh.</p>}
+    {err&&<p className="g-alert" role="alert">{err}</p>}{msg&&<p className="g-notice" role="status">{msg}</p>}
+    <div className="g-form job-form">
+      <label>Service<select value={form.service} onChange={e=>set('service',e.target.value)}><option value="">Choose the service</option>{lists.services.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label>Town<select value={form.town} onChange={e=>set('town',e.target.value)}><option value="">Choose the town</option>{lists.towns.map(x=><option key={x}>{x}</option>)}</select></label>
+      <label>Vehicle (year, make, model)<input value={form.vehicle} maxLength={60} placeholder="2019 Toyota Camry" onChange={e=>set('vehicle',e.target.value)}/></label>
+      <label>Date of the job<input type="date" value={form.job_date} onChange={e=>set('job_date',e.target.value)}/></label>
+      <label>What you did (2 to 5 sentences)<textarea rows={5} maxLength={1200} value={form.summary} placeholder="Heavy pet hair and coffee stains on the seats. We did a Full Factory Reset with pet hair removal and stain shampoo, then the free ceramic sealant. The paint came back glossy and the interior smells new." onChange={e=>set('summary',e.target.value)}/></label>
+      <p className="g-muted">Page title: <b>{preview}</b></p>
+      <div className="ahp-bar"><label className={`g-button ahp-add${busy?' is-busy':''}`}>+ ADD PHOTOS<input ref={fileRef} type="file" accept="image/*,.heic,.heif" multiple hidden disabled={busy} onChange={e=>e.target.files?.length&&addPhotos(e.target.files)}/></label><span className="ahp-count">{form.photos.length} of 8 photos · first photo is the cover</span></div>
+      <ol className="ahp-grid">{form.photos.map((ph,i)=><li key={ph.src}>
+        <div className="ahp-img"><img src={ph.src} alt="" loading="lazy"/><b>{i+1}</b></div>
+        <input className="ahp-alt" value={ph.alt} maxLength={140} placeholder="Describe the photo (for Google)" onChange={e=>setForm(f=>({...f,photos:f.photos.map((x,k)=>k===i?{...x,alt:e.target.value}:x)}))} aria-label={`Description for photo ${i+1}`}/>
+        <div className="ahp-ctl"><button type="button" disabled={busy||i===0} onClick={()=>movePhoto(i,-1)} aria-label={`Move photo ${i+1} earlier`}>◀</button><button type="button" disabled={busy||i===form.photos.length-1} onClick={()=>movePhoto(i,1)} aria-label={`Move photo ${i+1} later`}>▶</button><button type="button" className="ahp-del" disabled={busy} onClick={()=>setForm(f=>({...f,photos:f.photos.filter((_,k)=>k!==i)}))} aria-label={`Remove photo ${i+1}`}>✕</button></div>
+      </li>)}</ol>
+      <label className="job-privacy"><input type="checkbox" checked={form.privacy_ok} onChange={e=>set('privacy_ok',e.target.checked)}/> <span>I checked: <b>no license plates, house numbers, faces or customer names</b> are visible in the photos or written in the text.</span></label>
+      <div className="ahp-confirm is-dirty"><span>{form.id?(form.status==='published'?'This job is live. PUBLISH again saves your edits.':'Draft: not on the website yet.'):'New job.'}</span>
+        <button type="button" className="abk-ghost" disabled={busy} onClick={()=>send('save')}>Save draft</button>
+        <button type="button" className="g-button" disabled={busy} onClick={()=>send('publish')}>PUBLISH</button></div>
+    </div>
+    <h3 className="job-list-h">Your jobs</h3>
+    {!posts&&!err&&<p className="g-muted">Loading jobs…</p>}
+    {posts&&!posts.length&&<p className="g-muted">No jobs yet. Your first one starts above.</p>}
+    <ul className="admin-job-list">{(posts||[]).map(p=><li key={p.id}>
+      {p.photos?.[0]&&<img src={p.photos[0].src} alt="" loading="lazy"/>}
+      <div><b>{p.title}</b><span>{p.status==='published'?<>LIVE · <a href={`/jobs/${p.slug}`} target="_blank" rel="noopener">open page</a></>:'DRAFT'}</span></div>
+      <div className="admin-job-ctl"><button type="button" className="abk-ghost" disabled={busy} onClick={()=>edit(p)}>Edit</button>
+        {p.status==='published'&&<button type="button" className="abk-ghost" disabled={busy} onClick={()=>act('unpublish',p.id,'Hide this job from the website?')}>Hide</button>}
+        <button type="button" className="abk-ghost" disabled={busy} onClick={()=>act('delete',p.id,'Delete this job for good?')}>Delete</button></div>
+    </li>)}</ul>
+  </div>;
+}
+
 function AdminBookings({ bookings, busy, onAction }) {
   const t = today();
   const needs = bookings.filter(b=>b.status==='requested');
@@ -532,10 +596,11 @@ export default function GarageAdmin() {
   return <main className="garage-shell admin-shell">
     <header className="garage-top"><a className="garage-brand" href="/"><img src="/assets/logo.jpg" alt=""/> VVM DETAILS <span className="admin-pill">ADMIN</span></a><div className="garage-account"><a href="/garage">CUSTOMER VIEW</a><button className="g-text-button" disabled={busy} onClick={signOut}>SIGN OUT</button></div></header>
     <div className="garage-heading"><div><p className="g-eyebrow">A LITTLE CARE. ALL IN ORDER.</p><h1>The Garage.</h1><p className="g-muted">Client. Vehicle. Photos. You’re in control.</p></div><span className="admin-count">{loading?'Loading clients…':`${customers.length} client${customers.length===1?'':'s'}`}</span></div>
-    <nav className="admin-tabs" aria-label="Admin sections">{[['bookings','Bookings',bookings.filter(b=>b.status==='requested').length],['clients','Clients',0],['rewards','Rewards',0],['directory','Directory',0],['homepage','Homepage',0]].map(([id,label,n])=><button key={id} type="button" className={section===id?'is-active':''} aria-pressed={section===id} onClick={()=>setSection(id)}>{label}{n>0&&<b>{n}</b>}</button>)}</nav>
+    <nav className="admin-tabs" aria-label="Admin sections">{[['bookings','Bookings',bookings.filter(b=>b.status==='requested').length],['clients','Clients',0],['rewards','Rewards',0],['directory','Directory',0],['homepage','Homepage',0],['jobs','Recent Jobs',0]].map(([id,label,n])=><button key={id} type="button" className={section===id?'is-active':''} aria-pressed={section===id} onClick={()=>setSection(id)}>{label}{n>0&&<b>{n}</b>}</button>)}</nav>
     {section==='clients'&&<ol className="admin-steps" aria-label="Garage setup"><li className={client?'is-complete':'is-current'}><b>{client?'✓':'01'}</b> Client</li><li className={selectedVehicle?'is-complete':client?'is-current':''}><b>{selectedVehicle?'✓':'02'}</b> Vehicle</li><li className={selectedVehicle?'is-current':''}><b>03</b> Photos</li><li><b>04</b> Optional details</li></ol>}
     <div className="admin-feedback" aria-live="polite">{error&&<p className="g-alert" role="alert">{error}{/sign in/i.test(error)&&<> <a href="/admin">Sign in as admin</a></>} <button type="button" className="g-text-button" disabled={busy||loading} onClick={()=>{setError('');setLoading(true);load()}}>REFRESH</button></p>}{notice&&<p className="g-notice" role="status"><button type="button" className="g-text-button admin-dismiss" aria-label="Dismiss notification" onClick={()=>setNotice('')}>×</button>{notice}</p>}</div>
     <div style={{display:section==='homepage'?undefined:'none'}}><AdminHomepage active={section==='homepage'}/></div>
+    <div style={{display:section==='jobs'?undefined:'none'}}><AdminJobs active={section==='jobs'}/></div>
     <div style={{display:section==='bookings'?undefined:'none'}}><AdminBookings bookings={bookings} busy={busy||loading} onAction={action}/></div>
     <fieldset className="admin-workspace" style={{display:section==='clients'?undefined:'none'}} disabled={busy||loading} aria-busy={busy||loading}>
       <section className="g-panel admin-step" aria-labelledby="client-step">

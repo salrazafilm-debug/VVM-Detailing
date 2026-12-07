@@ -174,7 +174,7 @@ def foot():
       <a class="foot-pill" href="mailto:{EMAIL}">{EMAIL}</a>
     </div>
     <nav class="foot-areas" aria-label="Areas we serve"><span>Mobile detailing in</span> {TOWN_LINKS}</nav>
-    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/#services">Services</a><a href="/#book">Book Now</a><a href="/membership">Membership</a><a href="/gift-cards">Gift Cards</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy Policy</a></nav>
+    <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/#services">Services</a><a href="/#book">Book Now</a><a href="/jobs">Recent Jobs</a><a href="/membership">Membership</a><a href="/gift-cards">Gift Cards</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy Policy</a></nav>
     <p class="foot-copy">&copy; <span id="yr"></span> VVM Details. All rights reserved.</p>
   </div>
 </footer>

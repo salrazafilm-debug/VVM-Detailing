@@ -2111,3 +2111,12 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 @media(max-width:600px){.hero-btns [data-contact]{font-size:.9rem;letter-spacing:.06em;padding-left:20px;padding-right:20px}}
 .perk small a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
 .perk small a:hover{color:#ffe27a;text-decoration-color:#ffe27a}
+
+/* ===== Recent Jobs list (/jobs) ===== */
+.job-list{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(12px,2vw,20px);max-width:1100px}
+.job-card{display:flex;flex-direction:column;height:100%;border-radius:22px;overflow:hidden;color:#fff;background:rgba(10,8,20,.62);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.job-card img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
+.job-card-t{padding:14px 16px 4px;font:italic 900 1.15rem/1.2 var(--display);letter-spacing:-.01em}
+.job-card-m{padding:0 16px 16px;font:600 .9rem/1.3 var(--body);color:#ffe27a}
+@media(hover:hover){.job-card:hover{transform:translateY(-6px);box-shadow:0 0 0 2px #f7c948,0 24px 50px rgba(0,0,0,.5)}}
+.seo-x .seo-stage .job-list{max-width:1100px}

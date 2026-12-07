@@ -11,3 +11,4 @@ User-agent: Google-Extended
 Disallow: /
 
 Sitemap: https://www.vvmdetails.com/sitemap.xml
+Sitemap: https://www.vvmdetails.com/jobs-sitemap.xml

@@ -42,3 +42,5 @@
 | P4-03 | Med | 4 | AI training crawlers blocked (GPTBot, Google-Extended); search/answer crawlers allowed | Implemented (owner approved 2026-12-07) | public/robots.txt |
 | P4-04 | Med | 4 | Rating card: live Google rating via /api/reviews when GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID are set in Vercel; never shows the count; links to Google reviews | Implemented; live data Requires owner action (Vercel env vars) | public/contact-sheet.js, scripts/build-seo-pages.py |
 | P4-02 | High | 4 | GBP name confirmed by owner as real name ("VVM Mobile Detailing - Calvert County"); site schema already matches | Complete | |
+| P5-01 | High | 5 | Recent Jobs publishing workflow (owner-approved, privacy gate) + public pages + jobs sitemap | Implemented (tests, build, local server: /jobs 200, unknown job 404, sitemap valid, no console errors). Needs owner: run RUN-THIS-update-2026-12-07.sql | server/job-posts.js, app/jobs/*, app/api/jobs/admin, app/jobs-sitemap.xml, app/garage-admin.js |
+| P5-02 | Med | 5 | Live Google rating: set GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID in Vercel | Requires owner action | server/handlers/reviews.js |

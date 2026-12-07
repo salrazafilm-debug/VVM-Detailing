@@ -9,3 +9,11 @@ For each of Chesapeake Beach, North Beach, Prince Frederick, Huntingtown, Dunkir
 2. What cars you see most there (trucks, boats, SUVs, work vans...).
 3. 1-3 real photos from a job in that town (OK to use? no license plates or house numbers).
 4. Anything customers there ask about or struggle with (salt air, sand, tree sap, dirt roads, etc.).
+
+## R. Recent Jobs (2026-12-07)
+1. Supabase > SQL Editor > New query: paste ALL of supabase/RUN-THIS-update-2026-12-07.sql > Run.
+2. Admin > Recent Jobs: add your first job (your own photos only; tick the privacy check) > PUBLISH.
+3. Search Console > Sitemaps: add https://www.vvmdetails.com/jobs-sitemap.xml once the first job is live.
+
+## S. Live Google rating (optional)
+Vercel > Project > Settings > Environment Variables: GOOGLE_PLACES_API_KEY (Google Cloud key with "Places API (New)" on) and GOOGLE_PLACE_ID. Redeploy. The cards then show the live rating (never the count).
