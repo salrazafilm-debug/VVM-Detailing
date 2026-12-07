@@ -493,10 +493,14 @@ mem = f"""<main class="mem">
     <p class="mem-eyebrow">Clients only</p>
     <h1 class="mem-title">Membership</h1>
   </section>
-  <div class="mem-ticket" role="img" aria-label="Coupon: $100 or more off your next Full Factory Reset, valid 2 months">
-    <div class="mem-ticket-top"><span>VVM Details</span><span>Member coupon</span></div>
-    <p class="mem-ticket-deal">$100+<small>OFF</small></p>
-    <div class="mem-ticket-foot"><span>Next <b>Full Factory Reset</b></span><span>Valid <b>2 months</b></span></div>
+  <div class="vc vc-page">
+    <div class="vc-top"><span>VVM Details</span><span>Member Coupon</span></div>
+    <div class="vc-mid">
+      <div class="vc-logo"><img src="/assets/vvm-fox.webp" alt="VVM Details fox logo" width="360" height="300"><span>Details</span></div>
+      <div class="vc-deal"><p class="vc-label">Membership</p><p class="vc-amt">$100+<sup>OFF</sup></p><svg class="vc-swoosh" viewBox="0 0 300 30" aria-hidden="true"><path d="M4 26C90 8 190 2 296 6" fill="none" stroke="#2d78f0" stroke-width="6" stroke-linecap="round"/></svg></div>
+    </div>
+    <div class="vc-facts"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Next Full Factory Reset</span><i aria-hidden="true"></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Valid 2 Months</span></div>
+    <div class="vc-btns"><a href="/#book" class="vc-b">Book Now</a><button type="button" class="vc-b dark" data-activate>Activate</button></div>
   </div>
   <ol class="mem-steps">
     <li><span>1</span><h2>Book your Full Factory Reset</h2><p>Ceramic sealant included.</p></li>
@@ -523,10 +527,13 @@ gift = r"""<main class="mem gift">
   </section>
   <div id="giftDone" class="gift-done" hidden aria-live="polite"></div>
   <form id="giftForm" class="gift-form" novalidate>
-    <div class="mem-ticket" aria-hidden="true">
-      <div class="mem-ticket-top"><span>VVM Details</span><span>Gift card</span></div>
-      <p class="mem-ticket-deal" data-gpick-show>$100</p>
-      <div class="mem-ticket-foot"><span data-gpick-sub>Any service</span><span>Sent by <b>email</b></span></div>
+    <div class="vgc vgc-page" aria-hidden="true">
+      <i class="vgc-band b1"></i><i class="vgc-band b2"></i>
+      <div class="vgc-photo" style="--img:url(https://res.cloudinary.com/kwsr06pq/image/upload/f_auto,q_auto,w_900/vvm/black-lexus-is-front)"></div>
+      <p class="vgc-kick">Mobile Detailing<br>&amp; Ceramic Coating</p>
+      <div class="vgc-brand"><img src="/assets/vvm-fox.webp" alt="" width="360" height="300"><span>Details</span></div>
+      <p class="vgc-title"><span>Gift</span> <span>Card</span></p>
+      <p class="vgc-amt"><b data-gpick-show>$100</b> <small data-gpick-sub>Any service</small></p>
     </div>
     <div class="gift-pick" data-gpick>
 <div class="gp-mode" role="group" aria-label="Gift type"><button type="button" data-mode="amount" aria-pressed="true">Any amount</button><button type="button" data-mode="reset" aria-pressed="false">Full Factory Reset</button></div>

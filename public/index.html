@@ -55,7 +55,7 @@
     <a href="/membership">Membership</a>
     <a href="#book" class="cta-sm">Book Now</a>
   </nav>
-  <div class="nav-end"><a href="/client-login" class="nav-garage" aria-label="My Garage" title="My Garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M7 20v-7.5h10V20M7 15.5h10"/></svg><span>My Garage</span></a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+  <div class="nav-end"><a href="#garage" class="nav-garage" aria-label="My Garage" title="My Garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M7 20v-7.5h10V20M7 15.5h10"/></svg><span>My Garage</span></a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
 </header>
 
 <main id="top">
@@ -301,6 +301,20 @@
     </div>
   </section>
 
+  <!-- REVIEWS -->
+  <section class="section reviews" id="reviews">
+    <div class="head reveal">
+      <p class="eyebrow">Every client is <b>FAMILY</b>, always.</p>
+      <h2 class="rev-title">Reviews</h2>
+      <p class="rev-stars5" aria-label="5 out of 5 stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></p>
+    </div>
+    <div class="rev-wrap">
+      <button type="button" class="rev-arrow" data-dir="-1" aria-label="Previous reviews">&lsaquo;</button>
+      <div class="rev-viewport" id="revViewport" tabindex="0" aria-label="Customer reviews"><div class="rev-track" id="revGrid"></div></div>
+      <button type="button" class="rev-arrow" data-dir="1" aria-label="Next reviews">&rsaquo;</button>
+    </div>
+  </section>
+
   <!-- GARAGE (clients only) -->
   <section class="section garage-promo" id="garage">
     <div class="gp-card reveal">
@@ -314,20 +328,6 @@
         <p class="gp-text">See your <b>service history</b>, your <b>next visit</b> and your <b>available photos</b>, all in one place.</p>
         <a class="cta gp-btn" href="/client-login">Enter</a>
       </div>
-    </div>
-  </section>
-
-  <!-- REVIEWS -->
-  <section class="section reviews" id="reviews">
-    <div class="head reveal">
-      <p class="eyebrow">Every client is <b>FAMILY</b>, always.</p>
-      <h2 class="rev-title">Reviews</h2>
-      <p class="rev-stars5" aria-label="5 out of 5 stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></p>
-    </div>
-    <div class="rev-wrap">
-      <button type="button" class="rev-arrow" data-dir="-1" aria-label="Previous reviews">&lsaquo;</button>
-      <div class="rev-viewport" id="revViewport" tabindex="0" aria-label="Customer reviews"><div class="rev-track" id="revGrid"></div></div>
-      <button type="button" class="rev-arrow" data-dir="1" aria-label="Next reviews">&rsaquo;</button>
     </div>
   </section>
 
@@ -399,11 +399,18 @@
     <div class="gal-more"><button type="button" class="cta alt" id="galMore" aria-expanded="false">Show more</button></div>
   </section>
 
-  <!-- LOCAL AREA MAP -->
   <!-- GIFT CARDS -->
   <section class="gift-home" id="gift" aria-labelledby="gift-h">
     <div class="gh-card reveal">
       <div class="gh-copy">
+        <div class="vgc" role="img" aria-label="VVM Details gift card: give the gift of a factory fresh detail">
+          <i class="vgc-band b1" aria-hidden="true"></i><i class="vgc-band b2" aria-hidden="true"></i>
+          <div class="vgc-photo" aria-hidden="true" style="--img:url(https://res.cloudinary.com/kwsr06pq/image/upload/f_auto,q_auto,w_900/vvm/black-lexus-is-front)"></div>
+          <p class="vgc-kick">Mobile Detailing<br>&amp; Ceramic Coating</p>
+          <div class="vgc-brand"><img src="/assets/vvm-fox.webp" alt="" width="360" height="300" loading="lazy" decoding="async"><span>Details</span></div>
+          <p class="vgc-title"><span>Gift</span> <span>Card</span></p>
+          <p class="vgc-sub">Give the gift of a factory fresh detail</p>
+        </div>
         <p class="eyebrow">Gift cards</p>
         <h2 id="gift-h">Gift a detail to a loved one!</h2>
         <p>Pick <b>any amount</b> or a <b>Full Factory Reset</b>. Sent by email.</p>
@@ -424,23 +431,17 @@
 
   <!-- MEMBERSHIP -->
   <section class="mem-home" aria-labelledby="mem-h">
-    <div class="mem-ticket mem-ticket-home reveal">
-      <div class="mem-ticket-top"><span>VVM Details</span><span>Member coupon</span></div>
-      <p class="mem-ticket-label" id="mem-h">Membership</p>
-      <p class="mem-ticket-deal">$100+<small>OFF</small></p>
-      <div class="mem-ticket-foot"><span>Next <b>Full Factory Reset</b></span><span>Valid <b>2 months</b></span></div>
-      <div class="mem-ticket-btns"><a href="/membership" class="mem-tbtn">See how</a><a href="/client-login" class="mem-tbtn dark">Enter</a></div>
+    <div class="vc reveal">
+      <div class="vc-top"><span>VVM Details</span><span>Member Coupon</span></div>
+      <div class="vc-mid">
+        <div class="vc-logo"><img src="/assets/vvm-fox.webp" alt="VVM Details fox logo" width="360" height="300" loading="lazy" decoding="async"><span>Details</span></div>
+        <div class="vc-deal"><p class="vc-label" id="mem-h">Membership</p><p class="vc-amt">$100+<sup>OFF</sup></p><svg class="vc-swoosh" viewBox="0 0 300 30" aria-hidden="true"><path d="M4 26C90 8 190 2 296 6" fill="none" stroke="#2d78f0" stroke-width="6" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="vc-facts"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Next Full Factory Reset</span><i aria-hidden="true"></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Valid 2 Months</span></div>
+      <div class="vc-btns"><a href="/membership" class="vc-b">See Details</a><button type="button" class="vc-b dark" data-activate>Activate</button></div>
     </div>
   </section>
 
-  <section class="section local-area" id="area" aria-labelledby="area-h">
-    <h2 id="area-h" class="sr-only">Local to Calvert County: free travel and $25 off</h2>
-    <picture>
-      <source media="(max-width:700px)" srcset="assets/local-map-mobile.webp" width="1200" height="800">
-      <img src="assets/local-banner-desktop-v2.webp" width="1983" height="793" loading="lazy" decoding="async" alt="Map of Calvert County, Maryland marking Dunkirk, Huntingtown, North Beach, Owings, Chesapeake Beach and Prince Frederick. The local area gets free travel plus a $25 discount, applied automatically with your ZIP code.">
-    </picture>
-    <a href="#book" class="hero-book">Check my ZIP &amp; book</a>
-  </section>
 
   <!-- BOOK -->
   <section class="book" id="book">

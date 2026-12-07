@@ -44,3 +44,37 @@
     els.forEach(function (el) { el.textContent = txt; });
   }).catch(function () {});
 })();
+
+// Membership "Activate" buttons ([data-activate]): explain how the $100+ coupon activates.
+(function () {
+  if (typeof HTMLDialogElement !== 'function') return;
+  var d;
+  function sheet() {
+    if (d) return d;
+    var book = (location.pathname === '/' || location.pathname === '/index.html') ? '#book' : '/#book';
+    d = document.createElement('dialog');
+    d.className = 'csheet';
+    d.setAttribute('aria-labelledby', 'act-t');
+    d.innerHTML =
+      '<form method="dialog"><button class="csheet-x" aria-label="Close">×</button></form>' +
+      '<p class="csheet-k">VVM Membership</p>' +
+      '<h2 id="act-t" class="csheet-t">Activate Your Membership</h2>' +
+      '<p class="csheet-p">To activate your membership for <b>$100+ OFF</b> your next booking, book the <b>“Full Factory Reset”</b> and it will <b>automatically activate</b> once complete!</p>' +
+      '<div class="csheet-btns">' +
+      '<a class="csheet-b csheet-sms" href="' + book + '">Book Full Factory Reset</a>' +
+      '<button type="button" class="csheet-b csheet-tel" data-close>Got It</button>' +
+      '</div>';
+    d.addEventListener('click', function (e) {
+      if (e.target === d || (e.target.closest && e.target.closest('[data-close]'))) d.close();
+      if (e.target.closest && e.target.closest('a.csheet-sms')) d.close();
+    });
+    document.body.appendChild(d);
+    return d;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-activate]');
+    if (!b) return;
+    e.preventDefault();
+    sheet().showModal();
+  });
+})();

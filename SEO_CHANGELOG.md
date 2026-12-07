@@ -26,3 +26,7 @@
 - 2026-12-07: hero v4: CALVERT / COUNTY on two lines, solid gold and electric blue with hard 3D edge + glow; "Best Mobile Detailing & Ceramic Coating" under it; original LOCAL TO pill (pin icon) now reads DC, MD, VA in blue/yellow/red; Based in Chesapeake Beach, MD.
 - 2026-12-07: hero v5: "Best Mobile Detailing & Ceramic Coating" moved to the top and enlarged (two balanced lines); CALVERT COUNTY still the biggest.
 - 2026-12-07: hero v6: top white line restored to the original thin, wide-spaced eyebrow look (no bold, no extra shadows).
+## 2026-12-07 cards + layout
+- Gift card and membership coupon rebuilt in HTML/CSS from the owner's designs (black gift card with yellow/blue bands + fox logo; yellow coupon with $100+ OFF, See Details / Activate). Used on homepage, /membership and /gift-cards (gift page card shows the chosen amount). Logo: public/assets/vvm-fox.webp (from garage/vvm-logo-splash.png).
+- Activate button opens a pop-up: book the Full Factory Reset and the membership activates automatically once complete.
+- Removed the map poster + "Check my ZIP & book" section; Reviews moved above the Garage section; top-bar garage icon now scrolls to the Garage section (#garage) instead of the login page.
