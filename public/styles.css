@@ -2163,3 +2163,7 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 /* hero v5: the "Best Mobile Detailing" line sits on top and is bigger (CALVERT COUNTY stays the biggest) */
 .hero-best{margin:0 auto 12px;max-width:17em;font:900 clamp(1.25rem,5vw,2.5rem)/1.15 var(--display);letter-spacing:.07em;text-transform:uppercase;text-wrap:balance;white-space:normal;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.75)}
 @media(max-width:600px){.hero-best{font-size:clamp(1.05rem,5.4vw,1.5rem);letter-spacing:.05em;white-space:normal;max-width:15em}}
+
+/* hero v6: the top white line goes back to the original thin, widely spaced look (same as the old "Mobile Car Wash & Detailing") */
+.hero .hero-best.eyebrow{font:600 clamp(1rem,2.5vw,1.45rem)/1.4 var(--body);letter-spacing:.28em;text-transform:uppercase;text-shadow:inherit;opacity:.92;max-width:none;margin:0 0 12px;text-wrap:balance}
+@media(max-width:600px){.hero .hero-best.eyebrow{font-size:.82rem;letter-spacing:.2em;max-width:none}}
