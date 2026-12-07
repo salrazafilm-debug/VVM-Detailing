@@ -23,3 +23,4 @@
 - Sunderland and Friendship (Anne Arundel County) town pages; robots.txt blocks GPTBot and Google-Extended only; rating card reads Google live via /api/reviews when connected, never shows the count, links to the Google reviews.
 - 2026-12-07: robots.txt fully open to all crawlers (owner decision); /api/ still blocked; both sitemaps listed.
 - 2026-12-07: homepage hero order: "Best Mobile Detailing & Ceramic Coating" (small), CALVERT COUNTY (biggest), DC, MD, VA; Text Us / or Call Us two-line button; removed the duplicate "LOCAL TO Calvert County" pill.
+- 2026-12-07: hero v4: CALVERT / COUNTY on two lines, solid gold and electric blue with hard 3D edge + glow; "Best Mobile Detailing & Ceramic Coating" under it; original LOCAL TO pill (pin icon) now reads DC, MD, VA in blue/yellow/red; Based in Chesapeake Beach, MD.

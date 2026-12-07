@@ -2137,3 +2137,25 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .based{font:600 clamp(.85rem,1.8vw,1rem)/1.4 var(--body);letter-spacing:.06em}
 @media(max-width:600px){.hero-text{min-width:200px;padding:15px 26px}.hero-county{font-size:clamp(2.2rem,12vw,3.4rem)}}
 @media(max-width:600px){.hero-best{font-size:.74rem;letter-spacing:.06em;white-space:nowrap}}
+
+/* ===== homepage hero v3: CALVERT / COUNTY as two solid, glowing, 3D-extruded lines ===== */
+.hero-county{display:block;margin:0 0 10px;font:italic 900 clamp(3rem,16vw,9rem)/.9 var(--display);letter-spacing:-.04em;text-transform:uppercase}
+.hero-county .cty{display:block;background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holoFlow 7s linear infinite;
+  filter:drop-shadow(0 1px 0 #3a1c00) drop-shadow(0 2px 0 #3a1c00) drop-shadow(0 3px 0 #2a1400) drop-shadow(0 4px 0 #2a1400) drop-shadow(0 5px 0 #1a0c00) drop-shadow(0 6px 0 #1a0c00) drop-shadow(0 10px 14px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(247,200,60,.5))}
+.hero-county .cty-a{background-image:linear-gradient(90deg,#ffffff 0%,#fff3b8 10%,#ffd34d 24%,#ff9d3d 38%,#ffd34d 52%,#ffffff 62%,#fff3b8 72%,#ffd34d 86%,#ffffff 100%)}
+.hero-county .cty-b{background-image:linear-gradient(90deg,#ffffff 0%,#b8e4ff 10%,#4fb2ff 24%,#2d78f0 38%,#4fb2ff 52%,#ffffff 62%,#b8e4ff 72%,#4fb2ff 86%,#ffffff 100%);
+  filter:drop-shadow(0 1px 0 #061a3a) drop-shadow(0 2px 0 #061a3a) drop-shadow(0 3px 0 #04122b) drop-shadow(0 4px 0 #04122b) drop-shadow(0 5px 0 #020a1a) drop-shadow(0 6px 0 #020a1a) drop-shadow(0 10px 14px rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(79,143,240,.6))}
+.hero-best{margin:6px 0 16px;font:900 clamp(.95rem,2.6vw,1.5rem)/1.25 var(--body);letter-spacing:.12em;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.7)}
+@media(max-width:600px){.hero-best{font-size:.72rem;letter-spacing:.05em}.hero-county{font-size:clamp(2.8rem,15.5vw,4.6rem)}}
+@media(prefers-reduced-motion:reduce){.hero-county .cty{animation:none}}
+
+/* ===== hero v4: solid vivid letters (no see-through), hard 3D edge, glow pulse ===== */
+.hero-county{margin:0 0 clamp(18px,3vw,28px)}
+.hero-county .cty{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:ctyGlow 3.2s ease-in-out infinite!important;filter:none!important;-webkit-text-stroke:2px rgba(0,0,0,.38);paint-order:stroke fill}
+.hero-county .cty-a{color:#ffd84d;--glow:rgba(255,200,60,.75);text-shadow:0 1px 0 #d98e0b,0 2px 0 #c27a08,0 3px 0 #a96405,0 4px 0 #8f5004,0 5px 0 #6b3a02,0 6px 0 #4d2901,0 7px 0 #331a00,0 14px 22px rgba(0,0,0,.6),0 0 34px var(--glow)}
+.hero-county .cty-b{color:#69c4ff;--glow:rgba(79,160,255,.8);text-shadow:0 1px 0 #2a7fe0,0 2px 0 #1d66c9,0 3px 0 #1552a8,0 4px 0 #0f4088,0 5px 0 #0a2f6b,0 6px 0 #06214d,0 7px 0 #031230,0 14px 22px rgba(0,0,0,.6),0 0 34px var(--glow)}
+@keyframes ctyGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12) saturate(1.1)}}
+@media(max-width:600px){.hero-county .cty{-webkit-text-stroke:1.5px rgba(0,0,0,.38)}.hero-county .cty-a{text-shadow:0 1px 0 #d98e0b,0 2px 0 #a96405,0 3px 0 #6b3a02,0 4px 0 #331a00,0 9px 14px rgba(0,0,0,.55),0 0 22px var(--glow)}.hero-county .cty-b{text-shadow:0 1px 0 #2a7fe0,0 2px 0 #1552a8,0 3px 0 #0a2f6b,0 4px 0 #031230,0 9px 14px rgba(0,0,0,.55),0 0 22px var(--glow)}}
+.lede.local b.county span.trio{background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none;color:#fff;letter-spacing:.14em}
+.trio i{font-style:normal;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.5)}
+.trio .t-dc{color:#6fb7ff}.trio .t-md{color:#ffe14d}.trio .t-va{color:#ff7a54}
