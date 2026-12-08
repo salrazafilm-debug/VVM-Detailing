@@ -39,3 +39,4 @@
 - 2026-12-08: booking vehicle step: tap-a-make chips with brand logos (20 popular makes shown first; matching makes with logos while typing). Logos: 30 free CC0 SVGs from the simple-icons package in public/assets/makes (licence file included). Not used: StickPNG (its logo files carry usage restrictions). Mercedes-Benz, Lexus, GMC, Dodge have no free logo, so they show as text chips.
 - 2026-12-08: owner-supplied logos for GMC, Lexus (emblem), Dodge, Mercedes-Benz added to the make chips (public/assets/makes/*.webp, 96px).
 - 2026-12-08: make chip logos sit on a steel-blue tile with shadow (dark and silver logos both readable); extra contrast for Mercedes, Lexus, GMC.
+- 2026-12-08: make chips: phone = one swipeable row (was a tall grid); tiles now warm cream with a thin gold ring (VVM neutral, not blue); brand logo also shown beside the vehicle name in the locked vehicle row and the checkout "Your booking" summary (vehicleLogo in main.js).

@@ -269,6 +269,20 @@ function makeSuggestions(text) {
 const MAKE_ICON = { 'Toyota': 'toyota', 'Honda': 'honda', 'Ford': 'ford', 'Chevrolet': 'chevrolet', 'Nissan': 'nissan', 'BMW': 'bmw', 'Audi': 'audi', 'Volkswagen': 'volkswagen', 'Hyundai': 'hyundai', 'Kia': 'kia', 'Subaru': 'subaru', 'Jeep': 'jeep', 'Tesla': 'tesla', 'Mazda': 'mazda', 'Ram': 'ram', 'Acura': 'acura', 'Volvo': 'volvo', 'Porsche': 'porsche', 'Mitsubishi': 'mitsubishi', 'Cadillac': 'cadillac', 'Chrysler': 'chrysler', 'Infiniti': 'infiniti', 'Mini': 'mini', 'Fiat': 'fiat', 'Maserati': 'maserati', 'Ferrari': 'ferrari', 'Lamborghini': 'lamborghini', 'Bentley': 'bentley', 'Rolls-Royce': 'rollsroyce', 'Suzuki': 'suzuki', 'GMC': 'gmc.webp', 'Lexus': 'lexus.webp', 'Dodge': 'dodge.webp', 'Mercedes-Benz': 'mercedes-benz.webp' };
 const POPULAR_MAKES = ['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Nissan', 'Jeep', 'Ram', 'Subaru', 'Hyundai', 'Kia', 'BMW', 'Mercedes-Benz', 'Volkswagen', 'Tesla', 'Lexus', 'Audi', 'GMC', 'Dodge', 'Mazda', 'Acura'];
 const makeChip = name => `<button type="button" class="mk" data-make="${esc(name)}" aria-label="${esc(name)}">${MAKE_ICON[name] ? `<span class="mk-ico"><img class="${/\./.test(MAKE_ICON[name]) ? 'mk-pic mk-' + MAKE_ICON[name].split('.')[0] : ''}" src="assets/makes/${MAKE_ICON[name]}${/\./.test(MAKE_ICON[name]) ? '' : '.svg'}" alt="" width="26" height="26" loading="lazy" decoding="async"></span>` : ''}<span>${esc(name)}</span></button>`;
+// The brand logo for a typed vehicle ("2021 Toyota RAV4" -> Toyota tile), or '' when we have no logo for it.
+function vehicleLogo(text, cls = '') {
+  const words = String(text || '').trim().split(' ').filter(Boolean);
+  const start = /^\d{4}$/.test(words[0] || '') ? 1 : 0;
+  for (const span of [2, 1]) {
+    const key = words.slice(start, start + span).join(' ').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const hit = makeKeys.find(m => m.key === key);
+    if (hit && MAKE_ICON[hit.name]) {
+      const f = MAKE_ICON[hit.name], pic = /\./.test(f);
+      return `<span class="mk-ico mk-ico-sm ${cls}"><img class="${pic ? 'mk-pic mk-' + f.split('.')[0] : ''}" src="assets/makes/${f}${pic ? '' : '.svg'}" alt="${esc(hit.name)} logo" width="26" height="26" decoding="async"></span>`;
+    }
+  }
+  return '';
+}
 function makeBoxHtml(text) {
   const found = makeSuggestions(text);
   const words = String(text || '').trim().split(' ').filter(Boolean);
@@ -285,7 +299,7 @@ function renderMakeSuggestions() {
 // First row for each vehicle: year, make and model. Confirm locks it in; Edit unlocks it.
 function vehicleRow() {
   const i = S.active, n = S.count === 2 ? `Vehicle ${i + 1}` : 'Your vehicle';
-  if (S.locked[i]) return `<div class="vrow locked"><span class="v-k">${n}</span><b class="v-t">${esc(vname(i))}</b><span class="v-ok">✓ Locked in</span><button type="button" class="link" data-act="vedit">Edit</button></div>`;
+  if (S.locked[i]) return `<div class="vrow locked"><span class="v-k">${n}</span><b class="v-t">${vehicleLogo(vname(i))}<span>${esc(vname(i))}</span></b><span class="v-ok">✓ Locked in</span><button type="button" class="link" data-act="vedit">Edit</button></div>`;
   return `<form id="vform" class="vrow" novalidate><label for="f-vinfo">${n}: year, make &amp; model</label>
     <div class="v-in"><input id="f-vinfo" name="vinfo" value="${esc(S.vehicles[i])}" placeholder="e.g. 2022 Lexus IS 350" autocomplete="off" enterkeyhint="done"><button class="mini" type="submit">Confirm</button></div>
     <div class="make-sug" id="makeSug">${makeBoxHtml(S.vehicles[i])}</div>
@@ -363,7 +377,7 @@ function serviceStep() {
   const why = S.notice || problem();
   if (why) html += `<p class="notice" role="alert">${esc(why)}</p>`;
   if (booked().some((_, i) => carItems(i).length)) {
-    html += `<div class="cart"><p class="cart-k">Your booking</p>${booked().map((_, i) => `<div class="cart-car"><p class="cart-v">${S.count === 2 ? `Vehicle ${i + 1} · ` : ''}${esc(vname(i))}</p>${carItems(i).map(x => `<div class="cart-line"><span>${esc(x.item)} · ${esc(x.v.label)}</span><span>${money(x.v.priceCents)}</span><button type="button" class="rm" data-act="drop" data-car="${i}" data-id="${esc(x.v.id)}" aria-label="Remove ${esc(x.item)}">×</button></div>`).join('') || '<p class="muted small">No service yet</p>'}</div>`).join('')}
+    html += `<div class="cart"><p class="cart-k">Your booking</p>${booked().map((_, i) => `<div class="cart-car"><p class="cart-v">${vehicleLogo(vname(i))}<span>${S.count === 2 ? `Vehicle ${i + 1} · ` : ''}${esc(vname(i))}</span></p>${carItems(i).map(x => `<div class="cart-line"><span>${esc(x.item)} · ${esc(x.v.label)}</span><span>${money(x.v.priceCents)}</span><button type="button" class="rm" data-act="drop" data-car="${i}" data-id="${esc(x.v.id)}" aria-label="Remove ${esc(x.item)}">×</button></div>`).join('') || '<p class="muted small">No service yet</p>'}</div>`).join('')}
       ${booked().map((_, i) => carAddons(i).map(a => `<div class="cart-line"><span>${S.count === 2 ? `Vehicle ${i + 1} · ` : ''}+ ${esc(a.name)}</span><span>${money(a.priceCents)}</span><button type="button" class="rm" data-act="addon" data-car="${i}" data-id="${esc(a.id)}" aria-label="Remove ${esc(a.name)}">×</button></div>`).join('')).join('')}
       ${feeCents() ? `<div class="cart-line"><span>Travel fee · ${esc(S.where.info.city)}</span><span>${money(feeCents())}</span></div>` : ''}
       ${activeDiscount() ? `<div class="cart-line disc"><span>${esc(activeDiscount().label)} · one discount per booking</span><span>−${money(discountCents())}</span></div>` : ''}
