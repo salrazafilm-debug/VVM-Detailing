@@ -844,6 +844,25 @@ function thankYouPopup(r) {
   document.body.appendChild(el);
   el.querySelector('.vvm-pop-btn').focus();
 }
+// "Congrats" pop-up when a code is accepted: shows the real amount saved (discount codes, membership, legacy coupons)
+function redeemedPopup(cents, code) {
+  if (!(cents > 0)) return;
+  const amt = cents % 100 ? '$' + (cents / 100).toFixed(2) : '$' + (cents / 100);
+  const old = document.querySelector('.vvm-pop');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'vvm-pop'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Coupon redeemed');
+  el.innerHTML = `<div class="vvm-pop-card"><p class="vvm-pop-k">COUPON REDEEMED</p><h3>Congrats!</h3>
+    <p class="vvm-pop-amt" aria-label="${esc(amt)} off">${esc(amt)}<small>OFF</small></p>
+    <p>Your coupon${code ? ` <b>${esc(code)}</b>` : ''} is now redeemed. ${esc(amt)} comes off your booking.</p>
+    <button type="button" class="vvm-pop-btn">Let's book</button></div>`;
+  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('.vvm-pop-btn')) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(el);
+  el.querySelector('.vvm-pop-btn').focus();
+}
 async function applyCoupon(code, msg, chosenId) {
   if (!code) { msg.textContent = 'Type your code first.'; return; }
   msg.textContent = 'Checking…';
@@ -867,6 +886,7 @@ async function applyCoupon(code, msg, chosenId) {
     render();
     const again = $('#bkCouponMsg');
     if (again) again.textContent = `${d.code} applied: $${(d.amountCents / 100).toFixed(0)} off your booking.`;
+    redeemedPopup(d.amountCents, d.code);
     return;
   }
   // Garage offers: the customer picks their vehicle size first
@@ -879,6 +899,7 @@ async function applyCoupon(code, msg, chosenId) {
   if (!S.services) { msg.textContent = 'Booking is still loading. Try again in a moment.'; return; }
   if (!useCoupon({ ...d, ...pick })) { msg.textContent = 'That service is not available to book right now.'; return; }
   $('#book').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  redeemedPopup(pick.savingCents || d.savingCents || ((pick.normalCents || d.normalCents || 0) - (pick.priceCents || d.priceCents || 0)), d.code);
   if (d.customer) {
     msg.textContent = `Welcome back, ${d.customer}!`;
     S.error = ''; S.step = 'welcome'; render();

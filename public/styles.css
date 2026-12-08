@@ -2258,3 +2258,10 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 
 /* the drop-down gift window stays hidden until GIFT NOW is tapped */
 .gh-panel[hidden],.gh-card[hidden]{display:none!important}
+
+/* "Coupon redeemed" pop-up: big gold amount */
+.vvm-pop-amt{margin:0 0 12px!important;font:italic 900 clamp(3.4rem,18vw,5.2rem)/1 var(--display)!important;letter-spacing:-.04em;color:#ffd84d;text-shadow:0 3px 0 #b8650a,0 6px 0 #6b3a02,0 0 34px rgba(255,200,60,.6)}
+.vvm-pop-amt small{margin-left:.12em;font-size:.38em;vertical-align:.9em;letter-spacing:0}
+.vvm-pop-card:has(.vvm-pop-amt){animation:popPrize .55s cubic-bezier(.22,1.4,.36,1) both}
+@keyframes popPrize{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.vvm-pop-card:has(.vvm-pop-amt){animation:none}}

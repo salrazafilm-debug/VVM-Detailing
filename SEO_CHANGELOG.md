@@ -35,3 +35,4 @@
 ## 2026-12-07 prices
 - All service prices +$40 (catalog, homepage cards, Engine Bay, SEO pages, tests). Homepage vs catalog checked: 15/15 match. Add-ons unchanged.
 - NEXTDOOR code SQL added (supabase/RUN-THIS-nextdoor-code.sql).
+- 2026-12-08: booking coupon box: any accepted code (discount codes like NEXTDOOR, membership, garage offers, coupons) shows a "Congrats! $X OFF - your coupon is now redeemed" pop-up (redeemedPopup in public/main.js). Referral codes keep their own thank-you pop-up.
