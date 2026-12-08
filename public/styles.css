@@ -2265,3 +2265,16 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .vvm-pop-card:has(.vvm-pop-amt){animation:popPrize .55s cubic-bezier(.22,1.4,.36,1) both}
 @keyframes popPrize{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.vvm-pop-card:has(.vvm-pop-amt){animation:none}}
+
+/* Vehicle step: tap-a-make chips with brand logos */
+.make-sug{display:block}
+.mk-k{margin:2px 0 8px;font:800 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#7a3b44}
+.mk-row,.make-sug{gap:8px}
+.mk-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.make-sug>.mk{display:inline-flex;margin:0 8px 8px 0}
+.mk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;padding:8px 6px;border-radius:14px;border:2px solid rgba(26,18,20,.12);background:#fff;color:#1a1214;font:700 .74rem/1.15 var(--body);text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.mk img{width:26px;height:26px;object-fit:contain}
+.make-sug>.mk{flex-direction:row;min-height:44px;padding:8px 14px;font-size:.9rem}
+.mk:hover,.mk:focus-visible{transform:translateY(-2px);border-color:#f0b429;box-shadow:0 8px 18px rgba(26,18,20,.15)}
+.mk-row{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+@media(max-width:480px){.mk{min-height:58px;padding:7px 4px;font-size:.68rem}}

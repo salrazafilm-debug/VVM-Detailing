@@ -265,10 +265,21 @@ function makeSuggestions(text) {
   const close = closeMake(p);
   return close ? [close] : [];
 }
+// Brand logos for the make chips (free CC0 icons in assets/makes). Makes without a logo show as a text chip.
+const MAKE_ICON = { 'Toyota': 'toyota', 'Honda': 'honda', 'Ford': 'ford', 'Chevrolet': 'chevrolet', 'Nissan': 'nissan', 'BMW': 'bmw', 'Audi': 'audi', 'Volkswagen': 'volkswagen', 'Hyundai': 'hyundai', 'Kia': 'kia', 'Subaru': 'subaru', 'Jeep': 'jeep', 'Tesla': 'tesla', 'Mazda': 'mazda', 'Ram': 'ram', 'Acura': 'acura', 'Volvo': 'volvo', 'Porsche': 'porsche', 'Mitsubishi': 'mitsubishi', 'Cadillac': 'cadillac', 'Chrysler': 'chrysler', 'Infiniti': 'infiniti', 'Mini': 'mini', 'Fiat': 'fiat', 'Maserati': 'maserati', 'Ferrari': 'ferrari', 'Lamborghini': 'lamborghini', 'Bentley': 'bentley', 'Rolls-Royce': 'rollsroyce', 'Suzuki': 'suzuki' };
+const POPULAR_MAKES = ['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Nissan', 'Jeep', 'Ram', 'Subaru', 'Hyundai', 'Kia', 'BMW', 'Mercedes-Benz', 'Volkswagen', 'Tesla', 'Lexus', 'Audi', 'GMC', 'Dodge', 'Mazda', 'Acura'];
+const makeChip = name => `<button type="button" class="mk" data-make="${esc(name)}" aria-label="${esc(name)}">${MAKE_ICON[name] ? `<img src="assets/makes/${MAKE_ICON[name]}.svg" alt="" width="26" height="26" loading="lazy" decoding="async">` : ''}<span>${esc(name)}</span></button>`;
+function makeBoxHtml(text) {
+  const found = makeSuggestions(text);
+  const words = String(text || '').trim().split(' ').filter(Boolean);
+  const noMakeYet = !words.length || (words.length === 1 && /^\d{4}$/.test(words[0]));
+  // Nothing typed for the make yet: show the most popular makes to tap. Otherwise show the matching makes.
+  return found.length ? found.map(makeChip).join('') : noMakeYet ? `<p class="mk-k">Popular makes · tap yours</p><div class="mk-row">${POPULAR_MAKES.map(makeChip).join('')}</div>` : '';
+}
 function renderMakeSuggestions() {
   const box = document.getElementById('makeSug'), input = document.getElementById('f-vinfo');
   if (!box || !input) return;
-  box.innerHTML = makeSuggestions(input.value).map(name => `<button type="button" class="mini alt" data-make="${esc(name)}">${esc(name)}</button>`).join('');
+  box.innerHTML = makeBoxHtml(input.value);
 }
 
 // First row for each vehicle: year, make and model. Confirm locks it in; Edit unlocks it.
@@ -277,7 +288,7 @@ function vehicleRow() {
   if (S.locked[i]) return `<div class="vrow locked"><span class="v-k">${n}</span><b class="v-t">${esc(vname(i))}</b><span class="v-ok">✓ Locked in</span><button type="button" class="link" data-act="vedit">Edit</button></div>`;
   return `<form id="vform" class="vrow" novalidate><label for="f-vinfo">${n}: year, make &amp; model</label>
     <div class="v-in"><input id="f-vinfo" name="vinfo" value="${esc(S.vehicles[i])}" placeholder="e.g. 2022 Lexus IS 350" autocomplete="off" enterkeyhint="done"><button class="mini" type="submit">Confirm</button></div>
-    <div class="make-sug" id="makeSug"></div>
+    <div class="make-sug" id="makeSug">${makeBoxHtml(S.vehicles[i])}</div>
     ${S.vError ? `<p class="err" role="alert">${esc(S.vError)}</p>` : `<p class="muted small">${S.coupon ? 'Fill this in, then choose your day.' : 'Fill this in first, then pick your services.'}</p>`}</form>`;
 }
 
