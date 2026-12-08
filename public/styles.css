@@ -2282,3 +2282,15 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .mk img.mk-pic{width:34px;height:34px;filter:contrast(1.7) brightness(.92)}
 .mk img.mk-gmc{width:44px;height:22px;filter:none}
 .mk img.mk-lexus{width:36px;height:30px}
+
+/* logo tile: soft steel-blue disc so dark AND silver logos both stand out, with a lift shadow */
+.mk-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:radial-gradient(circle at 30% 25%,#f4f8ff 0%,#cfdcee 58%,#aebfd8 100%);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(26,40,70,.18),0 4px 10px rgba(26,40,70,.28)}
+.mk-ico img{width:30px!important;height:30px!important;mix-blend-mode:multiply;filter:contrast(1.45) drop-shadow(0 1px 1.5px rgba(10,20,40,.55))}
+.mk-ico img.mk-gmc{width:38px!important;height:19px!important;filter:contrast(1.2) drop-shadow(0 1px 1.5px rgba(10,20,40,.5))}
+.mk-ico img.mk-lexus{width:32px!important;height:27px!important}
+.make-sug>.mk .mk-ico{width:34px;height:34px;border-radius:11px}
+.make-sug>.mk .mk-ico img{width:24px!important;height:24px!important}
+.mk:hover .mk-ico{box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(240,180,41,.9),0 6px 14px rgba(240,180,41,.45)}
+.mk-ico img.mk-mercedes-benz{width:34px!important;height:34px!important;filter:contrast(2.6) brightness(.72) drop-shadow(0 1px 1.5px rgba(10,20,40,.7))}
+.mk-ico img.mk-lexus{filter:contrast(2.2) brightness(.78) drop-shadow(0 1px 1.5px rgba(10,20,40,.7))}
+.mk-ico img.mk-gmc{width:42px!important;height:21px!important;filter:saturate(1.5) contrast(1.5) brightness(.85) drop-shadow(0 1px 1.5px rgba(10,20,40,.6))}
