@@ -2278,3 +2278,7 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .mk:hover,.mk:focus-visible{transform:translateY(-2px);border-color:#f0b429;box-shadow:0 8px 18px rgba(26,18,20,.15)}
 .mk-row{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
 @media(max-width:480px){.mk{min-height:58px;padding:7px 4px;font-size:.68rem}}
+/* photo-style logos (chrome / silver): more contrast and a size that suits each shape */
+.mk img.mk-pic{width:34px;height:34px;filter:contrast(1.7) brightness(.92)}
+.mk img.mk-gmc{width:44px;height:22px;filter:none}
+.mk img.mk-lexus{width:36px;height:30px}

@@ -37,3 +37,4 @@
 - NEXTDOOR code SQL added (supabase/RUN-THIS-nextdoor-code.sql).
 - 2026-12-08: booking coupon box: any accepted code (discount codes like NEXTDOOR, membership, garage offers, coupons) shows a "Congrats! $X OFF - your coupon is now redeemed" pop-up (redeemedPopup in public/main.js). Referral codes keep their own thank-you pop-up.
 - 2026-12-08: booking vehicle step: tap-a-make chips with brand logos (20 popular makes shown first; matching makes with logos while typing). Logos: 30 free CC0 SVGs from the simple-icons package in public/assets/makes (licence file included). Not used: StickPNG (its logo files carry usage restrictions). Mercedes-Benz, Lexus, GMC, Dodge have no free logo, so they show as text chips.
+- 2026-12-08: owner-supplied logos for GMC, Lexus (emblem), Dodge, Mercedes-Benz added to the make chips (public/assets/makes/*.webp, 96px).
