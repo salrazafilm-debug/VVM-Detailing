@@ -40,3 +40,4 @@
 - 2026-12-08: owner-supplied logos for GMC, Lexus (emblem), Dodge, Mercedes-Benz added to the make chips (public/assets/makes/*.webp, 96px).
 - 2026-12-08: make chip logos sit on a steel-blue tile with shadow (dark and silver logos both readable); extra contrast for Mercedes, Lexus, GMC.
 - 2026-12-08: make chips: phone = one swipeable row (was a tall grid); tiles now warm cream with a thin gold ring (VVM neutral, not blue); brand logo also shown beside the vehicle name in the locked vehicle row and the checkout "Your booking" summary (vehicleLogo in main.js).
+- 2026-12-08: make chips: logos in brand colours (SVG fills), owner-supplied Toyota (silver), Alfa Romeo and Land Rover added; silver/gold logos darkened for contrast.
