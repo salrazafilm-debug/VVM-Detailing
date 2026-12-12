@@ -44,6 +44,7 @@ const fromHHMM = t => { const [h, m] = t.split(':').map(Number); return h * 60 +
 
 function kindOf(itemName) {
   const n = String(itemName || '').toLowerCase();
+  if (n.includes('gloss boost')) return 'gloss';
   if (n.includes('full factory')) return 'full';
   if (n.includes('paint enhancement') || n.includes('ceramic coating')) return 'ceramic';
   if (n.startsWith('interior')) return 'interior';

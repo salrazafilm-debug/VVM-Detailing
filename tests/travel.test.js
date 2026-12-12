@@ -32,6 +32,8 @@ assert.equal(t.bestDiscount([{ kind: 'family', cents: 2500 }, { kind: 'referral'
 assert.equal(t.bestDiscount([null, { kind: 'x', cents: 0 }]), null);
 
 // Total: discount comes off the services, the travel fee is added after
-assert.deepEqual(t.priceBooking({ servicesCents: 20000, feeCents: 2000, discount: { cents: 3000 } }), { servicesCents: 20000, feeCents: 2000, discountCents: 3000, totalCents: 19000 });
+assert.deepEqual(t.priceBooking({ servicesCents: 20000, feeCents: 2000, discount: { cents: 3000 } }), { servicesCents: 20000, feeCents: 2000, twoCarCents: 0, discountCents: 3000, totalCents: 19000 });
+// two vehicles: $50 off always adds on top of the one discount
+assert.deepEqual(t.priceBooking({ servicesCents: 70000, feeCents: 0, discount: { cents: 2500 }, twoCarCents: t.TWO_CAR_CENTS }), { servicesCents: 70000, feeCents: 0, twoCarCents: 5000, discountCents: 2500, totalCents: 62500 });
 assert.equal(t.priceBooking({ servicesCents: 2000, feeCents: 0, discount: { cents: 5000 } }).totalCents, 0);
 console.log('Travel fee, family area and discount rules passed.');

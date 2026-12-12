@@ -19,6 +19,8 @@ function onScroll() {
   prog.style.transform = `scaleX(${Math.min(1, y / docMax)})`;
   nav.classList.toggle('scrolled', y > 40);
   cta.classList.toggle('show', y > innerHeight * .7);
+  const bkBox = document.getElementById('book');
+  if (bkBox) { const r = bkBox.getBoundingClientRect(); cta.classList.toggle('in-book', r.top < innerHeight * .8 && r.bottom > 80); }
   // Menu bar fades away while scrolling down and returns on any scroll up, at the top, or while the phone menu is open
   const dy = y - lastY;
   if (Math.abs(dy) > 6) {
@@ -82,7 +84,7 @@ const INCLUDED_MSG = 'The Full Factory Reset already includes the Interior and E
 const carItems = i => S.cars[i] || [];
 const booked = () => S.cars.slice(0, S.count === 2 ? 2 : 1);               // the vehicles being booked
 const carMin = i => carItems(i).reduce((n, x) => n + x.v.minutes, 0);
-// Interior add-ons: only for a Full Factory Reset or Interior Reset. Paint enhancement: only with a Full Factory Reset, priced by size.
+// Interior add-ons: only for a Full Factory Reset or Interior Reset.
 // Same rules as server/addons.js (the server checks them again when the booking is made).
 const addonsOk = i => carItems(i).some(x => x.kind === 'full' || x.kind === 'interior');
 const addonSize = i => {
@@ -96,8 +98,8 @@ const addonSize = i => {
 };
 const addonPrice = (a, i) => {
   if (!addonsOk(i)) return null;
-  if (a.group === 'paint' && !carItems(i).some(x => x.kind === 'full')) return null;
   if (a.onlySizes && !a.onlySizes.includes(addonSize(i))) return null;
+  if (a.id === '3rd-row' && S.car && S.car[i] && ['coupe', 'sedan', 'truck'].includes(S.car[i].body)) return null;   // no 3rd row on these
   return a.sizePrices ? (a.sizePrices[addonSize(i)] ?? null) : a.priceCents;
 };
 const carAddons = i => S.addonList.filter(a => (S.addons[i] || []).includes(a.id) && addonPrice(a, i) != null).map(a => ({ ...a, priceCents: addonPrice(a, i) }));
@@ -121,13 +123,15 @@ function activeDiscount() {
   if (S.referral && hasReset()) c.push({ kind: 'referral', label: 'Referral, new client', cents: REFERRAL_OFF });
   return c.length ? c.reduce((x, y) => (y.cents > x.cents ? y : x)) : null;
 }
-const discountCents = () => Math.min(totalCents(), (activeDiscount() || { cents: 0 }).cents);
-// What the customer pays: services minus the discount, plus the travel fee (the fee is not discounted).
-const payCents = () => totalCents() - discountCents() + feeCents();
+const discountCents = () => Math.min(totalCents() - twoCarCents(), (activeDiscount() || { cents: 0 }).cents);
+// What the customer pays: services minus the two-vehicle saving and the one discount, plus the travel fee (never discounted).
+const payCents = () => totalCents() - twoCarCents() - discountCents() + feeCents();
 const planStr = () => booked().map(c => c.map(x => x.v.id).join('.')).join(',');
 const names = i => carItems(i).map(x => x.item).join(' + ');
-const vname = i => (S.vehicles[i] || '').trim();
-const lines = () => booked().map((_, i) => `${S.count === 2 ? `Vehicle ${i + 1} (${vname(i)})` : vname(0)}: ${carItems(i).map(x => `${x.item} (${x.v.label})`).join(' + ')}${carAddons(i).length ? ' + ' + carAddons(i).map(a => a.name).join(' + ') : ''}`);
+const vname = i => { const n = (S.vehicles[i] || '').trim(), b = !S.coupon && S.car && S.car[i] && S.car[i].body; return b ? `${n} (${BODY_NAME[b]})` : n; };
+// the size only when it is not the body type itself (an SUV on the Truck price says so)
+const sizeNote = (i, x) => { const b = !S.coupon && S.car && S.car[i] && S.car[i].body; if (!b) return ` (${x.v.label})`; return new RegExp(BODY_PREF[b][0], 'i').test(x.v.label) || /^regular$/i.test(x.v.label) ? '' : ` (${x.v.label} price)`; };
+const lines = () => booked().map((_, i) => `${S.count === 2 ? `Vehicle ${i + 1} (${vname(i)})` : vname(0)}: ${carItems(i).map(x => `${x.item}${sizeNote(i, x)}`).join(' + ')}${carAddons(i).length ? ' + ' + carAddons(i).map(a => a.name).join(' + ') : ''}`);
 const title = () => S.count === 2 ? '2 vehicles, same day' : names(0);
 // why `g` cannot be added to this vehicle's cart, or '' if it can
 function conflict(items, g) {
@@ -142,8 +146,17 @@ const problem = () => (S.count === 2 && booked().some((_, i) => carItems(i).some
 const ready = () => S.count < 3 && booked().every((_, i) => S.locked[i] && carItems(i).length) && !problem() && whereOk();
 
 function stepper() {
-  const labels = ['Service', 'Date & time', 'Details'], at = { welcome: 0, service: 0, date: 1, details: 2, confirm: 2, done: 3 }[S.step];
-  return `<ol class="bsteps">${labels.map((n, i) => `<li class="${i === at ? 'on' : i < at ? 'past' : ''}"><span>${i + 1}</span>${n}</li>`).join('')}</ol>`;
+  if (S.coupon) {
+    const labels = ['Service', 'Date & time', 'Details'], at = { welcome: 0, service: 0, date: 1, details: 2, confirm: 2, done: 3 }[S.step];
+    return `<ol class="bsteps b2-steps">${labels.map((n, i) => `<li class="${i === at ? 'on' : i < at ? 'past' : ''}"><span>${i < at ? '✓' : i + 1}</span><em>${n}</em></li>`).join('')}</ol>`;
+  }
+  const labels = ['Vehicle', 'Services', 'Location', 'Day & time', 'Details'], subs = ['car', 'svc', 'where'];
+  const at = S.step === 'service' ? Math.max(0, subs.indexOf(S.sub)) : ({ date: 3, details: 4, confirm: 4, done: 5 }[S.step] ?? 0);
+  return `<ol class="b2-steps" aria-label="Booking steps">${labels.map((n, i) => {
+    const inner = `<span>${i < at ? '✓' : i + 1}</span><em>${n}</em>`;
+    const tap = i < at && (i < 3 || S.step === 'details');
+    return `<li class="${i === at ? 'on' : i < at ? 'past' : ''}" ${i === at ? 'aria-current="step"' : ''}>${tap ? `<button type="button" data-act="sub" data-to="${i < 3 ? subs[i] : 'date'}">${inner}</button>` : inner}</li>`;
+  }).join('')}</ol>`;
 }
 const back = to => `<button type="button" class="link" data-act="back" data-to="${to}">← Back</button>`;
 
@@ -241,34 +254,9 @@ function closeMake(word) {
   for (const m of makeKeys) { const d = editDistance(w, m.key); if (d < bestD) { bestD = d; best = m; } }
   return best && bestD <= (best.key.length >= 7 ? 2 : 1) ? best.name : null;
 }
-// Fix the make in "year make model": "2022 Mitsibishi Outlander" becomes "2022 Mitsubishi Outlander".
-function fixMake(text) {
-  const words = text.split(' '), start = /^\d{4}$/.test(words[0]) ? 1 : 0;
-  for (const span of [2, 1]) {
-    const phrase = words.slice(start, start + span).join(' ');
-    if (phrase.split(' ').length !== span || phrase.length < 2) continue;
-    const exact = makeKeys.find(m => m.key === phrase.toLowerCase().replace(/[^a-z0-9]/g, ''));
-    const hit = exact?.name || closeMake(phrase);
-    if (hit) return [...words.slice(0, start), hit, ...words.slice(start + span)].join(' ');
-  }
-  return text;
-}
-// While typing the make: suggest matching makes to tap (also when the spelling is slightly off).
-function makeSuggestions(text) {
-  const words = text.split(' ');
-  const start = /^\d{4}$/.test(words[0]) ? 1 : 0;
-  if (words.length !== start + 1) return [];
-  const p = (words[start] || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (!p) return [];
-  const starts = makeKeys.filter(m => m.key.startsWith(p)).map(m => m.name);
-  if (starts.length) return starts.slice(0, 6);
-  const close = closeMake(p);
-  return close ? [close] : [];
-}
 // Brand logos for the make chips (free CC0 icons in assets/makes). Makes without a logo show as a text chip.
 const MAKE_ICON = { 'Toyota': 'toyota.webp', 'Alfa Romeo': 'alfa-romeo.webp', 'Land Rover': 'land-rover.webp', 'Honda': 'honda', 'Ford': 'ford', 'Chevrolet': 'chevrolet', 'Nissan': 'nissan', 'BMW': 'bmw', 'Audi': 'audi', 'Volkswagen': 'volkswagen', 'Hyundai': 'hyundai', 'Kia': 'kia', 'Subaru': 'subaru', 'Jeep': 'jeep', 'Tesla': 'tesla', 'Mazda': 'mazda', 'Ram': 'ram', 'Acura': 'acura', 'Volvo': 'volvo', 'Porsche': 'porsche', 'Mitsubishi': 'mitsubishi', 'Cadillac': 'cadillac', 'Chrysler': 'chrysler', 'Infiniti': 'infiniti', 'Mini': 'mini', 'Fiat': 'fiat', 'Maserati': 'maserati', 'Ferrari': 'ferrari', 'Lamborghini': 'lamborghini', 'Bentley': 'bentley', 'Rolls-Royce': 'rollsroyce', 'Suzuki': 'suzuki', 'GMC': 'gmc.webp', 'Lexus': 'lexus.webp', 'Dodge': 'dodge.webp', 'Mercedes-Benz': 'mercedes-benz.webp' };
 const POPULAR_MAKES = ['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Nissan', 'Jeep', 'Ram', 'Subaru', 'Hyundai', 'Kia', 'BMW', 'Mercedes-Benz', 'Volkswagen', 'Tesla', 'Lexus', 'Audi', 'GMC', 'Dodge', 'Mazda', 'Acura'];
-const makeChip = name => `<button type="button" class="mk" data-make="${esc(name)}" aria-label="${esc(name)}">${MAKE_ICON[name] ? `<span class="mk-ico"><img class="${/\./.test(MAKE_ICON[name]) ? 'mk-pic mk-' + MAKE_ICON[name].split('.')[0] : ''}" src="assets/makes/${MAKE_ICON[name]}${/\./.test(MAKE_ICON[name]) ? '' : '.svg'}" alt="" width="26" height="26" loading="lazy" decoding="async"></span>` : ''}<span>${esc(name)}</span></button>`;
 // The brand logo for a typed vehicle ("2021 Toyota RAV4" -> Toyota tile), or '' when we have no logo for it.
 function vehicleLogo(text, cls = '') {
   const words = String(text || '').trim().split(' ').filter(Boolean);
@@ -283,40 +271,253 @@ function vehicleLogo(text, cls = '') {
   }
   return '';
 }
-function makeBoxHtml(text) {
-  const found = makeSuggestions(text);
-  const words = String(text || '').trim().split(' ').filter(Boolean);
-  const noMakeYet = !words.length || (words.length === 1 && /^\d{4}$/.test(words[0]));
-  // Nothing typed for the make yet: show the most popular makes to tap. Otherwise show the matching makes.
-  return found.length ? found.map(makeChip).join('') : noMakeYet ? `<p class="mk-k">Popular makes · tap yours</p><div class="mk-row">${POPULAR_MAKES.map(makeChip).join('')}</div>` : '';
+/* ===== Booking: car first (brand, year, model, body type), then services priced for that car ===== */
+const BODIES = [
+  { id: 'coupe', name: 'Coupe', sub: '2 door' },
+  { id: 'sedan', name: 'Sedan', sub: 'Car / hatch' },
+  { id: 'suv', name: 'SUV', sub: 'Crossover' },
+  { id: 'truck', name: 'Truck', sub: 'Pickup' },
+  { id: 'minivan', name: 'Mini-Van', sub: 'Van' },
+];
+const BODY_NAME = Object.fromEntries(BODIES.map(b => [b.id, b.name]));
+// Simple side views, drawn with one stroke so they stay crisp at any size
+const BODY_SVG = {
+  coupe: '<path d="M4 25h3.5m9 0h27m9 0H60v-4.5c0-1.6-1-2.8-2.6-3.2L48 15l-8.4-5.6c-1-.7-2.2-1-3.4-1H25c-1.6 0-3 .7-4 1.9L16 15l-8.8 1.6C5.4 17 4 18.5 4 20.4V25Z"/><path d="M18 15h28"/><circle cx="12" cy="25" r="4.5"/><circle cx="48" cy="25" r="4.5"/>',
+  sedan: '<path d="M3 25h4m9 0h29m9 0h7v-5c0-1.7-1.2-3.1-2.9-3.4L50 15l-7-6.2c-.9-.8-2-1.2-3.2-1.2H24.5c-1.4 0-2.7.6-3.6 1.6L15 15l-8.6 1.3C4.5 16.6 3 18.2 3 20.1V25Z"/><path d="M16 15h33M32 8v7"/><circle cx="11.5" cy="25" r="4.5"/><circle cx="49.5" cy="25" r="4.5"/>',
+  suv: '<path d="M3 25h4m9 0h29m9 0h7v-7.5c0-1.5-1-2.7-2.4-3L53 13l-5-6.1c-.8-1-2-1.5-3.2-1.5H12.5c-1.6 0-3 .9-3.6 2.3L5.6 13.5 3.9 15C3.3 15.6 3 16.4 3 17.2V25Z"/><path d="M7 13h46M30 5.5V13"/><circle cx="11.5" cy="25" r="4.5"/><circle cx="49.5" cy="25" r="4.5"/>',
+  truck: '<path d="M2 25h5m9 0h30m9 0h7v-9H35V7.6c0-1-.8-1.8-1.8-1.8H20.4c-1.2 0-2.3.6-3 1.6L12.5 15H6c-2.2 0-4 1.8-4 4v6Z"/><path d="M13 15h22"/><circle cx="11.5" cy="25" r="4.5"/><circle cx="50.5" cy="25" r="4.5"/>',
+  minivan: '<path d="M3 25h4m9 0h29m9 0h7V9.6c0-2.2-1.8-4-4-4H22c-1.5 0-2.9.7-3.8 1.9L13 14.5l-7.4 1.4C4.1 16.2 3 17.5 3 19v6Z"/><path d="M15 14.5h46M33 5.6v8.9M47 5.6v8.9"/><circle cx="11.5" cy="25" r="4.5"/><circle cx="49.5" cy="25" r="4.5"/>',
+};
+// Which price row a body type uses, best match first (an SUV uses the Truck price for the Exterior Reset, a coupe the Sedan
+// price for the Interior Reset, a mini-van the SUV price for the ceramic coating)
+const BODY_PREF = { coupe: ['coupe', 'sedan', 'regular'], sedan: ['sedan', 'regular'], suv: ['suv', 'truck', 'regular'], truck: ['truck', 'suv', 'regular'], minivan: ['mini.?van', 'suv', 'truck', 'regular'] };
+function variationFor(g, body) {
+  for (const p of BODY_PREF[body] || []) { const v = g.variations.find(x => new RegExp(p, 'i').test(x.label)); if (v) return v; }
+  return g.variations[0];
 }
-function renderMakeSuggestions() {
-  const box = document.getElementById('makeSug'), input = document.getElementById('f-vinfo');
-  if (!box || !input) return;
-  box.innerHTML = makeBoxHtml(input.value);
+// Popular models per brand, with their body type, so the body type is picked for the customer (they can change it)
+const MODELS = {
+  'Toyota': 'Camry:sedan,Corolla:sedan,RAV4:suv,Highlander:suv,Grand Highlander:suv,4Runner:suv,Tacoma:truck,Tundra:truck,Sienna:minivan,Prius:sedan,Sequoia:suv,Corolla Cross:suv,GR86:coupe,Supra:coupe',
+  'Honda': 'Civic:sedan,Accord:sedan,CR-V:suv,HR-V:suv,Pilot:suv,Passport:suv,Odyssey:minivan,Ridgeline:truck,Prologue:suv',
+  'Ford': 'F-150:truck,F-250:truck,F-350:truck,Ranger:truck,Maverick:truck,Explorer:suv,Escape:suv,Bronco:suv,Bronco Sport:suv,Edge:suv,Expedition:suv,Mustang:coupe,Mustang Mach-E:suv,Fusion:sedan',
+  'Chevrolet': 'Silverado:truck,Colorado:truck,Equinox:suv,Traverse:suv,Tahoe:suv,Suburban:suv,Trax:suv,Trailblazer:suv,Blazer:suv,Malibu:sedan,Camaro:coupe,Corvette:coupe,Impala:sedan',
+  'Nissan': 'Altima:sedan,Sentra:sedan,Maxima:sedan,Versa:sedan,Rogue:suv,Pathfinder:suv,Murano:suv,Kicks:suv,Armada:suv,Frontier:truck,Titan:truck,Leaf:sedan',
+  'Jeep': 'Wrangler:suv,Grand Cherokee:suv,Cherokee:suv,Compass:suv,Renegade:suv,Wagoneer:suv,Grand Wagoneer:suv,Gladiator:truck',
+  'Ram': '1500:truck,2500:truck,3500:truck',
+  'Subaru': 'Outback:suv,Forester:suv,Crosstrek:suv,Ascent:suv,Impreza:sedan,Legacy:sedan,WRX:sedan,BRZ:coupe',
+  'Hyundai': 'Elantra:sedan,Sonata:sedan,Tucson:suv,Santa Fe:suv,Palisade:suv,Kona:suv,Venue:suv,Ioniq 5:suv,Santa Cruz:truck',
+  'Kia': 'Telluride:suv,Sorento:suv,Sportage:suv,Seltos:suv,Soul:sedan,Forte:sedan,K5:sedan,Optima:sedan,Carnival:minivan,Sedona:minivan,EV6:suv',
+  'BMW': '3 Series:sedan,5 Series:sedan,7 Series:sedan,4 Series:coupe,2 Series:coupe,X1:suv,X3:suv,X5:suv,X7:suv,M3:sedan,M4:coupe,i4:sedan,iX:suv',
+  'Mercedes-Benz': 'C-Class:sedan,E-Class:sedan,S-Class:sedan,CLA:sedan,GLA:suv,GLB:suv,GLC:suv,GLE:suv,GLS:suv,G-Class:suv,Sprinter:minivan',
+  'Volkswagen': 'Jetta:sedan,Passat:sedan,Golf:sedan,GTI:sedan,Tiguan:suv,Atlas:suv,Taos:suv,ID.4:suv',
+  'Tesla': 'Model 3:sedan,Model Y:suv,Model S:sedan,Model X:suv,Cybertruck:truck',
+  'Lexus': 'RX:suv,NX:suv,GX:suv,LX:suv,UX:suv,TX:suv,ES:sedan,IS:sedan,LS:sedan,RC:coupe',
+  'Audi': 'A3:sedan,A4:sedan,A6:sedan,Q3:suv,Q5:suv,Q7:suv,Q8:suv,e-tron:suv',
+  'GMC': 'Sierra:truck,Canyon:truck,Yukon:suv,Acadia:suv,Terrain:suv,Hummer EV:truck',
+  'Dodge': 'Charger:sedan,Challenger:coupe,Durango:suv,Hornet:suv,Journey:suv,Grand Caravan:minivan',
+  'Mazda': 'Mazda3:sedan,Mazda6:sedan,CX-30:suv,CX-5:suv,CX-50:suv,CX-70:suv,CX-90:suv,MX-5 Miata:coupe',
+  'Acura': 'MDX:suv,RDX:suv,TLX:sedan,Integra:sedan,ILX:sedan',
+  'Chrysler': 'Pacifica:minivan,Voyager:minivan,300:sedan',
+  'Cadillac': 'Escalade:suv,XT4:suv,XT5:suv,XT6:suv,CT4:sedan,CT5:sedan,Lyriq:suv',
+  'Buick': 'Enclave:suv,Encore:suv,Envision:suv,Envista:suv',
+  'Infiniti': 'QX50:suv,QX60:suv,QX80:suv,Q50:sedan',
+  'Volvo': 'XC40:suv,XC60:suv,XC90:suv,S60:sedan,S90:sedan',
+  'Porsche': 'Cayenne:suv,Macan:suv,911:coupe,Panamera:sedan,Taycan:sedan',
+  'Land Rover': 'Range Rover:suv,Range Rover Sport:suv,Defender:suv,Discovery:suv',
+  'Genesis': 'GV70:suv,GV80:suv,G70:sedan,G80:sedan',
+  'Lincoln': 'Navigator:suv,Aviator:suv,Nautilus:suv,Corsair:suv',
+  'Mitsubishi': 'Outlander:suv,Eclipse Cross:suv,Mirage:sedan',
+  'Rivian': 'R1T:truck,R1S:suv',
+};
+const modelsOf = make => String(MODELS[make] || '').split(',').filter(Boolean).map(x => { const [name, body] = x.split(':'); return { name, body }; });
+const normM = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+// The body type for a typed model ("rav4 xle" -> suv), longest match first, or ''
+function modelHit(make, model) {
+  const m = normM(model);
+  return m ? modelsOf(make).sort((a, b) => b.name.length - a.name.length).find(x => m.startsWith(normM(x.name))) || null : null;
+}
+const guessBody = (make, model) => (modelHit(make, model) || {}).body || '';
+const blankCar = () => ({ make: '', year: '', model: '', body: '', auto: false });
+S.car = [blankCar(), blankCar()];
+S.sub = 'car';
+const carDone = i => { const c = S.car[i]; return !!(c && c.make && /^\d{4}$/.test(c.year) && c.model.trim() && c.body); };
+function carMissing(i) {
+  const c = S.car[i];
+  if (!c.make) return 'Tap your vehicle brand.';
+  if (!c.year) return 'Tap the year.';
+  if (!c.model.trim()) return 'Type or tap your model.';
+  if (!c.body) return 'Choose the body type.';
+  return '';
+}
+function syncCar(i) {
+  const c = S.car[i];
+  S.vehicles[i] = [c.year, c.make, c.model.trim()].filter(Boolean).join(' ');
+  S.locked[i] = carDone(i);
+  // the services already picked follow the body type (same service, the price for this body type)
+  if (c.body && S.services) S.cars[i] = carItems(i).map(x => { const g = S.services.find(s => s.name === x.item); return g ? { ...x, v: variationFor(g, c.body) } : x; });
+}
+const TWO_CAR_OFF = 5000;
+const twoCarCents = () => (S.count === 2 && !S.coupon ? Math.min(TWO_CAR_OFF, totalCents()) : 0);
+
+const logoFor = (name, alt = '') => {
+  const f = MAKE_ICON[name];
+  if (!f) return `<span class="mk-ico b2-mono" aria-hidden="true">${esc(String(name || '?').slice(0, 1))}</span>`;
+  const pic = /\./.test(f);
+  return `<span class="mk-ico"><img class="${pic ? 'mk-pic mk-' + f.split('.')[0] : ''}" src="assets/makes/${f}${pic ? '' : '.svg'}" alt="${esc(alt)}" width="30" height="30" decoding="async"></span>`;
+};
+const brandTile = name => `<button type="button" class="b2-brand ${S.car[S.active].make === name ? 'on' : ''}" data-act="brand" data-v="${esc(name)}">${logoFor(name)}<span>${esc(name)}</span></button>`;
+function otherMakeChips(q) {
+  const p = normM(q);
+  if (!p) return '';
+  let list = makeKeys.filter(m => m.key.startsWith(p)).map(m => m.name);
+  if (!list.length) { const c = closeMake(p); if (c) list = [c]; }
+  return list.length ? list.slice(0, 6).map(n => `<button type="button" class="b2-chip" data-act="brand" data-v="${esc(n)}">${esc(n)}</button>`).join('')
+    : '<p class="b2-hint">No match yet. Keep typing, or text us if it is not listed.</p>';
+}
+function bodyTiles(i) {
+  const c = S.car[i];
+  return `<div class="b2-bodies" role="group" aria-label="Body type">${BODIES.map(b => `<button type="button" class="b2-body ${c.body === b.id ? 'on' : ''}" aria-pressed="${c.body === b.id}" data-act="body" data-v="${b.id}"><svg viewBox="0 0 64 32" aria-hidden="true">${BODY_SVG[b.id]}</svg><b>${b.name}</b><small>${b.sub}</small></button>`).join('')}</div>
+    ${c.body && c.auto ? `<p class="b2-hint ok">✓ Picked from your model. Tap another if it is wrong.</p>` : ''}`;
 }
 
-// First row for each vehicle: year, make and model. Confirm locks it in; Edit unlocks it.
-function vehicleRow() {
-  const i = S.active, n = S.count === 2 ? `Vehicle ${i + 1}` : 'Your vehicle';
-  if (S.locked[i]) return `<div class="vrow locked"><span class="v-k">${n}</span><b class="v-t">${vehicleLogo(vname(i))}<span>${esc(vname(i))}</span></b><span class="v-ok">✓ Locked in</span><button type="button" class="link" data-act="vedit">Edit</button></div>`;
-  return `<form id="vform" class="vrow" novalidate><label for="f-vinfo">${n}: year, make &amp; model</label>
-    <div class="v-in"><input id="f-vinfo" name="vinfo" value="${esc(S.vehicles[i])}" placeholder="e.g. 2022 Lexus IS 350" autocomplete="off" enterkeyhint="done"><button class="mini" type="submit">Confirm</button></div>
-    <div class="make-sug" id="makeSug">${makeBoxHtml(S.vehicles[i])}</div>
-    ${S.vError ? `<p class="err" role="alert">${esc(S.vError)}</p>` : `<p class="muted small">${S.coupon ? 'Fill this in, then choose your day.' : 'Fill this in first, then pick your services.'}</p>`}</form>`;
+function carPane() {
+  const i = S.active, c = S.car[i];
+  let h = (S.linkCoupon ? couponForm() : '');
+  if (S.count === 2) h += carTabs();
+  h += `<h3 class="b2-h">${S.count === 2 ? `Vehicle ${i + 1}: what do you drive?` : 'What do you drive?'}</h3>`;
+  if (S.count === 2 && i === 1) h += '<p class="b2-save">✓ Second vehicle: <b>$50 off</b> your total</p>';
+  if (!c.make || S.brandOpen) {
+    h += `<p class="b2-k">Choose your brand</p><div class="b2-brands">${POPULAR_MAKES.map(brandTile).join('')}</div>
+      <div class="b2-other"><label for="b2Make">Other brand</label><input id="b2Make" class="b2-in" placeholder="Type your brand" autocomplete="off" autocapitalize="words" enterkeyhint="search" value="${esc(S.makeQ || '')}"><div class="b2-sug" id="b2Sug">${otherMakeChips(S.makeQ)}</div></div>`;
+    return h;
+  }
+  const y0 = now0.getFullYear() + 1;
+  const years = Array.from({ length: y0 - 1979 }, (_, k) => y0 - k);
+  h += `<button type="button" class="b2-picked" data-act="brandopen" aria-label="Change brand, ${esc(c.make)}">${logoFor(c.make)}<b>${esc(c.make)}</b><span>Change</span></button>
+    <p class="b2-k">Year</p><div class="b2-years" id="b2Years" role="group" aria-label="Year">${years.map(y => `<button type="button" class="b2-yr ${String(y) === c.year ? 'on' : ''}" aria-pressed="${String(y) === c.year}" data-act="year" data-v="${y}">${y}</button>`).join('')}</div>`;
+  if (!c.year) return h;
+  const ms = modelsOf(c.make), mHit = modelHit(c.make, c.model);
+  h += `<label class="b2-k" for="b2Model">Model</label>
+    <input id="b2Model" class="b2-in" value="${esc(c.model)}" placeholder="${ms.length ? `e.g. ${esc(ms.slice(0, 2).map(m => m.name).join(', '))}` : 'Type your model'}" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+    ${ms.length ? `<div class="b2-models">${ms.slice(0, 8).map(m => `<button type="button" class="b2-chip ${mHit && mHit.name === m.name ? 'on' : ''}" data-act="model" data-v="${esc(m.name)}">${esc(m.name)}</button>`).join('')}</div>` : ''}
+    <p class="b2-k">Body type</p><div id="b2Body">${bodyTiles(i)}</div>`;
+  return h;
 }
 
-// Under the vehicle box: "Booking for more than 1 vehicle?" Yes / No. Yes pops up 1, 2, 3 or more; No blurs the picker.
-function multiBlock() {
-  const yes = S.multi;
-  return `<div class="vcount" role="group" aria-label="More than one vehicle">
-      <p class="vc-q">Booking for more than 1 vehicle?</p>
-      <div class="seg yn">${[[1, 'Yes'], [0, 'No']].map(([v, l]) => `<button type="button" class="${!!v === yes ? 'on' : ''}" data-act="multi" data-v="${v}" aria-pressed="${!!v === yes}">${l}</button>`).join('')}</div>
-      <div class="vpick ${yes ? 'open' : 'off'}" ${yes ? '' : 'aria-hidden="true" inert'}>
-        <p class="vc-q sm">How many vehicles?</p>
-        <div class="seg">${[[1, '1'], [2, '2'], [3, '3 or more']].map(([n, l]) => `<button type="button" class="${S.count === n ? 'on' : ''}" data-act="count" data-n="${n}" aria-pressed="${S.count === n}">${l}</button>`).join('')}</div>
-      </div>
-    </div>`;
+// The vehicle(s) at the top of the services: tap the one shown to edit it, tap the other to switch
+function carTabs() {
+  const n = S.count === 2 ? 2 : 1;
+  return `<div class="b2-cars ${n === 2 ? 'two' : ''}">${Array.from({ length: n }, (_, i) => {
+    const c = S.car[i], done = carDone(i), on = i === S.active;
+    return `<button type="button" class="b2-car ${on ? 'on' : ''}" data-act="pickcar" data-i="${i}">${c.make ? logoFor(c.make) : `<span class="mk-ico b2-mono">${i + 1}</span>`}<span class="b2-car-t"><b>${done ? esc(S.vehicles[i]) : `Vehicle ${i + 1}`}</b><small>${done ? `${esc(BODY_NAME[c.body])}${on && S.sub !== 'car' ? ' · Edit' : ''}` : 'Add details'}</small></span></button>`;
+  }).join('')}${n === 2 ? '<button type="button" class="b2-rmcar" data-act="rmcar" aria-label="Remove vehicle 2">✕</button>' : ''}</div>`;
+}
+
+// One line about each service, from the homepage cards
+const SVC_INFO = {
+  full: { d: 'Interior + exterior bundle with a FREE 3-month ceramic sealant', tag: 'Best value' },
+  interior: { d: 'Deep clean of every surface, nano ceramic on interior plastics' },
+  exterior: { d: 'Hand wash, iron & clay decontamination, ceramic sealant' },
+  gloss: { d: 'One-step paint correction: machine polish for deep gloss', tag: 'New' },
+  headlight: { d: 'Foggy, yellow headlights sanded, polished and sealed' },
+  ceramic: { d: '5-year ceramic protection. Booked on its own: it takes the whole day', tag: 'Premium' },
+};
+function svcCard(g, gi, i) {
+  const v = variationFor(g, S.car[i].body), on = carItems(i).some(x => x.item === g.name), info = SVC_INFO[g.kind] || { d: '' };
+  const quote = `Hi! I'd like a quote for a Two-Step Paint Correction on my ${S.vehicles[i]}${S.car[i].body ? ` (${BODY_NAME[S.car[i].body]})` : ''}.`;
+  return `<div class="b2-svc k-${esc(g.kind)} ${on ? 'on' : ''}">
+    <button type="button" class="b2-svc-main" data-act="svc" data-g="${gi}" aria-pressed="${on}">
+      <span class="b2-svc-t">${info.tag ? `<em class="b2-tag">${info.tag}</em>` : ''}<b>${esc(g.name)}</b><small>${esc(info.d)}</small><small class="b2-time">About ${dur(v.minutes)}</small></span>
+      <span class="b2-svc-p"><b>${money(v.priceCents)}</b><i class="b2-add" aria-hidden="true">${on ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</i><span class="sr">${on ? 'Added' : 'Add'}</span></span>
+    </button>
+    ${g.kind === 'gloss' ? `<div class="b2-quote"><span><b>Two-Step Paint Correction</b><small>For deeper swirls and scratches</small></span><a class="b2-qbtn" href="sms:+12406019451?&body=${encodeURIComponent(quote)}">Needs quote</a></div>` : ''}
+  </div>`;
+}
+function svcPane() {
+  const i = S.active, items = carItems(i);
+  let h = carTabs() + `<h3 class="b2-h">Pick your services</h3><p class="b2-sub">Prices for your <b>${esc(BODY_NAME[S.car[i].body] || 'vehicle')}</b>. Tap to add, tap again to remove.</p>`;
+  h += `<div class="b2-svcs">${S.services.map((g, gi) => svcCard(g, gi, i)).join('')}</div>`;
+  const offered = S.addonList.filter(a => addonPrice(a, i) != null);
+  if (offered.length) {
+    const mine = S.addons[i] || [], nOn = offered.filter(a => mine.includes(a.id)).length;
+    const btn = a => { const on = mine.includes(a.id); return `<button type="button" class="b2-ex ${on ? 'on' : ''}" aria-pressed="${on}" data-act="addon" data-id="${esc(a.id)}"><span><b>${esc(a.name)}</b>${a.note ? `<small>${esc(a.note)}</small>` : ''}</span><em>${on ? '✓' : '+'} ${money(addonPrice(a, i))}</em></button>`; };
+    h += `<div class="b2-extras ${S.extrasOpen ? 'open' : ''}"><button type="button" class="b2-ex-head" data-act="extras" aria-expanded="${!!S.extrasOpen}"><span><b>Add extras</b><small>${nOn ? `${nOn} added` : `Pet hair, stains, odor and more · optional`}</small></span><i aria-hidden="true">⌄</i></button>
+      ${S.extrasOpen ? `<div class="b2-ex-list">${offered.map(btn).join('')}</div>` : ''}</div>`;
+  }
+  const k = items.map(x => x.kind);
+  if (k.includes('interior') && k.includes('exterior')) h += '<p class="b2-tip"><b>Tip:</b> the Full Factory Reset includes both and costs less.</p>';
+  if (S.count === 1) {
+    h += `<div class="b2-more"><button type="button" class="b2-addcar" data-act="addcar"><i aria-hidden="true">+</i> Add a vehicle <span>save $50</span></button>
+      <a class="b2-3" href="sms:+12406019451">3+ vehicles? Text us</a></div>`;
+  }
+  return h;
+}
+function receipt() {
+  const two = twoCarCents(), d = activeDiscount(), full = totalCents() + feeCents(), pay = payCents();
+  const L = (a, b, cls = '') => `<p class="b2-r-l ${cls}"><span>${a}</span><span>${b}</span></p>`;
+  return `<div class="b2-rcpt"><p class="b2-k">Your booking</p>
+    ${booked().map((_, i) => `<div class="b2-r-car"><p class="b2-r-v">${logoFor(S.car[i].make)}<span><b>${esc(S.vehicles[i])}</b><small>${esc(BODY_NAME[S.car[i].body] || '')}</small></span><button type="button" class="link" data-act="pickcar" data-i="${i}">Edit</button></p>
+      ${carItems(i).map(x => L(esc(x.item), money(x.v.priceCents))).join('')}${carAddons(i).map(a => L(`+ ${esc(a.name)}`, money(a.priceCents), 'sub')).join('')}</div>`).join('')}
+    ${two ? L('Two-vehicle saving', `−${money(two)}`, 'save') : ''}
+    ${d ? L(`${esc(d.label)} <small>one discount per booking</small>`, `−${money(discountCents())}`, 'save') : ''}
+    ${feeCents() ? L(`Travel fee · ${esc(S.where.info.city)}`, money(feeCents())) : ''}
+    <p class="b2-r-tot"><span>Total<small>About ${dur(totalMin())}</small></span><span>${pay < full ? `<s>${money(full)}</s>` : ''}<b>${money(pay)}</b></span></p>
+    ${S.discount || S.referral ? `<p class="b2-r-x">${S.discount ? '<button type="button" class="link" data-act="nodiscount">Remove code</button>' : ''}${S.referral ? '<button type="button" class="link" data-act="noreferral">Remove referral</button>' : ''}</p>` : ''}
+    <p class="b2-nodep">No deposit. You pay after the job is done.</p></div>`;
+}
+// The bar at the bottom: the running total and the next step. On phones it stays on screen while booking.
+function bar() {
+  let label = 'Continue', ok = false, hint = '';
+  if (S.sub === 'car') { ok = carDone(S.active); hint = ok ? vname(S.active) : carMissing(S.active); label = ok ? 'Choose services' : 'Continue'; }
+  else if (S.sub === 'svc') {
+    ok = carItems(S.active).length > 0 && !problem();
+    hint = problem() || (ok ? '' : 'Tap a service to add it.');
+    const other = booked().findIndex((_, k) => k !== S.active && (!S.locked[k] || !carItems(k).length));
+    label = ok && other >= 0 ? `Next: vehicle ${other + 1}` : 'Continue';
+  } else { ok = ready(); hint = whereOk() ? '' : (S.where.mode === 'drop' ? '' : 'Check your ZIP code or choose drop-off.'); label = 'Pick a day'; }
+  const any = booked().some((_, i) => carItems(i).length), full = totalCents() + feeCents(), pay = payCents();
+  return `<div class="b2-bar" id="b2Bar"><div class="b2-bar-t">${any
+    ? `<small>${S.count === 2 ? '2 vehicles' : 'Total'}</small><span>${pay < full ? `<s>${money(full)}</s>` : ''}<b class="b2-total" data-c="${pay}">${money(pay)}</b></span>`
+    : `<small>${S.sub === 'car' && carDone(S.active) ? 'Your vehicle' : S.sub === 'car' ? 'Step 1 of 5' : 'Your total'}</small><span class="b2-bar-h">${esc(hint || 'Let\'s get started')}</span>`}</div>
+    <button type="button" class="b2-next ${ok ? '' : 'off'}" data-act="next2" ${ok ? '' : 'aria-disabled="true"'}>${label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
+}
+function updateBar() { const b = document.getElementById('b2Bar'); if (b) { b.outerHTML = bar(); countUp(); } }
+// the total counts up or down to its new value
+function countUp() {
+  const el = document.querySelector('#bk .b2-total'); if (!el) { S.shownPay = null; return; }
+  const to = +el.dataset.c, from = S.shownPay == null ? to : S.shownPay;
+  S.shownPay = to;
+  if (from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const t0 = performance.now(), ms = 420;
+  el.classList.add('bump');
+  const tick = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = money(Math.round((from + (to - from) * e) / 100) * 100); if (k < 1) requestAnimationFrame(tick); else { el.textContent = money(to); el.classList.remove('bump'); } };
+  requestAnimationFrame(tick);
+}
+async function next2() {
+  const i = S.active;
+  if (S.sub === 'car') {
+    if (!carDone(i)) { S.notice = carMissing(i); render(); return; }
+    syncCar(i); S.notice = ''; S.brandOpen = false; S.sub = 'svc'; render(); return;
+  }
+  if (S.sub === 'svc') {
+    if (!carItems(i).length) { S.notice = 'Tap a service to add it.'; render(); return; }
+    if (problem()) { S.notice = problem(); render(); return; }
+    const j = booked().findIndex((_, k) => !S.locked[k] || !carItems(k).length);
+    S.notice = ''; S.extrasOpen = false;
+    if (j >= 0) { S.active = j; S.sub = S.locked[j] ? 'svc' : 'car'; render(); return; }
+    S.sub = 'where'; render(); return;
+  }
+  if (!whereOk()) { S.notice = 'Check your ZIP code first (or choose drop-off).'; S.focusZ = true; render(); return; }
+  if (!ready()) return;
+  S.notice = ''; S.date = null; S.time = null; S.error = ''; S.step = 'date'; await loadMonth();
+}
+function serviceStep() {
+  if (S.coupon) return couponStep();
+  const pane = S.sub === 'svc' ? svcPane() : S.sub === 'where' ? whereBlock() + receipt() : carPane();
+  const back2 = S.sub === 'svc' ? '<button type="button" class="link b2-back" data-act="sub" data-to="car">← Vehicle</button>'
+    : S.sub === 'where' ? '<button type="button" class="link b2-back" data-act="sub" data-to="svc">← Services</button>' : '';
+  const why = S.notice;
+  return `${back2}<div class="b2-pane">${pane}</div>${why ? `<p class="b2-notice" role="alert">${esc(why)}</p>` : ''}${bar()}`;
 }
 
 // A coupon books one fixed service, so the picker is replaced by the vehicle box and a "Choose a day" button.
@@ -333,9 +534,9 @@ function useCoupon(data) {
   const g = (S.services || []).find(x => x.name === data.item);
   const v = g && g.variations.find(x => x.id === data.id);
   if (!v) return false;
-  S.coupon = data; S.multi = false; S.count = 1; S.active = 0;
+  S.coupon = data; S.count = 1; S.active = 0;
   S.cars = [[{ item: g.name, kind: g.kind, v: { ...v, priceCents: data.priceCents } }]];
-  S.vehicles[0] = data.vehicle || ''; S.locked = [true, false]; S.vError = ''; S.focusV = false; S.step = 'service'; S.error = '';
+  S.vehicles[0] = data.vehicle || ''; S.locked = [true, false]; S.step = 'service'; S.error = '';
   return true;
 }
 
@@ -346,62 +547,19 @@ function couponForm() {
     <p class="coupon-msg" id="bkCouponMsg" aria-live="polite"></p></form>`;
 }
 
-function serviceStep() {
-  if (S.coupon) return couponStep();
-  let html = (S.linkCoupon ? couponForm() : '') + vehicleRow() + multiBlock();
-  if (S.count === 3) {
-    return html + `<div class="notice help"><b>3 or more vehicles?</b> We would love to help. Text or email us and we will set up your day.
-      <div class="notice-btns"><a class="mini" href="sms:+12406019451">Text (240) 601-9451</a><a class="mini alt" href="mailto:${esc(CONTACT_EMAIL)}?subject=Booking%20for%203%2B%20vehicles">Email us</a></div></div>`;
-  }
-  const items = carItems(S.active);
-  if (S.count === 2) {
-    html += `<div class="car-tabs" role="tablist">${[0, 1].map(i => `<button type="button" role="tab" aria-selected="${S.active === i}" class="${S.active === i ? 'on' : ''}" data-act="car" data-i="${i}">Vehicle ${i + 1}${S.locked[i] && carItems(i).length ? ' ✓' : ''}</button>`).join('')}</div>
-      <p class="muted small">Both vehicles are done the same day, one after the other. Tap a vehicle to switch.</p>`;
-  }
-  if (!S.locked[S.active]) {
-    return html + (booked().some((_, i) => carItems(i).length) ? '<p class="muted small">Your services are saved. Confirm the vehicle to keep going.</p>' : '');
-  }
-  html += '<div class="svc-list">' + S.services.map((g, gi) => {
-    const has = items.some(x => x.item === g.name);
-    return `<div class="svc ${S.open === gi ? 'open' : ''} ${has ? 'has' : ''}">
-        <button type="button" class="svc-head" data-act="item" data-i="${gi}"><b>${esc(g.name)}${has ? ' <em class="tick">✓ added</em>' : ''}</b><span>from ${money(g.variations[0].priceCents)}</span></button>
-        ${S.open === gi ? `<div class="sizes-pick">${g.variations.map(v => { const on = items.some(x => x.v.id === v.id); return `<button type="button" class="chip ${on ? 'on' : ''}" aria-pressed="${on}" data-act="pick" data-g="${gi}" data-id="${esc(v.id)}"><b>${esc(v.label)}</b><span>${money(v.priceCents)} · ${dur(v.minutes)}</span><i class="pm" aria-hidden="true">${on ? '✓' : '+'}</i></button>`; }).join('')}</div>` : ''}
-      </div>`;
-  }).join('') + '</div>';
-  const offered = S.addonList.filter(a => addonPrice(a, S.active) != null);
-  if (offered.length && !S.coupon) {
-    const btn = a => { const on = (S.addons[S.active] || []).includes(a.id); return `<button type="button" class="addon ${on ? 'on' : ''}" aria-pressed="${on}" data-act="addon" data-id="${esc(a.id)}"><b>${esc(a.name)}</b>${a.note ? `<small>${esc(a.note)}</small>` : ''}<span>${on ? '✓ ' : '+'}${money(addonPrice(a, S.active))}</span></button>`; };
-    const group = (title, list) => list.length ? `<p class="addons-k">${title} <span>(optional)</span></p><div class="addons-row">${list.map(btn).join('')}</div>` : '';
-    html += `<div class="addons">${group('Add-ons', offered.filter(a => a.group !== 'protection'))}${group('Protection', offered.filter(a => a.group === 'protection'))}</div>`;
-  }
-  const why = S.notice || problem();
-  if (why) html += `<p class="notice" role="alert">${esc(why)}</p>`;
-  if (booked().some((_, i) => carItems(i).length)) {
-    html += `<div class="cart"><p class="cart-k">Your booking</p>${booked().map((_, i) => `<div class="cart-car"><p class="cart-v">${vehicleLogo(vname(i))}<span>${S.count === 2 ? `Vehicle ${i + 1} · ` : ''}${esc(vname(i))}</span></p>${carItems(i).map(x => `<div class="cart-line"><span>${esc(x.item)} · ${esc(x.v.label)}</span><span>${money(x.v.priceCents)}</span><button type="button" class="rm" data-act="drop" data-car="${i}" data-id="${esc(x.v.id)}" aria-label="Remove ${esc(x.item)}">×</button></div>`).join('') || '<p class="muted small">No service yet</p>'}</div>`).join('')}
-      ${booked().map((_, i) => carAddons(i).map(a => `<div class="cart-line"><span>${S.count === 2 ? `Vehicle ${i + 1} · ` : ''}+ ${esc(a.name)}</span><span>${money(a.priceCents)}</span><button type="button" class="rm" data-act="addon" data-car="${i}" data-id="${esc(a.id)}" aria-label="Remove ${esc(a.name)}">×</button></div>`).join('')).join('')}
-      ${feeCents() ? `<div class="cart-line"><span>Travel fee · ${esc(S.where.info.city)}</span><span>${money(feeCents())}</span></div>` : ''}
-      ${activeDiscount() ? `<div class="cart-line disc"><span>${esc(activeDiscount().label)} · one discount per booking</span><span>−${money(discountCents())}</span></div>` : ''}
-      <div class="cart-total"><span>Total · about ${dur(totalMin())}</span><b>${money(payCents())}</b>${S.discount ? ` <button type="button" class="link" data-act="nodiscount">Remove code</button>` : ''}${S.referral ? ` <button type="button" class="link" data-act="noreferral">Remove referral</button>` : ''}</div>
-      ${booked().some((_, i) => { const k = carItems(i).map(x => x.kind); return k.includes('interior') && k.includes('exterior'); }) ? '<p class="tip"><b>Tip:</b> the Full Factory Reset includes both and costs less.</p>' : ''}</div>`;
-  }
-  // Where we go comes last: once services are chosen, before picking a day
-  if (booked().some((_, i) => carItems(i).length)) html += whereBlock();
-  html += `<p class="muted small add-hint">Tap <b>+</b> on any size to add another service${S.count === 2 ? ' to this vehicle' : ''}. Tap it again to remove it.</p>
-    <button type="button" class="go" data-act="go" ${ready() ? '' : 'disabled'}>Pick a date &amp; time</button>
-    ${!ready() && !why ? `<p class="muted small">${booked().some((_, i) => !S.locked[i]) ? 'Confirm your vehicle info' + (S.count === 2 ? ' for both vehicles' : '') + ' and' : 'Please'} choose at least one service${S.count === 2 ? ' for each vehicle' : ''}${whereOk() ? '' : ', and check your ZIP code (or choose drop-off)'}.</p>` : ''}`;
-  return html;
-}
-
 // Redraws the booking and keeps the page where the customer is looking. Swapping the content can make the page
 // shorter, and the browser would then drop the view to the bottom of the site. A NEW step shows the top of the booking
 // (just under the menu); an update inside a step keeps the booking exactly where it was on screen.
 let lastStep = null;
 function render() {
-  const top0 = bk.getBoundingClientRect().top, stepBefore = lastStep;
+  const top0 = bk.getBoundingClientRect().top, stepBefore = lastStep, key = S.step === 'service' ? `service/${S.sub}/${S.active}` : S.step;
   renderBooking();
-  lastStep = S.step;
+  lastStep = key;
+  countUp();
+  const yr = bk.querySelector('.b2-yr.on'), row = yr && yr.parentElement; if (row) row.scrollLeft = yr.offsetLeft - row.offsetLeft - 8;
+  if (stepBefore !== null && key !== stepBefore && !matchMedia('(prefers-reduced-motion: reduce)').matches) { bk.classList.remove('b2-swap'); void bk.offsetWidth; bk.classList.add('b2-swap'); }
   if (stepBefore === null || !S.services || !S.services.length) return;   // first draw: do not move the page
-  if (S.step !== stepBefore) {
+  if (key !== stepBefore) {
     window.scrollTo({ left: 0, top: Math.max(0, bk.getBoundingClientRect().top + scrollY - 96), behavior: 'instant' });
   } else {
     const delta = bk.getBoundingClientRect().top - top0;
@@ -512,7 +670,6 @@ function renderBooking() {
   }
   bk.innerHTML = html;
   if (S.focusZ) { S.focusZ = false; const z = $('#f-zip'); if (z) { z.focus({ preventScroll: true }); z.setSelectionRange(z.value.length, z.value.length); } }
-  if (S.focusV) { S.focusV = false; const el = $('#f-vinfo'); if (el) { el.focus({ preventScroll: true }); el.setSelectionRange(el.value.length, el.value.length); } }
 }
 
 async function loadMonth() {
@@ -527,28 +684,51 @@ async function loadMonth() {
 bk.addEventListener('click', async e => {
   const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
   const a = t.dataset.act;
-  if (a === 'multi') {
-    S.multi = t.dataset.v === '1'; S.notice = ''; S.active = 0;
-    S.count = S.multi ? 2 : 1;
-    if (S.count === 2 && S.cars.length < 2) S.cars.push([]);
-    S.vError = ''; render();
+  if (a === 'brand') {
+    const c = S.car[S.active], v = t.dataset.v;
+    if (c.make !== v) { c.make = v; c.model = ''; c.body = c.auto ? '' : c.body; c.auto = false; }
+    S.brandOpen = false; S.makeQ = ''; S.notice = ''; syncCar(S.active); render();
   }
-  else if (a === 'count') {
-    S.count = +t.dataset.n; S.notice = ''; S.active = 0;
-    if (S.count === 2 && S.cars.length < 2) S.cars.push([]);
-    S.vError = ''; S.focusV = S.count < 3 && !S.locked[0]; render();
+  else if (a === 'brandopen') { S.brandOpen = true; render(); }
+  else if (a === 'year') { S.car[S.active].year = t.dataset.v; S.notice = ''; syncCar(S.active); render(); }
+  else if (a === 'model') {
+    const c = S.car[S.active]; c.model = t.dataset.v;
+    const g = guessBody(c.make, c.model); if (g) { c.body = g; c.auto = true; }
+    S.notice = ''; syncCar(S.active); render();
   }
-  else if (a === 'car') { S.active = +t.dataset.i; S.notice = ''; S.vError = ''; S.focusV = !S.locked[S.active]; render(); }
-  else if (a === 'vedit') { S.locked[S.active] = false; S.vError = ''; S.focusV = true; render(); }
-  else if (a === 'item') { S.open = S.open === +t.dataset.i ? null : +t.dataset.i; render(); }
-  else if (a === 'pick') {
-    const g = S.services[+t.dataset.g], v = g.variations.find(x => x.id === t.dataset.id), items = carItems(S.active);
-    const already = items.find(x => x.v.id === v.id);
-    if (already) S.cars[S.active] = items.filter(x => x !== already);                       // tap again to remove
+  else if (a === 'body') { const c = S.car[S.active]; c.body = t.dataset.v; c.auto = false; S.notice = ''; syncCar(S.active); render(); }
+  else if (a === 'next2') { await next2(); }
+  else if (a === 'sub') {
+    const to = t.dataset.to;
+    if (to === 'date') { S.step = 'date'; S.error = ''; render(); return; }
+    S.step = 'service'; S.sub = to; S.notice = '';
+    if (to !== 'car' && !S.locked[S.active]) S.sub = 'car';
+    render();
+  }
+  else if (a === 'pickcar') {
+    const i = +t.dataset.i; S.notice = '';
+    if (S.sub === 'where') { S.active = i; S.sub = 'svc'; }
+    else if (i === S.active) S.sub = S.sub === 'car' && S.locked[i] ? 'svc' : 'car';
+    else { S.active = i; S.sub = S.locked[i] ? 'svc' : 'car'; }
+    render();
+  }
+  else if (a === 'addcar') {
+    S.count = 2; while (S.cars.length < 2) S.cars.push([]);
+    S.car[1] = S.car[1] || blankCar(); S.addons[1] = S.addons[1] || [];
+    S.active = 1; S.sub = S.locked[1] ? 'svc' : 'car'; S.notice = ''; S.extrasOpen = false; render();
+  }
+  else if (a === 'rmcar') {
+    S.count = 1; S.cars = [carItems(0)]; S.addons[1] = []; S.car[1] = blankCar(); S.vehicles[1] = ''; S.locked[1] = false;
+    S.active = 0; S.notice = ''; if (S.sub === 'car' && S.locked[0]) S.sub = 'svc'; render();
+  }
+  else if (a === 'extras') { S.extrasOpen = !S.extrasOpen; render(); }
+  else if (a === 'svc') {
+    const i = S.active, g = S.services[+t.dataset.g], items = carItems(i);
+    if (items.some(x => x.item === g.name)) S.cars[i] = items.filter(x => x.item !== g.name);    // tap again to remove
     else {
       const why = conflict(items, g);
       if (why) { S.notice = why; render(); return; }
-      S.cars[S.active] = [...items.filter(x => x.item !== g.name), { item: g.name, kind: g.kind, v }];   // another size of the same service replaces it
+      S.cars[i] = [...items, { item: g.name, kind: g.kind, v: variationFor(g, S.car[i].body) }];
     }
     S.notice = ''; render();
   }
@@ -557,7 +737,7 @@ bk.addEventListener('click', async e => {
   else if (a === 'nodiscount') { S.discount = null; render(); }
   else if (a === 'noreferral') { S.referral = null; render(); }
   else if (a === 'where') { S.where.mode = t.dataset.v === 'drop' ? 'drop' : 'come'; render(); }
-  else if (a === 'nocoupon') { S.coupon = null; S.cars = [[]]; S.locked = [false, false]; S.vError = ''; S.focusV = false; S.error = ''; render(); }
+  else if (a === 'nocoupon') { S.coupon = null; S.cars = [[]]; S.count = 1; S.active = 0; S.car = [blankCar(), blankCar()]; S.vehicles = ['', '']; S.locked = [false, false]; S.sub = 'car'; S.error = ''; render(); }
   else if (a === 'go') { if (!ready()) return; S.date = null; S.time = null; S.error = ''; S.step = 'date'; await loadMonth(); }
   else if (a === 'prev' || a === 'next') { S.m += a === 'next' ? 1 : -1; if (S.m > 11) { S.m = 0; S.y++; } if (S.m < 0) { S.m = 11; S.y--; } S.date = null; await loadMonth(); }
   else if (a === 'day') {
@@ -579,18 +759,23 @@ bk.addEventListener('change', e => {
   render();
 });
 
-// remember what is typed in the vehicle box, so switching vehicles or steps never loses it
-bk.addEventListener('input', e => { if (e.target.name === 'vinfo') { S.vehicles[S.active] = e.target.value; renderMakeSuggestions(); } if (e.target.closest && e.target.closest('#bform') && e.target.name) S.form[e.target.name] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+// typing the model picks the body type (when the customer has not picked one); typing a brand shows matches
+bk.addEventListener('input', e => {
+  if (e.target.id === 'b2Model') {
+    const i = S.active, c = S.car[i]; c.model = e.target.value;
+    const g = guessBody(c.make, c.model);
+    if (g && g !== c.body && (!c.body || c.auto)) { c.body = g; c.auto = true; const box = $('#b2Body'); if (box) box.innerHTML = bodyTiles(i); }
+    const hit = modelHit(c.make, c.model); document.querySelectorAll('#bk .b2-models [data-act="model"]').forEach(b => b.classList.toggle('on', !!hit && b.dataset.v === hit.name));
+    syncCar(i); updateBar(); return;
+  }
+  if (e.target.id === 'b2Make') { S.makeQ = e.target.value; const box = $('#b2Sug'); if (box) box.innerHTML = otherMakeChips(S.makeQ); return; }
+  if (e.target.closest && e.target.closest('#bform') && e.target.name) S.form[e.target.name] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
   if (e.target.name === 'address' && e.target.closest('#welcomeAddr')) S.form.address = e.target.value;
   if (e.target.name === 'zip') { S.where.zip = e.target.value; if (S.where.info && S.where.info.zip !== cleanZip(e.target.value)) { S.where.info = null; S.focusZ = true; render(); } } });
-// tap a suggested make: it goes into the box, ready for the model
-bk.addEventListener('click', e => {
-  const b = e.target.closest('[data-make]');
-  if (!b) return;
-  const input = document.getElementById('f-vinfo'), year = input.value.trim().match(/^(\d{4})\b/);
-  input.value = `${year ? year[1] + ' ' : ''}${b.dataset.make} `;
-  S.vehicles[S.active] = input.value;
-  input.focus(); renderMakeSuggestions();
+bk.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'b2Model') { e.preventDefault(); e.target.blur(); if (carDone(S.active)) next2(); }
+  if (e.target.id === 'b2Make') { e.preventDefault(); const first = $('#b2Sug [data-act="brand"]'); if (first) first.click(); }
 });
 
 // Coupon customers: book with the details on file. Nothing is typed in for them.
@@ -616,12 +801,6 @@ bk.addEventListener('submit', async e => {
   e.preventDefault();
   if (e.target.id === 'zform') { S.where.zip = cleanZip(new FormData(e.target).get('zip')); return checkZip(); }
   if (e.target.id === 'bkCoupon') return applyCoupon(String(new FormData(e.target).get('code') || '').trim(), $('#bkCouponMsg'));
-  if (e.target.id === 'vform') {                                    // Confirm vehicle info: lock it in
-    const v = fixMake(String(new FormData(e.target).get('vinfo') || '').replace(/\s+/g, ' ').trim());
-    S.vehicles[S.active] = v;
-    if (v.length < 4 || !/[a-z]/i.test(v)) { S.vError = 'Please enter the year, make and model, like 2022 Lexus IS 350.'; S.focusV = true; render(); return; }
-    S.locked[S.active] = true; S.vError = ''; render(); return;
-  }
   const f = Object.fromEntries(new FormData(e.target));
   S.form = { first: f.first || '', last: f.last || '', phone: f.phone || '', email: f.email || '', address: f.address || '', notes: f.notes || '', optin: f.optin === 'on' };
   const digits = (f.phone || '').replace(/\D/g, '');

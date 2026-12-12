@@ -4,7 +4,7 @@ const { STATIC_CATALOG } = require('./catalog-static');
 
 const BASE = process.env.SQUARE_ENV === 'sandbox' ? 'https://connect.squareupsandbox.com' : 'https://connect.squareup.com';
 const VERSION = '2025-10-16';
-const BOOKABLE = new Set(['full', 'interior', 'exterior', 'headlight', 'engine', 'ceramic']);
+const BOOKABLE = new Set(['full', 'interior', 'exterior', 'headlight', 'engine', 'ceramic', 'gloss']);
 // What customers may pick online. The Maintenance Plan is for returning clients only, so the owner books it
 // by hand in Square. It still blocks time as a 'full' job (see kindOf) but is never offered or accepted here.
 const isPublic = v => BOOKABLE.has(v.kind) && !/maintenance/i.test(v.item);

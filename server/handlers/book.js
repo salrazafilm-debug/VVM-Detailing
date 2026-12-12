@@ -14,7 +14,7 @@ function priceOnServer(b) {
   const cars = resolvePlan(b.plan, STATIC_CATALOG, isPublic).cars;
   const addons = resolveAddons(b.addons, cars);
   const servicesCents = cars.reduce((n, car, i) => n + car.services.reduce((m, v) => m + v.priceCents, 0) + addons[i].reduce((m, a) => m + a.priceCents, 0), 0);
-  return servicesCents;
+  return { servicesCents, cars: cars.length };
 }
 
 const clean = (s, max) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
@@ -72,10 +72,10 @@ async function emailRequest(b) {
     family && { kind: 'family', label: 'Family area', cents: travel.FAMILY_DISCOUNT_CENTS },
     referrer && b.hasReset === true && { kind: 'referral', label: `Referral ${referrer.code}`, cents: travel.REFERRAL_DISCOUNT_CENTS },
   ]);
-  const servicesCents = !coupon && !gift
-    ? priceOnServer(b)
-    : Math.max(0, Math.min(1000000, Math.round(Number(b.servicesCents) || 0)));
-  const price = travel.priceBooking({ servicesCents, feeCents, discount: best });
+  const server = !coupon && !gift ? priceOnServer(b) : null;
+  const servicesCents = server ? server.servicesCents : Math.max(0, Math.min(1000000, Math.round(Number(b.servicesCents) || 0)));
+  // Two vehicles booked together: $50 off, always, on top of the one discount above.
+  const price = travel.priceBooking({ servicesCents, feeCents, discount: best, twoCarCents: server && server.cars === 2 ? travel.TWO_CAR_CENTS : 0 });
   // Only the code that actually wins uses up one of its uses.
   const use = best && best.kind === 'code' ? await takeDiscountUse(codeInfo.code) : null;
 
@@ -94,10 +94,11 @@ async function emailRequest(b) {
           : `Travel: ZIP ${zipInfo.zip} (${zipInfo.city}, ${zipInfo.state}), about ${zipInfo.minutes} min. Travel fee: ${dollars(feeCents)}.`,
         ...(family ? ['Family area: yes'] : []),
         ...(coupon ? [`Code / membership: ${coupon}`] : []),
+        ...(price.twoCarCents ? [`Two-vehicle saving: -${dollars(price.twoCarCents)}`] : []),
         ...(best ? [`Discount applied: ${best.label} (-${dollars(best.cents)}). One discount per booking.`] : []),
         ...(codeInfo && best && best.kind !== 'code' ? [`Note: the customer also entered code ${codeInfo.code}, but a bigger discount was used, so the code was NOT used up.`] : []),
         ...(referrer ? [`REFERRAL: used ${referrer.code} (from ${referrals.firstName(referrer.name)}). It counts for them when you mark this booking completed in admin.${best && best.kind === 'referral' ? ' New client $20 off the Full Factory Reset.' : ''}`] : []),
-        ...(!coupon ? [`Quote shown to customer: services ${dollars(price.servicesCents)} + travel ${dollars(price.feeCents)} - discount ${dollars(price.discountCents)} = TOTAL ${dollars(price.totalCents)}`] : []),
+        ...(!coupon ? [`Quote shown to customer: services ${dollars(price.servicesCents)} + travel ${dollars(price.feeCents)}${price.twoCarCents ? ` - two-vehicle saving ${dollars(price.twoCarCents)}` : ''} - discount ${dollars(price.discountCents)} = TOTAL ${dollars(price.totalCents)}`] : []),
         `Email offers: ${b.optIn === true ? 'yes, they said yes' : 'no'}`,
         `Notes: ${notes || 'None'}`,
       ],
@@ -112,7 +113,7 @@ async function emailRequest(b) {
   try {
     const record = {
       name, email, phone: digits ? b.phone : null, zip: zipInfo?.zip || null, drop_off: dropOff, travel_fee_cents: feeCents,
-      discount_label: best ? best.label : null, discount_cents: price.discountCents, total_cents: coupon ? null : price.totalCents,
+      discount_label: [price.twoCarCents && 'Two vehicles', best && best.label].filter(Boolean).join(' + ') || null, discount_cents: price.discountCents + price.twoCarCents, total_cents: coupon ? null : price.totalCents,
       vehicles: vehicles.join(' | '), services, booking_date: b.date, booking_time: b.time, coupon: coupon || null, gift, marketing_opt_in: b.optIn === true,
     };
     let { data: row, error } = await db().from('booking_requests').insert({ ...record, address: dropOff ? null : location }).select('id').single();

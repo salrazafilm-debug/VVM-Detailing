@@ -42,3 +42,8 @@
 - 2026-12-08: make chips: phone = one swipeable row (was a tall grid); tiles now warm cream with a thin gold ring (VVM neutral, not blue); brand logo also shown beside the vehicle name in the locked vehicle row and the checkout "Your booking" summary (vehicleLogo in main.js).
 - 2026-12-08: make chips: logos in brand colours (SVG fills), owner-supplied Toyota (silver), Alfa Romeo and Land Rover added; silver/gold logos darkened for contrast.
 - 2026-12-12: Christmas offer: homepage pop-up (first visit) + banner under the hero, "$50 OFF for the Christmas Season", Thank You saves code VVM50 on the device and auto-applies it to the booking (public/xmas.js). Shown only while VVM50 is active (checked via /api/coupon), hidden from 2027-01-01. Code: supabase/RUN-THIS-vvm50-code.sql or admin > Rewards.
+
+## 2026-12-12 — Book Now rebuilt, Gloss Boost added
+- Booking is now car first: brand logo, year, model, body type, then services with one price for that vehicle. Sticky total bar, step dots, calm static card (no blur).
+- New service: Gloss Boost (one-step paint correction) $175 coupe / $200 sedan / $275 SUV / $350 truck and mini-van; two-step is quote only. Homepage card + listed in the business data. Old paint enhancement add-on removed.
+- Two vehicles: $50 off automatically, on top of any other discount (checked on the server).

@@ -6,6 +6,7 @@ const ZIPS = require('./travel-zips.json');
 
 const HOME = { street: '3412 Hillside Pl', city: 'Chesapeake Beach', state: 'MD', zip: '20732' };
 const MAX_MINUTES = 70;                 // farther than this is not booked online (text or email us)
+const TWO_CAR_CENTS = 5000;   // booking two vehicles together: $50 off, on top of any other discount
 const FAMILY_DISCOUNT_CENTS = 2500;     // $25 off for the family area
 const REFERRAL_DISCOUNT_CENTS = 2000;   // $20 off a Full Factory Reset for a new client with a referral code
 // Family area ZIP codes: the six towns on the Calvert County map (Chesapeake Beach, North Beach, Huntingtown, Owings,
@@ -46,9 +47,11 @@ function bestDiscount(candidates) {
 }
 
 // Everything the customer pays, in cents. fee is not discounted.
-function priceBooking({ servicesCents, feeCents = 0, discount = null }) {
-  const off = Math.min(servicesCents, discount ? discount.cents : 0);
-  return { servicesCents, feeCents, discountCents: off, totalCents: Math.max(0, servicesCents - off) + feeCents };
+// twoCarCents: the two-vehicle saving, which always adds on top of the one discount.
+function priceBooking({ servicesCents, feeCents = 0, discount = null, twoCarCents = 0 }) {
+  const two = Math.min(servicesCents, twoCarCents);
+  const off = Math.min(servicesCents - two, discount ? discount.cents : 0);
+  return { servicesCents, feeCents, twoCarCents: two, discountCents: off, totalCents: Math.max(0, servicesCents - two - off) + feeCents };
 }
 
-module.exports = { HOME, MAX_MINUTES, FAMILY_DISCOUNT_CENTS, REFERRAL_DISCOUNT_CENTS, FAMILY_ZIPS, travelFeeCents, lookupZip, bestDiscount, priceBooking, cleanZip };
+module.exports = { TWO_CAR_CENTS, HOME, MAX_MINUTES, FAMILY_DISCOUNT_CENTS, REFERRAL_DISCOUNT_CENTS, FAMILY_ZIPS, travelFeeCents, lookupZip, bestDiscount, priceBooking, cleanZip };

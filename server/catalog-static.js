@@ -16,6 +16,12 @@ const ROWS = [
   ['WBR7W5SAYQMYFUYDUSTO3UYQ', 'Full Factory Reset', 'Truck', 38500, 360, 0],
   ['BL3ZQGHFSFAS5I5J2M6UUHUK', 'Full Factory Reset', 'SUV', 36000, 360, 0],
   ['HHQOAPLGTP5BJO3BQILLLEZR', 'Full Factory Reset', 'Mini-Van', 45000, 390, 0],
+  // Gloss Boost: one-step paint correction (machine polish). Not in Square yet: ids are this site's own.
+  ['GLOSS-COUPE', 'Gloss Boost', 'Coupe', 17500, 180, 0],
+  ['GLOSS-SEDAN', 'Gloss Boost', 'Sedan', 20000, 210, 0],
+  ['GLOSS-SUV', 'Gloss Boost', 'SUV', 27500, 270, 0],
+  ['GLOSS-TRUCK', 'Gloss Boost', 'Truck', 35000, 270, 0],
+  ['GLOSS-MINIVAN', 'Gloss Boost', 'Mini-Van', 35000, 270, 0],
   ['XUPH2SUQVMYWTZYSJGYDTMUJ', 'Headlight Restoration', 'Regular', 17500, 45, 0],
   ['HKSILNOZQNSM4HCOKFY4AMT3', 'Paint Enhancement + 5 yr Ceramic coating', 'Sedan', 89000, 450, 0],
   ['IXM6IW5GWRZFC2QXFH5G3LGE', 'Paint Enhancement + 5 yr Ceramic coating', 'Truck', 124000, 540, 0],

@@ -1,7 +1,7 @@
 const { loadCatalog, json, fail, isPublic } = require('../square');
 const { ADDONS } = require('../addons');
 
-const ORDER = { full: 0, interior: 1, exterior: 2, headlight: 3, engine: 4, ceramic: 5 };
+const ORDER = { full: 0, interior: 1, exterior: 2, gloss: 3, headlight: 4, engine: 5, ceramic: 6 };
 
 exports.handler = async () => {
   try {
