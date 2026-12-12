@@ -106,3 +106,6 @@ Never put tokens or secrets in the repo or in chat. Never write to the owner's S
 - NOT changed: add-ons ($30-$80, paint add-on $250/$275), travel fees, the $25 family discount, the $100+ membership coupon, gift card custom amounts.
 - Square catalog is NOT read for prices. If Square is used for invoices or payments, update the same prices there too.
 - Code NEXTDOOR ($50 off, 30 uses): supabase/RUN-THIS-nextdoor-code.sql, or admin > Rewards > create code.
+
+## Christmas offer (2026-12-12)
+- public/xmas.js + #xmasBanner in index.html. Code VVM50 ($50). Shows only while VVM50 is active in discount_codes; auto-hides 2027-01-01. Turn the code off in admin > Rewards after the season.

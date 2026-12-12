@@ -2329,3 +2329,47 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .mk-ico-sm img.mk-alfa-romeo{width:24px!important;height:24px!important}
 .mk-ico-sm img.mk-land-rover{width:28px!important;height:15px!important}
 .mk-ico img.mk-toyota{filter:contrast(1.9) brightness(.85) drop-shadow(0 1px 1.5px rgba(10,20,40,.6))}
+
+/* ===== Christmas offer: banner + pop-up (public/xmas.js) ===== */
+.xmas-banner[hidden],.xm-pop[hidden]{display:none!important}
+@keyframes xmTwinkle{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes xmFall{from{transform:translateY(-12px) translateX(0)}to{transform:translateY(560px) translateX(18px)}}
+.xb-lights,.xm-lights{height:14px;background:
+  radial-gradient(circle at 10px 7px,#ff4d5e 0 4px,transparent 4.5px) 0 0/80px 14px,
+  radial-gradient(circle at 30px 7px,#ffd84d 0 4px,transparent 4.5px) 0 0/80px 14px,
+  radial-gradient(circle at 50px 7px,#3ddc84 0 4px,transparent 4.5px) 0 0/80px 14px,
+  radial-gradient(circle at 70px 7px,#69c4ff 0 4px,transparent 4.5px) 0 0/80px 14px;
+  filter:drop-shadow(0 0 4px rgba(255,220,120,.9));animation:xmTwinkle 1.6s ease-in-out infinite}
+/* banner */
+.xmas-banner{position:relative;overflow:hidden;background:linear-gradient(100deg,#7a0f1f 0%,#b3172c 35%,#0f5132 100%);color:#fff;box-shadow:inset 0 -2px 0 rgba(255,216,77,.55),0 10px 30px rgba(0,0,0,.25)}
+.xb-in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 18px;padding:14px 16px 16px;text-align:center}
+.xb-tree{font-size:1.9rem;filter:drop-shadow(0 0 8px rgba(255,216,77,.7))}
+.xb-t{margin:0;font:700 clamp(1rem,2.4vw,1.25rem)/1.25 var(--body);letter-spacing:.04em;text-transform:uppercase}
+.xb-t b{font:italic 900 clamp(1.5rem,4.4vw,2.2rem)/1 var(--display);letter-spacing:-.02em;color:#ffd84d;text-shadow:0 2px 0 #7a4a00,0 0 18px rgba(255,216,77,.55);margin-right:6px}
+.xb-btn{padding:12px 24px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffe27a,#f0b429);color:#2a1a00;font:900 .85rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .2s}
+.xb-btn:hover{transform:translateY(-2px)}
+.xmas-banner.is-claimed .xb-btn{background:#fff;color:#0f5132}
+/* pop-up */
+.xm-pop{position:fixed;inset:0;z-index:2100;display:grid;place-items:center;padding:18px;background:rgba(8,6,14,.66);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:popIn .3s ease-out both}
+.xm-pop.is-out{opacity:0;transition:opacity .25s}
+.xm-card{position:relative;overflow:hidden;width:min(430px,100%);padding:0 24px 22px;border-radius:28px;text-align:center;color:#fff;border:2px solid transparent;
+  background:radial-gradient(120% 80% at 50% 0%,#3a0f1a 0%,#1a0b14 55%,#0b1f17 100%) padding-box,linear-gradient(120deg,#ffd84d,#d7263d,#3ddc84,#ffd84d) border-box;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px -10px rgba(215,38,61,.55);animation:popPrize .6s cubic-bezier(.22,1.4,.36,1) both}
+.xm-lights{margin:0 -24px 6px}
+.xm-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.xm-snow i{position:absolute;top:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:xmFall var(--d) linear infinite;animation-delay:var(--w)}
+.xm-x{position:absolute;z-index:2;top:22px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.5rem;cursor:pointer}
+.xm-logo{position:relative;width:118px;margin:6px auto 0}
+.xm-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.xm-hat{position:absolute;top:-16px;left:28px;width:62px;transform:rotate(-14deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.xm-k{position:relative;margin:6px 0 2px;font:800 .72rem/1.3 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#ffd84d}
+.xm-t{position:relative;margin:0;font:italic 900 clamp(2.2rem,10vw,2.9rem)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase}
+.xm-amt{color:#ffd84d;font-size:1.35em;text-shadow:0 2px 0 #c27a08,0 4px 0 #7a4a00,0 0 30px rgba(255,216,77,.6)}
+.xm-off{color:#ff5a6e;text-shadow:0 2px 0 #7a0f1f,0 0 18px rgba(215,38,61,.6)}
+.xm-sub{position:relative;margin:6px 0 10px;font:italic 900 1.15rem/1.2 var(--display);color:#7ee2a8;text-transform:uppercase;letter-spacing:.02em}
+.xm-p{position:relative;margin:0 0 16px;font:600 .98rem/1.5 var(--body);color:rgba(255,255,255,.9)}
+.xm-p b{color:#ffd84d}
+.xm-btn{position:relative;width:100%;padding:17px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#ffe27a,#f0b429);color:#2a1a00;font:900 1.05rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 26px rgba(240,180,41,.5)}
+.xm-no{position:relative;margin-top:10px;border:0;background:none;color:rgba(255,255,255,.65);font:600 .85rem var(--body);text-decoration:underline;cursor:pointer}
+.xm-fine{position:relative;margin:8px 0 0;font:500 .72rem/1.3 var(--body);color:rgba(255,255,255,.5)}
+@media(prefers-reduced-motion:reduce){.xm-snow,.xb-lights,.xm-lights{animation:none}.xm-snow{display:none}.xm-card{animation:none}}

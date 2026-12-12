@@ -888,7 +888,7 @@ function redeemedPopup(cents, code) {
   document.body.appendChild(el);
   el.querySelector('.vvm-pop-btn').focus();
 }
-async function applyCoupon(code, msg, chosenId) {
+async function applyCoupon(code, msg, chosenId, opts) {
   if (!code) { msg.textContent = 'Type your code first.'; return; }
   msg.textContent = 'Checking…';
   let d;
@@ -911,7 +911,7 @@ async function applyCoupon(code, msg, chosenId) {
     render();
     const again = $('#bkCouponMsg');
     if (again) again.textContent = `${d.code} applied: $${(d.amountCents / 100).toFixed(0)} off your booking.`;
-    redeemedPopup(d.amountCents, d.code);
+    if (!(opts && opts.quiet)) redeemedPopup(d.amountCents, d.code);
     return;
   }
   // Garage offers: the customer picks their vehicle size first

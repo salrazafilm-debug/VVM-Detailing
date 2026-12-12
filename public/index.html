@@ -79,6 +79,16 @@
     </div>
   </section>
 
+  <!-- CHRISTMAS OFFER (public/xmas.js shows it only while code VVM50 is active) -->
+  <section class="xmas-banner" id="xmasBanner" hidden aria-label="Christmas season offer">
+    <div class="xb-lights" aria-hidden="true"></div>
+    <div class="xb-in">
+      <span class="xb-tree" aria-hidden="true">&#127876;</span>
+      <p class="xb-t"><b><span data-xmas-amt>$50</span> OFF</b> <span>for the Christmas Season</span></p>
+      <button type="button" class="xb-btn" data-xmas-claim>Claim My Gift</button>
+    </div>
+  </section>
+
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="track">
@@ -498,6 +508,7 @@
 <a href="#book" class="float-cta">Book Now</a>
 <script src="/contact-sheet.js" defer></script>
 <script src="main.js"></script>
+<script src="/xmas.js" defer></script>
 <script src="/gift-picker.js" defer></script>
 </body>
 </html>
