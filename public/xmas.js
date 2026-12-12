@@ -14,6 +14,7 @@
   api('/coupon?code=' + encodeURIComponent(P.code)).then(function (d) {
     if (!d || !d.discount) return;
     amt = '$' + Math.round(d.amountCents / 100);
+    if (typeof window.vvmCardPromo === 'function') window.vvmCardPromo(d.amountCents, 'Dec 31');
     var banner = document.getElementById('xmasBanner');
     if (banner) {
       banner.querySelectorAll('[data-xmas-amt]').forEach(function (e) { e.textContent = amt; });

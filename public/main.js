@@ -275,7 +275,7 @@ function vehicleLogo(text, cls = '') {
 /* ===== Booking: car first (brand, year, model, body type), then services priced for that car ===== */
 const BODIES = [
   { id: 'coupe', name: 'Coupe', sub: '2 door' },
-  { id: 'sedan', name: 'Sedan', sub: 'Car / hatch' },
+  { id: 'sedan', name: 'Sedan', sub: '4 door' },
   { id: 'suv', name: 'SUV', sub: 'Crossover' },
   { id: 'truck', name: 'Truck', sub: 'Pickup' },
   { id: 'minivan', name: 'Mini-Van', sub: 'Van' },
@@ -383,7 +383,9 @@ function carMissing(i) {
 }
 function syncCar(i) {
   const c = S.car[i];
-  S.vehicles[i] = [c.year, c.make, c.model.trim(), c.trim].filter(Boolean).join(' ');
+  const mdl = c.model.trim(), tr = c.trim && normM(c.trim).startsWith(normM(mdl)) ? '' : c.trim;
+  const name = tr ? `${mdl} ${tr}` : (c.trim && normM(c.trim).startsWith(normM(mdl)) ? c.trim : mdl);
+  S.vehicles[i] = [c.year, c.make, name].filter(Boolean).join(' ');
   S.locked[i] = carDone(i);
   // the services already picked follow the body type (same service, the price for this body type)
   if (c.body && S.services) S.cars[i] = carItems(i).map(x => { const g = S.services.find(s => s.name === x.item); return g ? { ...x, v: variationFor(g, c.body) } : x; });
@@ -1246,6 +1248,23 @@ async function applyCoupon(code, msg, chosenId, opts) {
 })();
 
 
+/* Christmas promo on the cards: xmas.js calls this when the code is active. Each price shows crossed out with
+   the price after the $ off (one code per booking, so it is the same amount off every service). */
+window.vvmCardPromo = function (cents, until) {
+  document.querySelectorAll('.sv-pr, .sv-one > b').forEach(el => {
+    if (el.dataset.was) return;
+    const m = el.textContent.replace(/,/g, '').match(/\$(\d+)/); if (!m) return;
+    const was = +m[1] * 100, now = Math.max(0, was - cents);
+    el.dataset.was = was;
+    el.innerHTML = `<s>${money(was)}</s><span class="sv-now">${money(now)}</span>`;
+    el.setAttribute('aria-label', `${money(was)}, now ${money(now)} with the Christmas code`);
+  });
+  document.querySelectorAll('.sv-sizes, .sv-one').forEach(el => {
+    if (el.nextElementSibling?.classList.contains('sv-deal')) return;
+    el.insertAdjacentHTML('afterend', `<p class="sv-deal">🎄 ${money(cents)} off till ${until}</p>`);
+  });
+  document.documentElement.classList.add('promo-on');
+};
 /* ---------- Service cards v4: "Show prices" turns the body types into prices; info buttons open the description ---------- */
 document.querySelectorAll('.sv').forEach(card => {
   const show = card.querySelector('.sv-show[aria-pressed]');

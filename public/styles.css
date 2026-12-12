@@ -2883,3 +2883,33 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 #bk .b2-q-t{text-align:left}
 #bk .b2-pane>.b2-ex-list{padding:0;animation:none}
 #bk .b2-deal-t{text-align:left}
+
+/* ===== v4.1: promo prices, FFR photo less covered, finishing touches, Garage border ===== */
+.sv-pr s,.sv-one>b s{display:block;font:700 .62rem/1 var(--body);color:#9aa6ba;text-decoration-thickness:1.5px;letter-spacing:0;margin-bottom:2px}
+.sv-pr{display:flex;flex-direction:column;align-items:center}
+.sv-one>b{display:flex;flex-direction:column;align-items:center}
+.sv-one>b s{font-size:.8rem}
+.sv-deal{display:none;margin:0;padding:4px 10px;border-radius:999px;background:rgba(228,87,46,.18);border:1px solid rgba(255,216,77,.4);color:#ffe27a;font:800 .62rem var(--display);letter-spacing:.08em;text-transform:uppercase}
+.sv.priced .sv-deal,.sv-one+.sv-deal{display:inline-block;animation:svIn .3s ease both}
+.sv:not(.sv-hero):not(.sv-wide) .sv-deal{font-size:.52rem;padding:3px 7px}
+.promo-on .sv.priced .sv-sizes li{padding-top:0}
+@media(min-width:900px){.sv-pr s{font-size:.78rem}.sv-deal{font-size:.7rem}}
+/* Full Factory Reset photo: show the whole collage, the text only covers the grass at the bottom */
+@media(max-width:759px){
+  .sv-gold .sv-media{aspect-ratio:1320/1666}
+  .sv-gold .sv-media img{object-position:50% 0}
+  .sv-gold .sv-media::after{background:linear-gradient(180deg,rgba(14,16,25,0) 74%,rgba(14,16,25,.85) 92%,var(--bg) 100%)}
+  .sv-gold .sv-body{margin-top:-74px}
+}
+@media(min-width:760px){.sv-gold .sv-media img{object-position:50% 40%}}
+/* touches: soft shine across the gold button, lift on hover (desktop) */
+.sv-book{position:relative;overflow:hidden}
+.sv-book::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease}
+.sv-book:hover::after{transform:translateX(120%)}
+@media(hover:hover){.sv{transition:transform .35s cubic-bezier(.22,1,.36,1)}.sv:hover{transform:translateY(-4px)}.sv-media img{transition:transform .8s cubic-bezier(.22,1,.36,1)}.sv:hover .sv-media img{transform:scale(1.03)}}
+.flip .sv:hover{transform:none}
+/* Digital Garage: same soft glow edge as the service cards (no hard rainbow border, no moving sweep) */
+.garage-promo .gp-card{border:0;border-image:none;border-radius:28px;
+  box-shadow:-14px -12px 38px -18px #ffd86b,16px 18px 42px -18px #7aa9ff,0 26px 50px -26px rgba(26,18,20,.75)}
+.garage-promo .gp-card:after{content:"";animation:none;background:linear-gradient(150deg,#ffd86b 0%,rgba(255,154,213,.55) 20%,transparent 40%,transparent 62%,rgba(122,240,214,.5) 82%,#7aa9ff 100%) border-box;
+  border-radius:inherit;padding:1.5px;pointer-events:none;z-index:5;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
