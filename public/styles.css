@@ -3000,3 +3000,5 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .sv-gold .sv-book::after{animation:none;transition:transform .9s ease;transform:translateX(-120%)}
 .sv-gold .sv-book:hover::after{transform:translateX(120%)}
 @media(prefers-reduced-motion:reduce){.sv-gold::after,.sv-glow::before,.sv-gold .sv-pill::before,.sv-gold .sv-book{animation:none}}
+#bk .b2-r-l s{color:#7b93ad;margin-right:6px;font-weight:600}
+#bk .b2-r-l.sub span:last-child{white-space:nowrap}

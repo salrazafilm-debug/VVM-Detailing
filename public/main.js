@@ -546,7 +546,7 @@ function receipt() {
   const L = (a, b, cls = '') => `<p class="b2-r-l ${cls}"><span>${a}</span><span>${b}</span></p>`;
   return `<div class="b2-rcpt"><p class="b2-k">Your booking</p>
     ${booked().map((_, i) => `<div class="b2-r-car"><p class="b2-r-v">${logoFor(S.car[i].make)}<span><b>${esc(S.vehicles[i])}</b><small>${esc(BODY_NAME[S.car[i].body] || '')}</small></span><button type="button" class="link" data-act="pickcar" data-i="${i}">Edit</button></p>
-      ${carItems(i).map(x => L(esc(x.item), money(x.v.priceCents))).join('')}${carAddons(i).map(a => L(`+ ${esc(a.name)}`, money(a.priceCents), 'sub')).join('')}</div>`).join('')}
+      ${carItems(i).map(x => L(esc(x.item), money(x.v.priceCents))).join('')}${carAddons(i).map(a => L(`+ ${esc(a.name)}${a.wasCents && a.wasCents > a.priceCents ? ` <small>deal: save ${money(a.wasCents - a.priceCents)}</small>` : ''}`, a.wasCents && a.wasCents > a.priceCents ? `<s>${money(a.wasCents)}</s> ${money(a.priceCents)}` : money(a.priceCents), 'sub')).join('')}</div>`).join('')}
     ${two ? L('Two-vehicle saving', `−${money(two)}`, 'save') : ''}
     ${d ? L(`${esc(d.label)} <small>one discount per booking</small>`, `−${money(discountCents())}`, 'save') : ''}
     ${feeCents() ? L(`Travel fee · ${esc(S.where.info.city)}`, money(feeCents())) : ''}
@@ -1251,7 +1251,7 @@ async function applyCoupon(code, msg, chosenId, opts) {
 /* Christmas promo on the cards: xmas.js calls this when the code is active. Each price shows crossed out with
    the price after the $ off (one code per booking, so it is the same amount off every service). */
 window.vvmCardPromo = function (cents, until) {
-  document.querySelectorAll('.sv-pr, .sv-one > b').forEach(el => {
+  document.querySelectorAll('.sv-pr').forEach(el => {   // body-type prices only; Headlight and Engine Bay keep their regular price
     if (el.dataset.was) return;
     const m = el.textContent.replace(/,/g, '').match(/\$(\d+)/); if (!m) return;
     const was = +m[1] * 100, now = Math.max(0, was - cents);
@@ -1259,7 +1259,7 @@ window.vvmCardPromo = function (cents, until) {
     el.innerHTML = `<s>${money(was)}</s><span class="sv-now">${money(now)}</span>`;
     el.setAttribute('aria-label', `${money(was)}, now ${money(now)} with the Christmas code`);
   });
-  document.querySelectorAll('.sv-sizes, .sv-one').forEach(el => {
+  document.querySelectorAll('.sv-sizes').forEach(el => {
     if (el.nextElementSibling?.classList.contains('sv-deal')) return;
     el.insertAdjacentHTML('afterend', `<p class="sv-deal">🎄 ${money(cents)} off till ${until}</p>`);
   });
