@@ -3002,3 +3002,7 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 @media(prefers-reduced-motion:reduce){.sv-gold::after,.sv-glow::before,.sv-gold .sv-pill::before,.sv-gold .sv-book{animation:none}}
 #bk .b2-r-l s{color:#7b93ad;margin-right:6px;font-weight:600}
 #bk .b2-r-l.sub span:last-child{white-space:nowrap}
+#bk .b2-svc-p s{font:700 .8rem var(--body);color:#7b93ad;text-decoration-thickness:1.5px;line-height:1}
+#bk .b2-svc-p{align-items:flex-end;gap:4px}
+#bk .b2-svc-off{font:800 .56rem var(--display);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#1d7a4a;background:#e5f7ec;padding:2px 6px;border-radius:999px;white-space:nowrap}
+#bk .b2-r-l.save span:last-child:empty{display:none}

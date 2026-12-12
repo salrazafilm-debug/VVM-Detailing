@@ -483,12 +483,13 @@ function glossUpgrade(i) {
 }
 function svcCard(g, gi, i) {
   const v = variationFor(g, S.car[i].body), on = carItems(i).some(x => x.item === g.name), info = SVC_INFO[g.kind] || { d: '' };
+  const ad = activeDiscount(), off = ad && i === 0 && g.kind !== 'headlight' ? Math.min(ad.cents, v.priceCents) : 0;
   const base = g.kind === 'full' || g.kind === 'exterior';
   return `<div class="b2-svc k-${esc(g.kind)} ${on ? 'on' : ''}">
     <button type="button" class="b2-svc-main" data-act="svc" data-g="${gi}" aria-pressed="${on}">
       ${info.img ? `<img class="b2-svc-img" src="${CLD}${info.img}" alt="" width="64" height="64" loading="lazy" decoding="async">` : ''}
       <span class="b2-svc-t">${info.tag ? `<em class="b2-tag">${info.tag}</em>` : ''}<b>${esc(g.name)}</b><small>${esc(info.d)}</small><small class="b2-time">About ${dur(v.minutes)}${base && !on && glossGroup() ? ' · <span class="b2-gl">✦ Gloss Boost upgrade</span>' : ''}</small></span>
-      <span class="b2-svc-p"><b>${money(v.priceCents)}</b><i class="b2-add" aria-hidden="true">${on ? ICON_OK : ICON_ADD}</i><span class="sr">${on ? 'Added' : 'Add'}</span></span>
+      <span class="b2-svc-p">${off ? `<s>${money(v.priceCents)}</s>` : ''}<b>${money(v.priceCents - off)}</b>${off ? `<em class="b2-svc-off">${esc(ad.kind === 'code' ? ad.label : ad.label)}</em>` : ''}<i class="b2-add" aria-hidden="true">${on ? ICON_OK : ICON_ADD}</i><span class="sr">${on ? 'Added' : 'Add'}</span></span>
     </button>
     ${base && on ? glossUpgrade(i) : ''}
   </div>`;
@@ -541,14 +542,25 @@ function checkPane() {
   });
   return h;
 }
+// The one discount (code / family / referral) is spread over the service lines in order, so each line can show its
+// regular price crossed out and what it costs now. Same total as before.
+function lineOffs() {
+  let left = discountCents(); const out = {};
+  booked().forEach((_, i) => {
+    carItems(i).forEach(x => { const cut = Math.min(left, x.v.priceCents); out[`s${i}:${x.v.id}`] = cut; left -= cut; });
+    carAddons(i).forEach(a => { const cut = Math.min(left, a.priceCents); out[`a${i}:${a.id}`] = cut; left -= cut; });
+  });
+  return out;
+}
+const slash = (was, now) => was > now ? `<s>${money(was)}</s> ${money(now)}` : money(now);
 function receipt() {
   const two = twoCarCents(), d = activeDiscount(), full = totalCents() + feeCents(), pay = payCents();
-  const L = (a, b, cls = '') => `<p class="b2-r-l ${cls}"><span>${a}</span><span>${b}</span></p>`;
+  const L = (a, b, cls = '') => `<p class="b2-r-l ${cls}"><span>${a}</span><span>${b}</span></p>`, offs = lineOffs();
   return `<div class="b2-rcpt"><p class="b2-k">Your booking</p>
     ${booked().map((_, i) => `<div class="b2-r-car"><p class="b2-r-v">${logoFor(S.car[i].make)}<span><b>${esc(S.vehicles[i])}</b><small>${esc(BODY_NAME[S.car[i].body] || '')}</small></span><button type="button" class="link" data-act="pickcar" data-i="${i}">Edit</button></p>
-      ${carItems(i).map(x => L(esc(x.item), money(x.v.priceCents))).join('')}${carAddons(i).map(a => L(`+ ${esc(a.name)}${a.wasCents && a.wasCents > a.priceCents ? ` <small>deal: save ${money(a.wasCents - a.priceCents)}</small>` : ''}`, a.wasCents && a.wasCents > a.priceCents ? `<s>${money(a.wasCents)}</s> ${money(a.priceCents)}` : money(a.priceCents), 'sub')).join('')}</div>`).join('')}
+      ${carItems(i).map(x => { const c = offs[`s${i}:${x.v.id}`] || 0; return L(esc(x.item), slash(x.v.priceCents, x.v.priceCents - c)); }).join('')}${carAddons(i).map(a => { const c = offs[`a${i}:${a.id}`] || 0, was = Math.max(a.wasCents || 0, a.priceCents); return L(`+ ${esc(a.name)}${a.wasCents && a.wasCents > a.priceCents ? ` <small>deal: save ${money(a.wasCents - a.priceCents)}</small>` : ''}`, was > a.priceCents - c ? `<s>${money(was)}</s> ${money(a.priceCents - c)}` : money(a.priceCents), 'sub'); }).join('')}</div>`).join('')}
     ${two ? L('Two-vehicle saving', `−${money(two)}`, 'save') : ''}
-    ${d ? L(`${esc(d.label)} <small>one discount per booking</small>`, `−${money(discountCents())}`, 'save') : ''}
+    ${d && discountCents() ? L(`✓ ${esc(d.label)} applied <small>one discount per booking, already taken off above</small>`, '', 'save') : ''}
     ${feeCents() ? L(`Travel fee · ${esc(S.where.info.city)}`, money(feeCents())) : ''}
     <p class="b2-r-tot"><span>Total<small>About ${dur(totalMin())}</small></span><span>${pay < full ? `<s>${money(full)}</s>` : ''}<b>${money(pay)}</b></span></p>
     ${S.discount || S.referral ? `<p class="b2-r-x">${S.discount ? '<button type="button" class="link" data-act="nodiscount">Remove code</button>' : ''}${S.referral ? '<button type="button" class="link" data-act="noreferral">Remove referral</button>' : ''}</p>` : ''}
