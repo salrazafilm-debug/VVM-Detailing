@@ -2937,3 +2937,32 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 .sv-glow::before{content:"";position:absolute;inset:-4px;border-radius:30px;z-index:-1;pointer-events:none;
   background:linear-gradient(120deg,#ffe27a,#ff9ad5,#c58bff,#7aa9ff,#7af0d6,#ffe27a);filter:blur(20px);opacity:.6;animation:svAura 2.8s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.sv-glow::before{animation:none}}
+
+/* ===== v4.3 Full Factory Reset: light sweep across the card, moving glow on Interior/Exterior, bigger glowing Book my day ===== */
+@keyframes svSweep{0%,18%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+@keyframes svPill{0%,100%{box-shadow:0 0 12px rgba(79,143,240,.5),inset 0 0 10px rgba(79,143,240,.2);border-color:#4f8ff0}50%{box-shadow:0 0 26px rgba(122,240,214,.85),0 0 10px rgba(79,143,240,.8),inset 0 0 16px rgba(122,170,255,.4);border-color:#9ad8ff}}
+@keyframes svPillSheen{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+@keyframes svBook{0%,100%{box-shadow:0 0 18px rgba(255,216,77,.55),0 0 42px rgba(240,180,41,.35),0 10px 26px rgba(0,0,0,.5)}50%{box-shadow:0 0 30px rgba(255,226,122,.95),0 0 70px rgba(255,154,213,.5),0 12px 30px rgba(0,0,0,.55)}}
+/* diagonal light sweep over the whole card */
+.sv-gold .sv-body::before{content:"";position:absolute;inset:-40% -10%;z-index:9;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(108deg,transparent 42%,rgba(255,255,255,.0) 44%,rgba(255,244,200,.22) 49%,rgba(255,255,255,.4) 50%,rgba(190,225,255,.22) 51%,transparent 56%);animation:svSweep 6.5s ease-in-out infinite}
+.sv-gold{overflow:hidden}
+.sv-gold .sv-media{border-radius:26px 26px 0 0}
+/* Interior + Exterior pills: breathing glow and a moving shine */
+.sv-gold .sv-pill{position:relative;overflow:hidden;animation:svPill 2.6s ease-in-out infinite}
+.sv-gold .sv-pill+i+.sv-pill{animation-delay:1.3s}
+.sv-gold .sv-pill::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(100deg,transparent,rgba(190,225,255,.55),transparent);animation:svPillSheen 3.2s ease-in-out infinite}
+.sv-gold .sv-pill+i+.sv-pill::after{animation-delay:1.6s}
+/* Book my day: bigger, glowing, pops */
+.sv-gold .sv-acts{gap:12px;margin-top:6px}
+.sv-gold .sv-book{min-height:62px;font-size:1.12rem;letter-spacing:.06em;border-radius:18px;
+  background:linear-gradient(180deg,#fff0a8 0%,#ffd84d 45%,#f0b429 100%);box-shadow:0 0 22px rgba(255,216,77,.7),0 10px 26px rgba(0,0,0,.5);animation:svBook 2.4s ease-in-out infinite;
+  text-shadow:0 1px 0 rgba(255,255,255,.55);transform:translateY(0)}
+.sv-gold .sv-book:hover{transform:translateY(-3px) scale(1.02)}
+.sv-gold .sv-book::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:svSweep 3.6s ease-in-out infinite;transition:none}
+.sv-gold .sv-show{min-height:62px}
+@media(max-width:599px){.sv-gold .sv-book{font-size:1.02rem;min-height:58px}.sv-gold .sv-show{min-height:58px}}
+@media(min-width:900px){.sv-gold .sv-book{font-size:1.2rem;min-height:68px}.sv-gold .sv-show{min-height:68px}}
+@media(prefers-reduced-motion:reduce){.sv-gold .sv-body::before,.sv-gold .sv-pill,.sv-gold .sv-pill::after,.sv-gold .sv-book,.sv-gold .sv-book::after{animation:none}.sv-gold .sv-body::before{display:none}}
+.sv-gold .sv-book{white-space:nowrap}
+@media(max-width:599px){.sv-gold .sv-acts{grid-template-columns:.8fr 1.2fr}.sv-gold .sv-book{font-size:.98rem;letter-spacing:.03em;padding:0 6px}.sv-gold .sv-show{font-size:.74rem}}
