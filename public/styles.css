@@ -2966,3 +2966,37 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 @media(prefers-reduced-motion:reduce){.sv-gold .sv-body::before,.sv-gold .sv-pill,.sv-gold .sv-pill::after,.sv-gold .sv-book,.sv-gold .sv-book::after{animation:none}.sv-gold .sv-body::before{display:none}}
 .sv-gold .sv-book{white-space:nowrap}
 @media(max-width:599px){.sv-gold .sv-acts{grid-template-columns:.8fr 1.2fr}.sv-gold .sv-book{font-size:.98rem;letter-spacing:.03em;padding:0 6px}.sv-gold .sv-show{font-size:.74rem}}
+
+/* ===== v4.4 Full Factory Reset, calmer and more premium =====
+   No visible colored line: the color lives in a soft blurred halo outside the card and a faint inner glow that
+   blends into the card. One slow light pass over the whole card. Interior / Exterior get a slowly travelling
+   color outline. Everything moves slowly. */
+@property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes svSpin{to{--pa:360deg}}
+@keyframes svHue{from{filter:blur(34px) hue-rotate(0deg)}to{filter:blur(34px) hue-rotate(360deg)}}
+@keyframes svInner{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+@keyframes svSweepSlow{0%,62%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
+@keyframes svBookSoft{0%,100%{box-shadow:0 0 18px rgba(255,216,77,.38),0 12px 28px rgba(0,0,0,.5)}50%{box-shadow:0 0 30px rgba(255,216,77,.6),0 12px 30px rgba(0,0,0,.5)}}
+
+/* the card: no hard edge, colored shadows removed */
+.sv-gold{box-shadow:0 30px 60px -28px rgba(10,8,20,.8)}
+.sv-gold::after{padding:0;-webkit-mask:none;mask:none;background:none;animation:svInner 18s linear infinite;
+  box-shadow:inset 0 0 26px rgba(255,226,122,.22),inset 0 0 60px rgba(255,154,213,.12),inset 0 0 110px rgba(122,169,255,.10)}
+/* halo outside the card: big, blurred, slowly changing color */
+.sv-glow::before{inset:10px;border-radius:40px;opacity:.75;
+  background:linear-gradient(120deg,#ffe27a,#ff9ad5 30%,#a98bff 55%,#7aa9ff 75%,#7af0d6);animation:svHue 18s linear infinite}
+/* one slow, soft light pass over the whole card */
+.sv-gold .sv-body::before{inset:-60% -20%;background:linear-gradient(110deg,transparent 40%,rgba(255,250,230,.06) 46%,rgba(255,255,255,.16) 50%,rgba(255,250,230,.06) 54%,transparent 60%);animation:svSweepSlow 11s cubic-bezier(.45,0,.2,1) infinite}
+.sv-gold .sv-big{animation-duration:10s}
+/* Interior / Exterior: color travelling around the outline */
+.sv-gold .sv-pill{animation:none;overflow:visible;border-color:transparent;background:rgba(79,143,240,.10);box-shadow:0 0 18px rgba(122,169,255,.28)}
+.sv-gold .sv-pill::after{content:none}
+.sv-gold .sv-pill::before{content:"";position:absolute;inset:-1.5px;border-radius:15px;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--pa),#7aa9ff,#7af0d6,#c58bff,#ff9ad5,#7aa9ff);animation:svSpin 6s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.sv-gold .sv-pill+i+.sv-pill::before{animation-delay:-3s}
+/* Book my day: big and bright, calm pulse, shine only on hover */
+.sv-gold .sv-book{animation:svBookSoft 4.5s ease-in-out infinite}
+.sv-gold .sv-book::after{animation:none;transition:transform .9s ease;transform:translateX(-120%)}
+.sv-gold .sv-book:hover::after{transform:translateX(120%)}
+@media(prefers-reduced-motion:reduce){.sv-gold::after,.sv-glow::before,.sv-gold .sv-pill::before,.sv-gold .sv-book{animation:none}}
