@@ -98,6 +98,7 @@ const addonSize = i => {
 };
 const addonPrice = (a, i) => {
   if (!addonsOk(i)) return null;
+  if (a.group === 'engine' && !carItems(i).some(x => x.kind === 'full')) return null;   // engine bay deal: Full Factory Reset only
   if (a.onlySizes && !a.onlySizes.includes(addonSize(i))) return null;
   if (a.id === '3rd-row' && S.car && S.car[i] && ['coupe', 'sedan', 'truck'].includes(S.car[i].body)) return null;   // no 3rd row on these
   return a.sizePrices ? (a.sizePrices[addonSize(i)] ?? null) : a.priceCents;
@@ -143,7 +144,7 @@ function conflict(items, g) {
   return '';
 }
 const problem = () => (S.count === 2 && booked().some((_, i) => carItems(i).some(x => x.kind === 'ceramic'))) ? CERAMIC_MSG : '';
-const ready = () => S.count < 3 && booked().every((_, i) => S.locked[i] && carItems(i).length) && !problem() && whereOk();
+const ready = () => S.count < 3 && booked().every((_, i) => S.locked[i] && carItems(i).length) && !problem() && checksDone() && whereOk();
 
 function stepper() {
   if (S.coupon) {
@@ -151,7 +152,7 @@ function stepper() {
     return `<ol class="bsteps b2-steps">${labels.map((n, i) => `<li class="${i === at ? 'on' : i < at ? 'past' : ''}"><span>${i < at ? '✓' : i + 1}</span><em>${n}</em></li>`).join('')}</ol>`;
   }
   const labels = ['Vehicle', 'Services', 'Location', 'Day & time', 'Details'], subs = ['car', 'svc', 'where'];
-  const at = S.step === 'service' ? Math.max(0, subs.indexOf(S.sub)) : ({ date: 3, details: 4, confirm: 4, done: 5 }[S.step] ?? 0);
+  const at = S.step === 'service' ? ({ car: 0, svc: 1, check: 1, where: 2 }[S.sub] ?? 0) : ({ date: 3, details: 4, confirm: 4, done: 5 }[S.step] ?? 0);
   return `<ol class="b2-steps" aria-label="Booking steps">${labels.map((n, i) => {
     const inner = `<span>${i < at ? '✓' : i + 1}</span><em>${n}</em>`;
     const tap = i < at && (i < 3 || S.step === 'details');
@@ -494,19 +495,48 @@ function svcPane() {
   const i = S.active, items = carItems(i);
   let h = carTabs() + `<h3 class="b2-h">Pick your services</h3><p class="b2-sub">Prices for your <b>${esc(BODY_NAME[S.car[i].body] || 'vehicle')}</b>. Tap to add, tap again to remove.</p>`;
   h += `<div class="b2-svcs">${S.services.map((g, gi) => g.kind === 'gloss' ? '' : svcCard(g, gi, i)).join('')}</div>`;
-  const offered = S.addonList.filter(a => addonPrice(a, i) != null);
-  if (offered.length) {
-    const mine = S.addons[i] || [], nOn = offered.filter(a => mine.includes(a.id)).length;
-    const btn = a => { const on = mine.includes(a.id); return `<button type="button" class="b2-ex ${on ? 'on' : ''}" aria-pressed="${on}" data-act="addon" data-id="${esc(a.id)}"><span><b>${esc(a.name)}</b>${a.note ? `<small>${esc(a.note)}</small>` : ''}</span><em>${on ? '✓' : '+'} ${money(addonPrice(a, i))}</em></button>`; };
-    h += `<div class="b2-extras ${S.extrasOpen ? 'open' : ''}"><button type="button" class="b2-ex-head" data-act="extras" aria-expanded="${!!S.extrasOpen}"><span><b>Add extras</b><small>${nOn ? `${nOn} added` : `Pet hair, stains, odor and more · optional`}</small></span><i aria-hidden="true">⌄</i></button>
-      ${S.extrasOpen ? `<div class="b2-ex-list">${offered.map(btn).join('')}</div>` : ''}</div>`;
-  }
   const k = items.map(x => x.kind);
   if (k.includes('interior') && k.includes('exterior')) h += '<p class="b2-tip"><b>Tip:</b> the Full Factory Reset includes both and costs less.</p>';
   if (S.count === 1) {
     h += `<div class="b2-more"><button type="button" class="b2-addcar" data-act="addcar"><i aria-hidden="true">+</i> Add a vehicle <span>save $50</span></button>
       <a class="b2-3" href="sms:+12406019451">3+ vehicles? Text us</a></div>`;
   }
+  return h;
+}
+// ---- Quick check (after services, when there is interior work): pet hair, stains and odor each need a yes or no,
+// the engine bay deal for a Full Factory Reset, then the optional extras ----
+S.ans = [{}, {}];
+const MUST = [
+  { id: 'pet-hair', icon: '🐾', q: 'Pet hair?', hint: 'Extra pet hair removal. If there is little to none, it is okay to skip.' },
+  { id: 'stain', icon: '🧽', q: 'Stains on seats or carpets?', hint: 'Shampoo for stains and spills.' },
+  { id: 'odor', icon: '🌬️', q: 'Any odors?', hint: 'Odor removal for smoke, pet or musty smells.' },
+];
+const addonById = id => S.addonList.find(a => a.id === id);
+const mustFor = i => MUST.filter(m => { const a = addonById(m.id); return a && addonPrice(a, i) != null; });
+const needsCheck = i => mustFor(i).length > 0 || S.addonList.some(a => addonPrice(a, i) != null);
+const answered = (i, id) => ((S.ans[i] || {})[id]) || ((S.addons[i] || []).includes(id) ? 'yes' : '');
+const checkLeft = () => S.coupon ? 0 : booked().reduce((n, _, i) => n + mustFor(i).filter(m => !answered(i, m.id)).length, 0);
+const checksDone = () => checkLeft() === 0;
+function checkPane() {
+  let h = `<h3 class="b2-h">Quick check before you book</h3><p class="b2-sub">So we bring the right tools and your price stays exact. Tap <b>Yes</b> or <b>No</b>.</p>`;
+  booked().forEach((_, i) => {
+    if (!needsCheck(i)) return;
+    const mine = S.addons[i] || [];
+    if (S.count === 2) h += `<p class="b2-chk-car">${logoFor(S.car[i].make)}<b>${esc(vname(i))}</b></p>`;
+    h += `<div class="b2-chk">${mustFor(i).map(m => { const v = answered(i, m.id), pr = addonPrice(addonById(m.id), i);
+      return `<div class="b2-q ${v ? 'done ' + v : ''}" id="q-${i}-${m.id}"><span class="b2-q-ic" aria-hidden="true">${m.icon}</span><span class="b2-q-t"><b>${m.q}</b><small>${m.hint}</small></span>
+        <div class="b2-q-btns" role="group" aria-label="${esc(m.q)}"><button type="button" class="b2-yes ${v === 'yes' ? 'on' : ''}" aria-pressed="${v === 'yes'}" data-act="ans" data-car="${i}" data-id="${m.id}" data-v="yes">Yes · +${money(pr)}</button><button type="button" class="b2-no ${v === 'no' ? 'on' : ''}" aria-pressed="${v === 'no'}" data-act="ans" data-car="${i}" data-id="${m.id}" data-v="no">No</button></div></div>`; }).join('')}</div>`;
+    const eng = addonById('engine'), ep = eng && addonPrice(eng, i);
+    if (ep != null) {
+      const on = mine.includes('engine');
+      h += `<div class="b2-deal ${on ? 'on' : ''}"><span class="b2-deal-tag">Deal with your Full Factory Reset</span>
+        <div class="b2-deal-row"><span class="b2-deal-t"><b>Add an Engine Bay Detail?</b><small>Degreased, cleaned and dressed under the hood.</small></span>
+        <span class="b2-deal-p">${eng.wasCents ? `<s>${money(eng.wasCents)}</s>` : ''}<b>${money(ep)}</b>${eng.wasCents ? `<em>Save ${money(eng.wasCents - ep)}</em>` : ''}</span></div>
+        <button type="button" class="b2-deal-btn" aria-pressed="${on}" data-act="addon" data-car="${i}" data-id="engine">${on ? '✓ Added to your booking' : `Yes, add it for ${money(ep)}`}</button></div>`;
+    }
+    const rest = S.addonList.filter(a => a.id !== 'engine' && !MUST.some(m => m.id === a.id) && addonPrice(a, i) != null);
+    if (rest.length) h += `<p class="b2-k">Would you like to add? <span class="b2-opt">optional</span></p><div class="b2-ex-list">${rest.map(a => { const on = mine.includes(a.id); return `<button type="button" class="b2-ex ${on ? 'on' : ''}" aria-pressed="${on}" data-act="addon" data-car="${i}" data-id="${esc(a.id)}"><span><b>${esc(a.name)}</b>${a.note ? `<small>${esc(a.note)}</small>` : ''}</span><em>${on ? '✓' : '+'} ${money(addonPrice(a, i))}</em></button>`; }).join('')}</div>`;
+  });
   return h;
 }
 function receipt() {
@@ -531,10 +561,12 @@ function bar() {
     hint = problem() || (ok ? '' : 'Tap a service to add it.');
     const other = booked().findIndex((_, k) => k !== S.active && (!S.locked[k] || !carItems(k).length));
     label = ok && other >= 0 ? `Next: vehicle ${other + 1}` : 'Continue';
+  } else if (S.sub === 'check') {
+    const left = checkLeft(); ok = left === 0; hint = ok ? '' : `${left} quick question${left > 1 ? 's' : ''} left`; label = 'Continue';
   } else { ok = ready(); hint = whereOk() ? '' : (S.where.mode === 'drop' ? '' : 'Check your ZIP code or choose drop-off.'); label = 'Pick a day'; }
   const any = booked().some((_, i) => carItems(i).length), full = totalCents() + feeCents(), pay = payCents();
   return `<div class="b2-bar" id="b2Bar"><div class="b2-bar-t">${any
-    ? `<small>${S.count === 2 ? '2 vehicles' : 'Total'}</small><span>${pay < full ? `<s>${money(full)}</s>` : ''}<b class="b2-total" data-c="${pay}">${money(pay)}</b></span>`
+    ? `<small>${S.sub === 'check' && hint ? esc(hint) : S.count === 2 ? '2 vehicles' : 'Total'}</small><span>${pay < full ? `<s>${money(full)}</s>` : ''}<b class="b2-total" data-c="${pay}">${money(pay)}</b></span>`
     : `<small>${S.sub === 'car' && carDone(S.active) ? 'Your vehicle' : S.sub === 'car' ? 'Step 1 of 5' : 'Your total'}</small><span class="b2-bar-h">${esc(hint || 'Let\'s get started')}</span>`}</div>
     <button type="button" class="b2-next ${ok ? '' : 'off'}" data-act="next2" ${ok ? '' : 'aria-disabled="true"'}>${label}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
 }
@@ -562,7 +594,16 @@ async function next2() {
     const j = booked().findIndex((_, k) => !S.locked[k] || !carItems(k).length);
     S.notice = ''; S.extrasOpen = false;
     if (j >= 0) { S.active = j; S.sub = S.locked[j] ? 'svc' : 'car'; render(); return; }
-    S.sub = 'where'; render(); return;
+    S.sub = booked().some((_, k) => needsCheck(k)) ? 'check' : 'where'; render(); return;
+  }
+  if (S.sub === 'check') {
+    if (!checksDone()) {
+      S.notice = 'Please answer each question with Yes or No.'; render();
+      const first = booked().map((_, k) => mustFor(k).filter(m => !answered(k, m.id)).map(m => `q-${k}-${m.id}`)).flat()[0];
+      document.getElementById(first)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
+    S.notice = ''; S.sub = 'where'; render(); return;
   }
   if (!whereOk()) { S.notice = 'Check your ZIP code first (or choose drop-off).'; S.focusZ = true; render(); return; }
   if (!ready()) return;
@@ -570,9 +611,10 @@ async function next2() {
 }
 function serviceStep() {
   if (S.coupon) return couponStep();
-  const pane = S.sub === 'svc' ? svcPane() : S.sub === 'where' ? whereBlock() + receipt() : carPane();
+  const pane = S.sub === 'svc' ? svcPane() : S.sub === 'check' ? checkPane() : S.sub === 'where' ? whereBlock() + receipt() : carPane();
   const back2 = S.sub === 'svc' ? '<button type="button" class="link b2-back" data-act="sub" data-to="car">← Vehicle</button>'
-    : S.sub === 'where' ? '<button type="button" class="link b2-back" data-act="sub" data-to="svc">← Services</button>' : '';
+    : S.sub === 'check' ? '<button type="button" class="link b2-back" data-act="sub" data-to="svc">← Services</button>'
+    : S.sub === 'where' ? `<button type="button" class="link b2-back" data-act="sub" data-to="${booked().some((_, k) => needsCheck(k)) ? 'check' : 'svc'}">← ${booked().some((_, k) => needsCheck(k)) ? 'Quick check' : 'Services'}</button>` : '';
   const why = S.notice;
   return `${back2}<div class="b2-pane">${pane}</div>${why ? `<p class="b2-notice" role="alert">${esc(why)}</p>` : ''}${bar()}`;
 }
@@ -775,7 +817,7 @@ bk.addEventListener('click', async e => {
     S.active = 1; S.sub = S.locked[1] ? 'svc' : 'car'; S.notice = ''; S.extrasOpen = false; render();
   }
   else if (a === 'rmcar') {
-    S.count = 1; S.cars = [carItems(0)]; S.addons[1] = []; S.car[1] = blankCar(); S.vehicles[1] = ''; S.locked[1] = false;
+    S.count = 1; S.cars = [carItems(0)]; S.addons[1] = []; S.ans[1] = {}; S.car[1] = blankCar(); S.vehicles[1] = ''; S.locked[1] = false;
     S.active = 0; S.notice = ''; if (S.sub === 'car' && S.locked[0]) S.sub = 'svc'; render();
   }
   else if (a === 'gloss') {
@@ -785,6 +827,13 @@ bk.addEventListener('click', async e => {
     S.notice = ''; render();
   }
   else if (a === 'trim') { const c = S.car[S.active]; c.trim = c.trim === t.dataset.v ? '' : t.dataset.v; syncCar(S.active); render(); }
+  else if (a === 'ans') {
+    const i = +t.dataset.car, id = t.dataset.id, cur = S.addons[i] || [];
+    S.ans[i] = S.ans[i] || {}; S.ans[i][id] = t.dataset.v;
+    S.addons[i] = t.dataset.v === 'yes' ? [...new Set([...cur, id])] : cur.filter(x => x !== id);
+    if (checksDone()) S.notice = '';
+    render();
+  }
   else if (a === 'extras') { S.extrasOpen = !S.extrasOpen; render(); }
   else if (a === 'svc') {
     const i = S.active, g = S.services[+t.dataset.g], items = carItems(i);
@@ -799,7 +848,7 @@ bk.addEventListener('click', async e => {
     }
     S.notice = ''; render();
   }
-  else if (a === 'addon') { const i = t.dataset.car !== undefined ? +t.dataset.car : S.active, id = t.dataset.id; const cur = S.addons[i] || []; S.addons[i] = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id]; render(); }
+  else if (a === 'addon') { const i = t.dataset.car !== undefined ? +t.dataset.car : S.active, id = t.dataset.id; const cur = S.addons[i] || []; S.addons[i] = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id]; if (MUST.some(m => m.id === id)) { S.ans[i] = S.ans[i] || {}; S.ans[i][id] = S.addons[i].includes(id) ? 'yes' : 'no'; } render(); }
   else if (a === 'drop') { const i = +t.dataset.car; S.cars[i] = carItems(i).filter(x => x.v.id !== t.dataset.id); S.notice = ''; render(); }
   else if (a === 'nodiscount') { S.discount = null; render(); }
   else if (a === 'noreferral') { S.referral = null; render(); }

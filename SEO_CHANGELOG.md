@@ -54,3 +54,4 @@
 - Prices: Headlight Restoration $135 (was $175); Paint Enhancement + Ceramic $715 / $790 / $890 / $1,140 (all -$100). Ceramic SEO page now says "From $715".
 - Gloss Boost card removed from the homepage: it is an upgrade on the Full Factory Reset or Exterior Reset only (enforced on the server).
 - Booking: optional sport trims (AMG, M, RS, SRT...), photos on services.
+- Booking "Quick check" after Services (interior jobs): pet hair / stains (shampoo) / odor must each be answered Yes or No; Engine Bay deal $75 (save $60) with a Full Factory Reset; other extras under "Would you like to add?". Homepage Engine Bay card shows the $75 deal and is bookable as that add-on.

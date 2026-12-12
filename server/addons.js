@@ -8,6 +8,8 @@ const ADDONS = [
   { id: 'odor', name: 'Odor removal', priceCents: 6000, group: 'interior' },
   { id: '3rd-row', name: '3rd Row', priceCents: 3000, group: 'interior', onlySizes: ['suv'] },
   { id: 'leather', name: 'Deep leather clean', note: 'For cars 10 years old and up', priceCents: 6000, group: 'interior' },
+  // Engine bay: only with a Full Factory Reset, $75 instead of $135 on its own (owner, 2026-12-12)
+  { id: 'engine', name: 'Engine bay detail', note: 'Save $60 with your Full Factory Reset', priceCents: 7500, wasCents: 13500, group: 'engine' },
   { id: 'leather-coat', name: 'Leather seat ceramic coating', note: '4 to 6 months. Repels stains and dye transfer', priceCents: 4500, group: 'protection' },
   { id: 'fabric-coat', name: 'Fabric seat coating', note: '3 to 5 months. Guards against stains and dirt', priceCents: 4500, group: 'protection' },
 ];
@@ -31,6 +33,7 @@ function sizeOf(services) {
 // The price this add-on costs on this car, or null when it is not offered for the car.
 function priceFor(addon, services) {
   if (!eligible(services)) return null;
+  if (addon.group === 'engine' && !services.some(s => s.kind === 'full')) return null;
   if (addon.onlySizes && !addon.onlySizes.includes(sizeOf(services))) return null;
   if (addon.sizePrices) return addon.sizePrices[sizeOf(services)] ?? null;
   return addon.priceCents;

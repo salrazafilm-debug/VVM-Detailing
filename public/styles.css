@@ -2848,3 +2848,38 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
   .sv-ice .sv-big{font-size:clamp(2rem,3.3vw,2.8rem)}
 }
 @media(max-width:359px){.sv-ice .sv-pills{flex-wrap:wrap}}
+
+/* ===== Book Now: Quick check (pet hair / stains / odor need yes or no), engine bay deal, optional extras ===== */
+#bk .b2-chk{display:grid;gap:10px}
+#bk .b2-chk-car{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font:800 1rem var(--display)}
+#bk .b2-chk-car .mk-ico{width:36px;height:36px}
+#bk .b2-chk-car .mk-ico img{width:24px!important;height:24px!important}
+#bk .b2-q{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:20px;background:#fff;transition:border-color .2s,background .2s,box-shadow .2s}
+#bk .b2-q.done.yes{border-color:var(--b2);background:#f3f9ff}
+#bk .b2-q.done.no{background:#f7f9fb}
+#bk .b2-q-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#fff6d6;font-size:1.35rem}
+#bk .b2-q-t{display:flex;flex-direction:column;min-width:0}
+#bk .b2-q-t b{font:900 1.02rem var(--display)}
+#bk .b2-q-t small{font:600 .86rem/1.4 var(--body);color:#4a6480}
+#bk .b2-q-btns{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+#bk .b2-q-btns button{min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 .9rem var(--display);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+#bk .b2-q-btns button:active{transform:scale(.97)}
+#bk .b2-yes:hover{border-color:var(--b2)}
+#bk .b2-yes.on{background:linear-gradient(135deg,#0b2a4a,#2d78c4);border-color:transparent;color:#fff}
+#bk .b2-no.on{background:#e9eef4;border-color:#c4d2e1;color:#3b5672}
+#bk .b2-deal{margin-top:14px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#1a1214,#2b1d10);color:#fff;box-shadow:0 12px 28px rgba(26,18,20,.25),inset 0 0 0 1.5px rgba(247,201,72,.55)}
+#bk .b2-deal-tag{display:inline-block;margin-bottom:8px;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#ffe27a,#f0b429);color:#2a1a00;font:800 .64rem var(--display);letter-spacing:.14em;text-transform:uppercase}
+#bk .b2-deal-row{display:flex;align-items:center;gap:12px}
+#bk .b2-deal-t{flex:1;min-width:0;display:flex;flex-direction:column}
+#bk .b2-deal-t b{font:italic 900 1.12rem var(--display)}
+#bk .b2-deal-t small{font:600 .84rem var(--body);color:#e3d6c4}
+#bk .b2-deal-p{flex:none;display:flex;flex-direction:column;align-items:flex-end}
+#bk .b2-deal-p s{font:700 .9rem var(--body);color:#b8a58c}
+#bk .b2-deal-p b{font:italic 900 1.7rem/1 var(--display);color:#ffe27a}
+#bk .b2-deal-p em{font:800 .72rem var(--display);font-style:normal;letter-spacing:.06em;color:#7ef0a8;text-transform:uppercase;margin-top:2px}
+#bk .b2-deal-btn{width:100%;margin-top:12px;min-height:46px;border:0;border-radius:14px;background:linear-gradient(135deg,#ffe27a,#f0b429);color:#1a1214;font:italic 900 .98rem var(--display);letter-spacing:.02em;cursor:pointer}
+#bk .b2-deal.on .b2-deal-btn{background:#fff;color:#0f5132}
+#bk .b2-deal.on{box-shadow:0 12px 28px rgba(26,18,20,.25),inset 0 0 0 2px #7ef0a8}
+#bk .b2-q-t{text-align:left}
+#bk .b2-pane>.b2-ex-list{padding:0;animation:none}
+#bk .b2-deal-t{text-align:left}
