@@ -75,8 +75,7 @@
         '<div class="xm-snow" aria-hidden="true">' + flakes + '</div>' +
         '<div class="xm-lights" aria-hidden="true"></div>' +
         '<button type="button" class="xm-x" aria-label="Close">×</button>' +
-        '<div class="xm-logo" aria-hidden="true"><img src="/assets/vvm-fox.webp" alt="" width="360" height="300">' +
-          '<svg class="xm-hat" viewBox="0 0 64 48"><path d="M6 40C14 18 30 6 50 8c-6 8-6 18-4 28z" fill="#d7263d"/><path d="M50 8c6 2 8 8 6 12" fill="none" stroke="#b81d33" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="22" r="6" fill="#fff"/><rect x="2" y="36" width="50" height="11" rx="5.5" fill="#fff"/></svg></div>' +
+        '<div class="xm-logo" aria-hidden="true"><img src="/assets/vvm-fox.webp" alt="" width="360" height="300"></div>' +
         '<p class="xm-k">✨ A Christmas Gift From VVM ✨</p>' +
         '<h2 id="xm-t" class="xm-t">Here’s <span class="xm-amt">' + amt + '</span> <span class="xm-off">OFF</span></h2>' +
         '<p class="xm-sub">for the Christmas Season!</p>' +
