@@ -90,7 +90,7 @@ SERVICES = [
               ('Can I get the inside done too?', 'Yes. The Full Factory Reset does the interior and the exterior together.')]),
     dict(slug='ceramic-coating-calvert-county-md', short='Paint Enhancement + Ceramic Coating', title='Ceramic Coating in Calvert County, MD',
          h1='Ceramic Coating and Paint Correction in Calvert County, MD',
-         desc='Paint Enhancement + 5-Year Ceramic Coating at Your Door in Calvert County, MD. From $815. FREE Travel + $25 OFF Locally.',
+         desc='Paint Enhancement + 5-Year Ceramic Coating at Your Door in Calvert County, MD. From $715. FREE Travel + $25 OFF Locally.',
          lede='Paint enhancement and a 5 year ceramic coating, applied by hand in Calvert County. It is a full-day, exterior-only service.',
          includes=['Full <b>wash and decontamination</b>', '<b>One-step paint correction</b> to remove most swirls and defects (two-step available for older vehicles or more severe condition)', 'Panel prep so the coating bonds directly to the paint', '<b>5 year ceramic coating</b>, applied by hand, panel by panel', 'A final walkthrough where we review every step with you'],
          who='Anyone who wants lasting protection and a deep, mirror-like gloss. Because the coating locks in whatever is under it, we always correct the paint first.',
@@ -473,7 +473,7 @@ for s in SERVICES:
     body += section('Before we arrive', PREP_HTML)
     if TIMES.get(s['slug']):
         body += section('How Long It Takes', times_html(s['slug']))
-    body += section('Prices and booking', ('<p>Paint Enhancement + 5 Year Ceramic Coating starts at <b>$815</b> for a coupe. The final price depends on your vehicle size and condition, and we confirm it before we start.</p>' if s['slug'] == 'ceramic-coating-calvert-county-md' else '<p>Prices depend on your vehicle size and are shown live on the booking page before you pick a day. There is no deposit, and we take payment only after we complete your service.</p>') if s['slug'] != 'boat-detailing-calvert-county-md' else f'<p>Every boat is different, so every boat is quoted. Text us at <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
+    body += section('Prices and booking', ('<p>Paint Enhancement + 5 Year Ceramic Coating starts at <b>$715</b> for a coupe. The final price depends on your vehicle size and condition, and we confirm it before we start.</p>' if s['slug'] == 'ceramic-coating-calvert-county-md' else '<p>Prices depend on your vehicle size and are shown live on the booking page before you pick a day. There is no deposit, and we take payment only after we complete your service.</p>') if s['slug'] != 'boat-detailing-calvert-county-md' else f'<p>Every boat is different, so every boat is quoted. Text us at <a href="sms:{PHONE_TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>')
     body += section('How it works', STEPS)
     body += section('Serving these towns', f'<nav class="seo-links" aria-label="Towns">{TOWN_LINKS}<a href="/{HUB["slug"]}">All of Calvert County</a></nav>')
     body += section('More services', service_list())

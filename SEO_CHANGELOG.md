@@ -47,3 +47,10 @@
 - Booking is now car first: brand logo, year, model, body type, then services with one price for that vehicle. Sticky total bar, step dots, calm static card (no blur).
 - New service: Gloss Boost (one-step paint correction) $175 coupe / $200 sedan / $275 SUV / $350 truck and mini-van; two-step is quote only. Homepage card + listed in the business data. Old paint enhancement add-on removed.
 - Two vehicles: $50 off automatically, on top of any other discount (checked on the server).
+
+## 2026-12-12 (later) — New service cards, price cuts, Gloss Boost is an upgrade
+- Homepage service cards rebuilt from the owner's concept (dark cards, photo fading under the title, soft glow edge, "Show prices" reveals prices on the body-type icons). Services section about 35% shorter on phones.
+- Phone hero shortened and the Christmas banner made one row, so the $50 offer shows without scrolling.
+- Prices: Headlight Restoration $135 (was $175); Paint Enhancement + Ceramic $715 / $790 / $890 / $1,140 (all -$100). Ceramic SEO page now says "From $715".
+- Gloss Boost card removed from the homepage: it is an upgrade on the Full Factory Reset or Exterior Reset only (enforced on the server).
+- Booking: optional sport trims (AMG, M, RS, SRT...), photos on services.

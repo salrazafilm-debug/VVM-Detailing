@@ -60,7 +60,7 @@ const mk = (id, item, kind, d, extra = {}) => ({ id, item, label: 'x', kind, dur
 const cat = {
   F: mk('F', 'Full Factory Reset', 'full', 330), I: mk('I', 'Interior Reset', 'interior', 215), E: mk('E', 'Exterior Reset', 'exterior', 90, { transitionMin: 60 }),
   H: mk('H', 'Headlight Restoration', 'headlight', 60), C: mk('C', 'Paint Enhancement + 5 yr Ceramic coating', 'ceramic', 450),
-  M: mk('M', 'Maintenance Plan', 'full', 255), Z: mk('Z', 'Headlight Restoration', 'headlight', 60, { bookable: false }),
+  G: mk('G', 'Gloss Boost', 'gloss', 270), M: mk('M', 'Maintenance Plan', 'full', 255), Z: mk('Z', 'Headlight Restoration', 'headlight', 60, { bookable: false }),
 };
 const pub = v => v.kind !== 'other' && !/maintenance/i.test(v.item);
 const bad = (plan, re) => assert.throws(() => r.resolvePlan(plan, cat, pub), e => e.status === 400 && re.test(e.message), JSON.stringify(plan));
@@ -72,6 +72,9 @@ bad([['F'], ['I'], ['E']], /3 or more vehicles/i);          // 3+ vehicles are n
 bad([['H', 'H']], /once per vehicle/i);                      // same service twice
 bad([['C', 'H']], /whole day/i); bad([['C'], ['H']], /whole day/i); bad([['F'], ['C']], /whole day/i);   // ceramic stands alone
 bad([['F', 'I']], /already includes/i); bad([['F', 'E']], /already includes/i);
+// Gloss Boost: only as an upgrade on a Full Factory Reset or Exterior Reset
+assert.equal(r.resolvePlan([['F', 'G']], cat, pub).jobs[0].kind, 'full'); assert.equal(r.resolvePlan([['E', 'G']], cat, pub).cars.length, 1);
+bad([['G']], /upgrade/i); bad([['I', 'G']], /upgrade/i); bad([['H', 'G']], /upgrade/i);
 bad([['M']], /unknown service/i);                            // maintenance plan is never public
 bad([['Z']], /unknown service/i);                            // not bookable in Square
 bad([['nope']], /unknown service/i);

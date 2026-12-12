@@ -329,15 +329,46 @@ const MODELS = {
   'Mitsubishi': 'Outlander:suv,Eclipse Cross:suv,Mirage:sedan',
   'Rivian': 'R1T:truck,R1S:suv',
 };
+// Sport and popular trims, shown after the model (optional). Pricing does not change with the trim.
+const TRIMS = {
+  'Mercedes-Benz': { 'C-Class': 'C 300,AMG C 43,AMG C 63', 'E-Class': 'E 350,E 450,AMG E 43,AMG E 53,AMG E 63', 'S-Class': 'S 500,S 580,AMG S 63,Maybach S 580', 'CLA': 'CLA 250,AMG CLA 35,AMG CLA 45', 'GLA': 'GLA 250,AMG GLA 35,AMG GLA 45', 'GLC': 'GLC 300,AMG GLC 43,AMG GLC 63', 'GLE': 'GLE 350,GLE 450,AMG GLE 53,AMG GLE 63', 'GLS': 'GLS 450,GLS 580,AMG GLS 63,Maybach GLS 600', 'G-Class': 'G 550,AMG G 63' },
+  'BMW': { '3 Series': '330i,330e,M340i', '4 Series': '430i,M440i', '5 Series': '530i,540i,M550i', '7 Series': '740i,760i', 'M3': 'M3,M3 Competition,M3 CS', 'M4': 'M4,M4 Competition,M4 CSL', 'X3': 'xDrive30i,M40i,X3 M', 'X5': 'xDrive40i,M50i,M60i,X5 M', 'X7': 'xDrive40i,M60i,Alpina XB7' },
+  'Audi': { 'A3': 'A3,S3,RS 3', 'A4': 'A4,S4', 'A6': 'A6,S6,RS 6', 'Q5': 'Q5,SQ5', 'Q7': 'Q7,SQ7', 'Q8': 'Q8,SQ8,RS Q8' },
+  'Lexus': { 'IS': 'IS 300,IS 350 F Sport,IS 500 F Sport', 'RC': 'RC 350 F Sport,RC F', 'ES': 'ES 350,ES 300h', 'RX': 'RX 350,RX 350h,RX 500h F Sport' },
+  'Dodge': { 'Charger': 'SXT,GT,R/T,Scat Pack,SRT Hellcat', 'Challenger': 'SXT,GT,R/T,Scat Pack,SRT Hellcat', 'Durango': 'GT,R/T,SRT 392,SRT Hellcat' },
+  'Ford': { 'Mustang': 'EcoBoost,GT,Mach 1,Dark Horse,Shelby GT500', 'F-150': 'XL,XLT,Lariat,King Ranch,Platinum,Raptor', 'Bronco': 'Badlands,Wildtrak,Raptor' },
+  'Chevrolet': { 'Camaro': 'LT,SS,ZL1', 'Corvette': 'Stingray,Z06,E-Ray,ZR1', 'Silverado': 'LT,RST,LTZ,High Country,ZR2', 'Tahoe': 'LT,RST,Z71,High Country' },
+  'Jeep': { 'Grand Cherokee': 'Laredo,Limited,Overland,Summit,SRT,Trackhawk', 'Wrangler': 'Sport,Sahara,Rubicon,Rubicon 392' },
+  'Ram': { '1500': 'Big Horn,Laramie,Rebel,Limited,TRX' },
+  'Tesla': { 'Model 3': 'Long Range,Performance', 'Model Y': 'Long Range,Performance', 'Model S': 'Long Range,Plaid', 'Model X': 'Long Range,Plaid' },
+  'Toyota': { 'Camry': 'LE,SE,XSE,TRD', 'Tacoma': 'SR5,TRD Sport,TRD Off-Road,TRD Pro', 'Tundra': 'SR5,Limited,TRD Pro,Capstone', '4Runner': 'SR5,TRD Off-Road,TRD Pro' },
+  'Honda': { 'Civic': 'LX,Sport,Si,Type R', 'Accord': 'LX,Sport,Touring' },
+  'Hyundai': { 'Elantra': 'SEL,N Line,Elantra N', 'Ioniq 5': 'SEL,Limited,Ioniq 5 N' },
+  'Volkswagen': { 'Golf': 'GTI,Golf R', 'Jetta': 'SE,GLI' },
+  'Cadillac': { 'CT4': 'CT4,CT4-V,CT4-V Blackwing', 'CT5': 'CT5,CT5-V,CT5-V Blackwing', 'Escalade': 'Luxury,Sport,Escalade-V' },
+  'Porsche': { '911': 'Carrera,Carrera S,GTS,Turbo S,GT3', 'Cayenne': 'Cayenne,S,GTS,Turbo', 'Macan': 'Macan,S,GTS' },
+  'Acura': { 'TLX': 'A-Spec,Type S', 'Integra': 'A-Spec,Type S' },
+  'Subaru': { 'WRX': 'WRX,Premium,TR' },
+};
+const trimsOf = (make, model) => String((TRIMS[make] || {})[model] || '').split(',').filter(Boolean);
 const modelsOf = make => String(MODELS[make] || '').split(',').filter(Boolean).map(x => { const [name, body] = x.split(':'); return { name, body }; });
 const normM = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 // The body type for a typed model ("rav4 xle" -> suv), longest match first, or ''
+// Also finds the model from a trim typed on its own ("C63" -> C-Class, "M340i" -> 3 Series)
 function modelHit(make, model) {
   const m = normM(model);
-  return m ? modelsOf(make).sort((a, b) => b.name.length - a.name.length).find(x => m.startsWith(normM(x.name))) || null : null;
+  if (!m) return null;
+  const ms = modelsOf(make);
+  const hit = ms.slice().sort((a, b) => b.name.length - a.name.length).find(x => m.startsWith(normM(x.name)));
+  if (hit) return hit;
+  for (const x of ms) for (const t of trimsOf(make, x.name)) {
+    const k = normM(t), short = k.replace(/^(amg|maybach)/, '');
+    if (k.length > 2 && (m.startsWith(k) || (short.length > 2 && m.startsWith(short)))) return x;
+  }
+  return null;
 }
 const guessBody = (make, model) => (modelHit(make, model) || {}).body || '';
-const blankCar = () => ({ make: '', year: '', model: '', body: '', auto: false });
+const blankCar = () => ({ make: '', year: '', model: '', trim: '', body: '', auto: false });
 S.car = [blankCar(), blankCar()];
 S.sub = 'car';
 const carDone = i => { const c = S.car[i]; return !!(c && c.make && /^\d{4}$/.test(c.year) && c.model.trim() && c.body); };
@@ -351,7 +382,7 @@ function carMissing(i) {
 }
 function syncCar(i) {
   const c = S.car[i];
-  S.vehicles[i] = [c.year, c.make, c.model.trim()].filter(Boolean).join(' ');
+  S.vehicles[i] = [c.year, c.make, c.model.trim(), c.trim].filter(Boolean).join(' ');
   S.locked[i] = carDone(i);
   // the services already picked follow the body type (same service, the price for this body type)
   if (c.body && S.services) S.cars[i] = carItems(i).map(x => { const g = S.services.find(s => s.name === x.item); return g ? { ...x, v: variationFor(g, c.body) } : x; });
@@ -400,8 +431,16 @@ function carPane() {
   h += `<label class="b2-k" for="b2Model">Model</label>
     <input id="b2Model" class="b2-in" value="${esc(c.model)}" placeholder="${ms.length ? `e.g. ${esc(ms.slice(0, 2).map(m => m.name).join(', '))}` : 'Type your model'}" autocomplete="off" autocapitalize="words" enterkeyhint="done">
     ${ms.length ? `<div class="b2-models">${ms.slice(0, 8).map(m => `<button type="button" class="b2-chip ${mHit && mHit.name === m.name ? 'on' : ''}" data-act="model" data-v="${esc(m.name)}">${esc(m.name)}</button>`).join('')}</div>` : ''}
+    <div id="b2Trims">${trimBlock(i)}</div>
     <p class="b2-k">Body type</p><div id="b2Body">${bodyTiles(i)}</div>`;
   return h;
+}
+
+// Trim chips for the chosen model (optional): AMG, M, RS, SRT and more
+function trimBlock(i) {
+  const c = S.car[i], hit = modelHit(c.make, c.model), ts = hit ? trimsOf(c.make, hit.name) : [];
+  if (!ts.length || normM(c.model) !== normM(hit.name)) return '';
+  return `<p class="b2-k">Trim <span class="b2-opt">optional</span></p><div class="b2-trims">${ts.map(t => `<button type="button" class="b2-chip b2-trim ${c.trim === t ? 'on' : ''} ${/^(AMG|M\d|RS|SRT|Type R|Hellcat|Shelby|Raptor|TRX|Trackhawk|Z06|ZL1|ZR|GT3|Turbo|Plaid|Blackwing|Scat|Dark Horse|Maybach|S\d|SQ|CS|Competition|Performance|F Sport|RC F|Escalade-V|CT\d-V|.*\bN$|Golf R|GLI|Si$)/.test(t) ? 'hot' : ''}" data-act="trim" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
 }
 
 // The vehicle(s) at the top of the services: tap the one shown to edit it, tap the other to switch
@@ -413,30 +452,48 @@ function carTabs() {
   }).join('')}${n === 2 ? '<button type="button" class="b2-rmcar" data-act="rmcar" aria-label="Remove vehicle 2">✕</button>' : ''}</div>`;
 }
 
-// One line about each service, from the homepage cards
+// One line about each service, from the homepage cards, and its photo
+const CLD = 'https://res.cloudinary.com/kwsr06pq/image/upload/f_auto,q_auto,w_160,h_160,c_fill/vvm/';
 const SVC_INFO = {
-  full: { d: 'Interior + exterior bundle with a FREE 3-month ceramic sealant', tag: 'Best value' },
-  interior: { d: 'Deep clean of every surface, nano ceramic on interior plastics' },
-  exterior: { d: 'Hand wash, iron & clay decontamination, ceramic sealant' },
-  gloss: { d: 'One-step paint correction: machine polish for deep gloss', tag: 'New' },
-  headlight: { d: 'Foggy, yellow headlights sanded, polished and sealed' },
-  ceramic: { d: '5-year ceramic protection. Booked on its own: it takes the whole day', tag: 'Premium' },
+  full: { d: 'Interior + exterior bundle with a FREE 3-month ceramic sealant', tag: '#1 Most booked', img: 'black-lexus-is-on-grass' },
+  interior: { d: 'Deep clean of every surface, nano ceramic on interior plastics', img: 'red-black-mercedes-amg-interior' },
+  exterior: { d: 'Hand wash, iron & clay decontamination, ceramic sealant', img: 'black-ford-f250-side' },
+  headlight: { d: 'Foggy, yellow headlights sanded, polished and sealed', img: 'uploads/headlight-after' },
+  ceramic: { d: '5-year ceramic protection. Booked on its own: it takes the whole day', tag: 'Premium', img: 'red-audi-tt-side' },
 };
+const glossGroup = () => (S.services || []).find(g => g.kind === 'gloss');
+const hasBase = i => carItems(i).some(x => x.kind === 'full' || x.kind === 'exterior');
+const ICON_ADD = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>', ICON_OK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+// The Gloss Boost upgrade, inside the Full Factory Reset or Exterior Reset card once that is added
+function glossUpgrade(i) {
+  const g = glossGroup(); if (!g) return '';
+  const v = variationFor(g, S.car[i].body), on = carItems(i).some(x => x.kind === 'gloss');
+  const quote = `Hi! I'd like a quote for a Two-Step Paint Correction on my ${S.vehicles[i]}${S.car[i].body ? ` (${BODY_NAME[S.car[i].body]})` : ''}.`;
+  return `<div class="b2-up ${on ? 'on' : ''}">
+    <button type="button" class="b2-up-main" data-act="gloss" aria-pressed="${on}">
+      <span class="b2-up-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+      <span class="b2-up-t"><em>Upgrade</em><b>Gloss Boost</b><small>One-step paint correction · about ${dur(v.minutes)}</small></span>
+      <span class="b2-up-p"><b>+${money(v.priceCents)}</b><i class="b2-add" aria-hidden="true">${on ? ICON_OK : ICON_ADD}</i></span>
+    </button>
+    <div class="b2-quote"><span><b>Two-Step Paint Correction</b><small>For deeper swirls and scratches</small></span><a class="b2-qbtn" href="sms:+12406019451?&body=${encodeURIComponent(quote)}">Needs quote</a></div>
+  </div>`;
+}
 function svcCard(g, gi, i) {
   const v = variationFor(g, S.car[i].body), on = carItems(i).some(x => x.item === g.name), info = SVC_INFO[g.kind] || { d: '' };
-  const quote = `Hi! I'd like a quote for a Two-Step Paint Correction on my ${S.vehicles[i]}${S.car[i].body ? ` (${BODY_NAME[S.car[i].body]})` : ''}.`;
+  const base = g.kind === 'full' || g.kind === 'exterior';
   return `<div class="b2-svc k-${esc(g.kind)} ${on ? 'on' : ''}">
     <button type="button" class="b2-svc-main" data-act="svc" data-g="${gi}" aria-pressed="${on}">
-      <span class="b2-svc-t">${info.tag ? `<em class="b2-tag">${info.tag}</em>` : ''}<b>${esc(g.name)}</b><small>${esc(info.d)}</small><small class="b2-time">About ${dur(v.minutes)}</small></span>
-      <span class="b2-svc-p"><b>${money(v.priceCents)}</b><i class="b2-add" aria-hidden="true">${on ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</i><span class="sr">${on ? 'Added' : 'Add'}</span></span>
+      ${info.img ? `<img class="b2-svc-img" src="${CLD}${info.img}" alt="" width="64" height="64" loading="lazy" decoding="async">` : ''}
+      <span class="b2-svc-t">${info.tag ? `<em class="b2-tag">${info.tag}</em>` : ''}<b>${esc(g.name)}</b><small>${esc(info.d)}</small><small class="b2-time">About ${dur(v.minutes)}${base && !on && glossGroup() ? ' · <span class="b2-gl">✦ Gloss Boost upgrade</span>' : ''}</small></span>
+      <span class="b2-svc-p"><b>${money(v.priceCents)}</b><i class="b2-add" aria-hidden="true">${on ? ICON_OK : ICON_ADD}</i><span class="sr">${on ? 'Added' : 'Add'}</span></span>
     </button>
-    ${g.kind === 'gloss' ? `<div class="b2-quote"><span><b>Two-Step Paint Correction</b><small>For deeper swirls and scratches</small></span><a class="b2-qbtn" href="sms:+12406019451?&body=${encodeURIComponent(quote)}">Needs quote</a></div>` : ''}
+    ${base && on ? glossUpgrade(i) : ''}
   </div>`;
 }
 function svcPane() {
   const i = S.active, items = carItems(i);
   let h = carTabs() + `<h3 class="b2-h">Pick your services</h3><p class="b2-sub">Prices for your <b>${esc(BODY_NAME[S.car[i].body] || 'vehicle')}</b>. Tap to add, tap again to remove.</p>`;
-  h += `<div class="b2-svcs">${S.services.map((g, gi) => svcCard(g, gi, i)).join('')}</div>`;
+  h += `<div class="b2-svcs">${S.services.map((g, gi) => g.kind === 'gloss' ? '' : svcCard(g, gi, i)).join('')}</div>`;
   const offered = S.addonList.filter(a => addonPrice(a, i) != null);
   if (offered.length) {
     const mine = S.addons[i] || [], nOn = offered.filter(a => mine.includes(a.id)).length;
@@ -686,13 +743,13 @@ bk.addEventListener('click', async e => {
   const a = t.dataset.act;
   if (a === 'brand') {
     const c = S.car[S.active], v = t.dataset.v;
-    if (c.make !== v) { c.make = v; c.model = ''; c.body = c.auto ? '' : c.body; c.auto = false; }
+    if (c.make !== v) { c.make = v; c.model = ''; c.trim = ''; c.body = c.auto ? '' : c.body; c.auto = false; }
     S.brandOpen = false; S.makeQ = ''; S.notice = ''; syncCar(S.active); render();
   }
   else if (a === 'brandopen') { S.brandOpen = true; render(); }
   else if (a === 'year') { S.car[S.active].year = t.dataset.v; S.notice = ''; syncCar(S.active); render(); }
   else if (a === 'model') {
-    const c = S.car[S.active]; c.model = t.dataset.v;
+    const c = S.car[S.active]; c.model = t.dataset.v; c.trim = '';
     const g = guessBody(c.make, c.model); if (g) { c.body = g; c.auto = true; }
     S.notice = ''; syncCar(S.active); render();
   }
@@ -721,10 +778,20 @@ bk.addEventListener('click', async e => {
     S.count = 1; S.cars = [carItems(0)]; S.addons[1] = []; S.car[1] = blankCar(); S.vehicles[1] = ''; S.locked[1] = false;
     S.active = 0; S.notice = ''; if (S.sub === 'car' && S.locked[0]) S.sub = 'svc'; render();
   }
+  else if (a === 'gloss') {
+    const i = S.active, g = glossGroup(), items = carItems(i);
+    if (!g || !hasBase(i)) return;
+    S.cars[i] = items.some(x => x.kind === 'gloss') ? items.filter(x => x.kind !== 'gloss') : [...items, { item: g.name, kind: g.kind, v: variationFor(g, S.car[i].body) }];
+    S.notice = ''; render();
+  }
+  else if (a === 'trim') { const c = S.car[S.active]; c.trim = c.trim === t.dataset.v ? '' : t.dataset.v; syncCar(S.active); render(); }
   else if (a === 'extras') { S.extrasOpen = !S.extrasOpen; render(); }
   else if (a === 'svc') {
     const i = S.active, g = S.services[+t.dataset.g], items = carItems(i);
-    if (items.some(x => x.item === g.name)) S.cars[i] = items.filter(x => x.item !== g.name);    // tap again to remove
+    if (items.some(x => x.item === g.name)) {                                                    // tap again to remove
+      S.cars[i] = items.filter(x => x.item !== g.name);
+      if (!hasBase(i)) S.cars[i] = carItems(i).filter(x => x.kind !== 'gloss');                 // the upgrade goes with it
+    }
     else {
       const why = conflict(items, g);
       if (why) { S.notice = why; render(); return; }
@@ -766,6 +833,8 @@ bk.addEventListener('input', e => {
     const g = guessBody(c.make, c.model);
     if (g && g !== c.body && (!c.body || c.auto)) { c.body = g; c.auto = true; const box = $('#b2Body'); if (box) box.innerHTML = bodyTiles(i); }
     const hit = modelHit(c.make, c.model); document.querySelectorAll('#bk .b2-models [data-act="model"]').forEach(b => b.classList.toggle('on', !!hit && b.dataset.v === hit.name));
+    if (c.trim && !(hit && trimsOf(c.make, hit.name).includes(c.trim))) c.trim = '';
+    const tb = $('#b2Trims'); if (tb) tb.innerHTML = trimBlock(i);
     syncCar(i); updateBar(); return;
   }
   if (e.target.id === 'b2Make') { S.makeQ = e.target.value; const box = $('#b2Sug'); if (box) box.innerHTML = otherMakeChips(S.makeQ); return; }
@@ -1127,3 +1196,16 @@ async function applyCoupon(code, msg, chosenId, opts) {
   setTimeout(check, 200);
 })();
 
+
+/* ---------- Service cards v4: "Show prices" turns the body types into prices; info buttons open the description ---------- */
+document.querySelectorAll('.sv').forEach(card => {
+  const show = card.querySelector('.sv-show[aria-pressed]');
+  const setPriced = on => { card.classList.toggle('priced', on); if (show) show.setAttribute('aria-pressed', String(on)); };
+  if (show) show.addEventListener('click', () => setPriced(!card.classList.contains('priced')));
+  card.querySelector('.sv-sizes')?.addEventListener('click', () => setPriced(!card.classList.contains('priced')));
+  const openers = card.querySelectorAll('.sv-i,.sv-more');
+  const setOpen = on => { card.classList.toggle('open', on); openers.forEach(b => b.setAttribute('aria-expanded', String(on))); };
+  openers.forEach(b => b.addEventListener('click', () => setOpen(!card.classList.contains('open'))));
+  // tapping the open description (phones) closes it again
+  card.querySelector('.sv-desc')?.addEventListener('click', () => { if (card.classList.contains('open') && card.querySelector('.sv-i')) setOpen(false); });
+});

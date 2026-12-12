@@ -100,6 +100,8 @@ function resolvePlan(plan, catalog, isPublic) {
     const kinds = services.map(v => v.kind);
     if (kinds.includes('ceramic') && (services.length > 1 || plan.length > 1)) fail('Ceramic coating takes the whole day, so it is booked on its own. Please text or email us to combine it.');
     if (kinds.includes('full') && (kinds.includes('interior') || kinds.includes('exterior'))) fail('The Full Factory Reset already includes the Interior and Exterior Reset.');
+    // Gloss Boost is an upgrade, never booked alone: it goes with a Full Factory Reset or an Exterior Reset on the same vehicle
+    if (kinds.includes('gloss') && !kinds.includes('full') && !kinds.includes('exterior')) fail('Gloss Boost is an upgrade: add it to a Full Factory Reset or an Exterior Reset.');
     return { services, job: combineJob(services) };
   });
   return { cars, jobs: cars.map(c => c.job) };
