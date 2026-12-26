@@ -1289,3 +1289,25 @@ document.querySelectorAll('.sv').forEach(card => {
   // tapping the open description (phones) closes it again
   card.querySelector('.sv-desc')?.addEventListener('click', () => { if (card.classList.contains('open') && card.querySelector('.sv-i')) setOpen(false); });
 });
+
+/* ---------- Every "Book" button lands on the booking form ----------
+   Jump straight there, then re-check as photos above finish loading (phones move the page under a smooth scroll).
+   Stops correcting the moment the customer touches or scrolls. */
+function goBook() {
+  const head = document.querySelector('#book .book-card'); if (!head) return;
+  let stop = false;
+  const halt = () => { stop = true; };
+  ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(ev => setTimeout(() => addEventListener(ev, halt, { once: true, passive: true }), 0));
+  const place = () => { if (!stop) window.scrollTo({ left: 0, top: Math.max(0, head.getBoundingClientRect().top + scrollY - 88), behavior: 'instant' }); };
+  place();
+  [120, 400, 900, 1600].forEach(ms => setTimeout(place, ms));
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href="#book"], a[href="/#book"]');
+  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if (!document.getElementById('book')) return;
+  e.preventDefault();
+  history.replaceState(null, '', '#book');
+  setTimeout(goBook, 0);   // after the menu has closed
+});
+if (location.hash === '#book') addEventListener('load', goBook, { once: true });

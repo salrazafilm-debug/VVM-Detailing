@@ -3006,3 +3006,5 @@ button.cta{border:2px solid transparent;cursor:pointer;line-height:1.2}
 #bk .b2-svc-p{align-items:flex-end;gap:4px}
 #bk .b2-svc-off{font:800 .56rem var(--display);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#1d7a4a;background:#e5f7ec;padding:2px 6px;border-radius:999px;white-space:nowrap}
 #bk .b2-r-l.save span:last-child:empty{display:none}
+#bk .b2-q-btns .b2-no.on{background:linear-gradient(135deg,#0b2a4a,#2d78c4);border-color:transparent;color:#fff}
+#bk .b2-q.done.no{border-color:var(--b2);background:#f3f9ff}
