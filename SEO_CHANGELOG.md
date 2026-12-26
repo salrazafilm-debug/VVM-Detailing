@@ -55,3 +55,4 @@
 - Gloss Boost card removed from the homepage: it is an upgrade on the Full Factory Reset or Exterior Reset only (enforced on the server).
 - Booking: optional sport trims (AMG, M, RS, SRT...), photos on services.
 - Booking "Quick check" after Services (interior jobs): pet hair / stains (shampoo) / odor must each be answered Yes or No; Engine Bay deal $75 (save $60) with a Full Factory Reset; other extras under "Would you like to add?". Homepage Engine Bay card shows the $75 deal and is bookable as that add-on.
+- 2026-12-26: online booking now reaches 1 hr 30 min away (was 1 hr 10). Travel fee: up to 1 hr $30, up to 1 hr 15 $35, up to 1 hr 30 $40 (free to 30 min, $20 to 45, $25 to 49 unchanged).

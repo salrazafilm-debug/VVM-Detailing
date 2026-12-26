@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const t = require('../server/travel');
 
-// Fee tiers: 30 or less free, 31-45 $20, 46-49 $25, 50-70 $30
+// Fee tiers: 30 or less free, 31-45 $20, 46-49 $25, 50-60 $30, 61-75 $35, 76-90 $40
 assert.equal(t.travelFeeCents(0), 0);
 assert.equal(t.travelFeeCents(30), 0);
 assert.equal(t.travelFeeCents(31), 2000);
@@ -9,7 +9,9 @@ assert.equal(t.travelFeeCents(45), 2000);
 assert.equal(t.travelFeeCents(46), 2500);
 assert.equal(t.travelFeeCents(49), 2500);
 assert.equal(t.travelFeeCents(50), 3000);
-assert.equal(t.travelFeeCents(70), 3000);
+assert.equal(t.travelFeeCents(60), 3000);
+assert.equal(t.travelFeeCents(61), 3500); assert.equal(t.travelFeeCents(75), 3500);
+assert.equal(t.travelFeeCents(76), 4000); assert.equal(t.travelFeeCents(90), 4000);
 
 // The family area never pays a travel fee and gets the family discount flag
 const home = t.lookupZip('20732');
@@ -18,8 +20,11 @@ for (const z of ['20732', '20714', '20639', '20736', '20754', '20678']) { const 
 // Lusby and St. Leonard are not on the map, so they are not the family area
 assert.ok(!t.lookupZip('20657').family && !t.lookupZip('20685').family);
 assert.equal(t.lookupZip('20685').feeCents, 2000, 'St. Leonard is a paid trip');
-// A ZIP farther than 70 minutes is not booked online; a ZIP we do not know says so
-assert.ok(!t.lookupZip('22101').ok && t.lookupZip('22101').tooFar);
+// A ZIP farther than 90 minutes (1 hr 30) is not booked online; a ZIP we do not know says so
+const far = Object.keys(require('../server/travel-zips.json')).find(z => require('../server/travel-zips.json')[z][0] > 90);
+assert.ok(!t.lookupZip(far).ok && t.lookupZip(far).tooFar);
+const r85 = Object.keys(require('../server/travel-zips.json')).find(z => { const m = require('../server/travel-zips.json')[z][0]; return m > 75 && m <= 90; });
+assert.ok(t.lookupZip(r85).ok && t.lookupZip(r85).feeCents === 4000, 'a 1 hr 15 to 1 hr 30 ZIP books online for $40');
 assert.ok(!t.lookupZip('99999').ok && !t.lookupZip('99999').known);
 assert.ok(!t.lookupZip('12').ok);
 // DC is a paid trip

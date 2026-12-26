@@ -5,7 +5,7 @@
 const ZIPS = require('./travel-zips.json');
 
 const HOME = { street: '3412 Hillside Pl', city: 'Chesapeake Beach', state: 'MD', zip: '20732' };
-const MAX_MINUTES = 70;                 // farther than this is not booked online (text or email us)
+const MAX_MINUTES = 90;                 // farther than this (1 hr 30 min) is not booked online (text or email us)
 const TWO_CAR_CENTS = 5000;   // booking two vehicles together: $50 off, on top of any other discount
 const FAMILY_DISCOUNT_CENTS = 2500;     // $25 off for the family area
 const REFERRAL_DISCOUNT_CENTS = 2000;   // $20 off a Full Factory Reset for a new client with a referral code
@@ -15,12 +15,14 @@ const FAMILY_ZIPS = ['20732', '20714', '20639', '20736', '20754', '20678'];
 // ZIP codes whose drive time the estimate gets wrong. Example: '20601': 55
 const OVERRIDE_MINUTES = {};
 
-// 30 min or less: free. 31 to 45: $20. 46 to 49: $25. 50 to 70: $30.
+// 30 min or less: free. 31 to 45: $20. 46 to 49: $25. 50 min to 1 hr: $30. Up to 1 hr 15: $35. Up to 1 hr 30: $40.
 function travelFeeCents(minutes) {
   if (minutes <= 30) return 0;
   if (minutes <= 45) return 2000;
   if (minutes <= 49) return 2500;
-  return 3000;
+  if (minutes <= 60) return 3000;
+  if (minutes <= 75) return 3500;
+  return 4000;
 }
 
 const cleanZip = z => String(z || '').replace(/\D/g, '').slice(0, 5);
